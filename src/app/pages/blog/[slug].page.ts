@@ -31,7 +31,6 @@ export const routeMeta = resolvePageMeta();
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [``],
 })
 export default class BlogSlugPage {
   post = frontMatterSignal('slug');

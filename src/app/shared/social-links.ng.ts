@@ -32,7 +32,7 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
     </a>
     } } @if (showAll()) {
     <div class="social-links">
-      <h2>Redes Sociais</h2>
+      <h2 class="section-title">Redes Sociais</h2>
       <ul>
         @for (icon of socialLinksList(); track icon.url) {
         <li>

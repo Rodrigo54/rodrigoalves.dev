@@ -1,7 +1,6 @@
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
-import { withShikiHighlighter } from '@analogjs/content/shiki-highlighter';
-import { provideFileRouter, requestContextInterceptor } from '@analogjs/router';
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { provideFileRouter } from '@analogjs/router';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig, isDevMode, provideZonelessChangeDetection } from '@angular/core';
 import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import { provideServiceWorker } from '@angular/service-worker';
@@ -9,9 +8,9 @@ import { provideServiceWorker } from '@angular/service-worker';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
-    provideHttpClient(withFetch(), withInterceptors([requestContextInterceptor])),
+    provideHttpClient(withFetch()),
     provideClientHydration(withIncrementalHydration()),
-    provideContent(withMarkdownRenderer(), withShikiHighlighter()),
+    provideContent(withMarkdownRenderer()),
     provideFileRouter(),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),

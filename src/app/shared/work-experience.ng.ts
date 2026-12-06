@@ -10,7 +10,7 @@ import DurationComponent from '@shared/duration.ng';
   imports: [NgIcon, DurationComponent],
   template: `
     <div>
-      <h2>Experiências Profissionais</h2>
+      <h2 class="section-title">Experiências Profissionais</h2>
       @for (work of works(); track $index) {
       <div class="work-item">
         <div class="info-wrap">
@@ -18,7 +18,7 @@ import DurationComponent from '@shared/duration.ng';
             <ng-icon name="matWorkOutline" size="20" />
             <span>{{ work.position }}</span>
           </h3>
-          <p>
+          <p class="section-text">
             <ng-icon name="matMapsHomeWork" size="20" />
             <span>{{ work.locale }}</span>
           </p>

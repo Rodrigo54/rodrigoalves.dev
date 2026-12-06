@@ -21,8 +21,8 @@ export const routeMeta = resolvePageMeta({
         <p>{{ subtitle }}</p>
       </ng-container>
       <article>
-        <p>Meu nome é Rodrigo Alves Mesquita, nasci em São Luis - MA.</p>
-        <p>
+        <p class="section-text">Meu nome é Rodrigo Alves Mesquita, nasci em São Luis - MA.</p>
+        <p class="section-text">
           Sou um desenvolvedor web apaixonado por criar experiências digitais que impactam positivamente a vida das
           pessoas. Eterno aluno de Typescript e Javascript, tento me esforçar para ser um bom artista da web. Meu
           objetivo é me tornar um profissional capaz de criar soluções eficazes e inovadoras para os problemas de hoje.
@@ -30,12 +30,12 @@ export const routeMeta = resolvePageMeta({
           tecnologias e tendências. No meu tempo livre, gosto de jogar video game, ler livros, assistir filmes e series,
           além de fazer trabalhos manuais. Meu sonho é viajar o mundo e conhecer culturas e povos diferentes.
         </p>
-        <p>
+        <p class="section-text">
           Acredito que a tecnologia tem o poder de mudar o mundo e me esforço para me tornar parte desse movimento.
           Aprender sempre é a melhor maneira de evoluir.
         </p>
         <div class="abilities-wrapper">
-          <h2>Habilidades</h2>
+          <h2 class="section-title">Habilidades</h2>
           <ul>
             <li>HTML5 (Web Components)</li>
             <li>CSS (Sass, Bootstrap, Materialize)</li>
@@ -46,7 +46,7 @@ export const routeMeta = resolvePageMeta({
             <li>Design Responsivo (Mobile First)</li>
           </ul>
         </div>
-        <p>Gosto sempre de aprender coisas novas e me aperfeiçoar nas que já conheço. 😉</p>
+        <p class="section-text">Gosto sempre de aprender coisas novas e me aperfeiçoar nas que já conheço. 😉</p>
         <work-experience />
         <formation />
         <social-links showAll />
@@ -60,29 +60,6 @@ export const routeMeta = resolvePageMeta({
         display: contents;
       }
       article {
-        p {
-          color: var(--text-color);
-          font-size: 1.1rem;
-          font-weight: 300;
-          line-height: 1.7;
-          letter-spacing: 0.05rem;
-          word-break: break-word;
-          margin: 0 auto 0.4rem;
-        }
-        h2 {
-          font-family: var(--font-serif);
-          color: var(--text-color);
-          font-weight: 400;
-          letter-spacing: 0.05rem;
-          line-height: 1.7;
-          word-break: break-word;
-          font-size: 1.7rem;
-          margin: 2rem auto 1rem;
-          @media (max-width: 768px) {
-            font-size: 1.4rem;
-            margin: 1.5rem auto 0.8rem;
-          }
-        }
         .abilities-wrapper {
           color: var(--text-color);
           font-size: 1.1rem;

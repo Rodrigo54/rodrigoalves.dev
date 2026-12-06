@@ -10,7 +10,7 @@ import DurationComponent from '@shared/duration.ng';
   imports: [NgIcon, DurationComponent],
   template: `
     <div>
-      <h2>Formação Acadêmica</h2>
+      <h2 class="section-title">Formação Acadêmica</h2>
       <div class="formation-item">
         @for (formation of formations(); track $index) {
         <div class="info-wrap">
@@ -18,7 +18,7 @@ import DurationComponent from '@shared/duration.ng';
             <ng-icon name="faSolidUserGraduate" size="20" />
             <span>{{ formation.name }}</span>
           </h3>
-          <p>
+          <p class="section-text">
             <ng-icon name="faSolidBuildingColumns" size="20" />
             <span>{{ formation.locale }}</span>
           </p>
@@ -29,7 +29,7 @@ import DurationComponent from '@shared/duration.ng';
       </div>
     </div>
     <div>
-      <h2>Cursos</h2>
+      <h2 class="section-title">Cursos</h2>
       <div class="formation-item">
         @for (course of courses(); track $index) {
         <a class="info-wrap" [href]="course.link" [title]="course.name" target="_blank" rel="noopener noreferrer">
@@ -41,8 +41,8 @@ import DurationComponent from '@shared/duration.ng';
             }
             {{ course.name }}
           </h3>
-          <p>{{ course.locale }} - Ano: {{ course.year }}</p>
-          <p>
+          <p class="section-text">{{ course.locale }} - Ano: {{ course.year }}</p>
+          <p class="section-text">
             {{ numberFormat(course.duration) }}
             {{ course.online ? '( Online )' : '( Presencial )' }}
           </p>
