@@ -1,21 +1,23 @@
 import { augmentAppWithServiceWorker } from '@angular/build/private';
 import * as path from 'node:path';
-import { Plugin, UserConfig } from 'vite';
+import { Plugin } from 'vite';
+
+const CLIENT_ENVIRONMENT = 'client';
 
 export function swBuildPlugin(): Plugin {
-  let config: UserConfig;
   return {
     name: 'analog-sw',
     apply: 'build',
-    config(_config) {
-      config = _config;
+    // Os builds de client e SSR rodam em paralelo como environments do Vite; o service worker
+    // só pode ser gerado depois que o client terminou de escrever o outDir dele.
+    applyToEnvironment(environment) {
+      return environment.name === CLIENT_ENVIRONMENT;
     },
     async closeBundle() {
-      if (config.build?.ssr) {
-        return;
-      }
       console.log('Building service worker');
-      await augmentAppWithServiceWorker('.', process.cwd(), path.join(process.cwd(), 'dist/client'), '/');
+      const root = process.cwd();
+      const outputPath = path.resolve(root, this.environment.config.build.outDir);
+      await augmentAppWithServiceWorker('.', root, outputPath, '/');
     },
   };
 }
