@@ -13,7 +13,7 @@
     "build": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true ng build --configuration production",
     "build:develop": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true ng build --configuration development",
     "watch": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true ng build --watch --configuration development",
-    "test": "ng test",
+    "test": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true ng test",
     "postinstall": "bun ./scripts/postinstall.ts",
     "prepare": "husky"
   },
@@ -68,11 +68,11 @@
     "baseline-browser-mapping": "^2.11.42",
     "hastscript": "^9.0.3",
     "husky": "^9.1.7",
-    "jsdom": "^27.4.0",
+    "jsdom": "^31",
     "ngxtension-plugin": "^7.3.1",
     "typescript": "~6.0.3",
     "vite": "^8.4.1",
     "vite-plugin-devtools-json": "^1.1.2",
-    "vitest": "^4.1.12"
+    "vitest": "^5"
   }
 }
