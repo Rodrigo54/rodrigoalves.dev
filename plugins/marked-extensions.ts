@@ -1,4 +1,5 @@
-import type { Tokens } from 'marked';
+import { Parser, type MarkedExtension, type Tokens } from 'marked';
+import { resetHeadings } from 'marked-gfm-heading-id';
 
 export const anchorLinkExtension = {
   renderer: {
@@ -8,6 +9,23 @@ export const anchorLinkExtension = {
         return `<a href="${token.href}" target="_blank" rel="noopener noreferrer">${token.text}</a>`;
       }
       return `<a href="${token.href}">${token.text}</a>`;
+    },
+  },
+};
+
+// O gfmHeadingId guarda o contador de slugs em estado de módulo e só o zera no preprocess.
+// O plugin de conteúdo do Analog transforma os posts em paralelo, e o parse assíncrono
+// (await do highlight no walkTokens) intercala os documentos: todos zeram o contador antes
+// de qualquer um renderizar, e headings iguais de posts diferentes ganham sufixo -1, -2...
+// A renderização é síncrona, então zerar logo antes dela isola cada documento.
+export const headingIdIsolationExtension: MarkedExtension = {
+  hooks: {
+    provideParser() {
+      if (!this.block) return Parser.parseInline;
+      return (tokens, options) => {
+        resetHeadings();
+        return Parser.parse(tokens, options);
+      };
     },
   },
 };

@@ -4,7 +4,7 @@ import analog from '@analogjs/platform';
 import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { swBuildPlugin } from './plugins/analog-sw';
-import { anchorLinkExtension, tableWrapperExtension } from './plugins/marked-extensions';
+import { anchorLinkExtension, headingIdIsolationExtension, tableWrapperExtension } from './plugins/marked-extensions';
 import { addCopyButton } from './plugins/shiki-transformer';
 import { readingTimePlugin, unsplashImagePlugin } from './plugins/vite.build.start';
 import { getBlogPosts, getBlogTags } from './plugins/vite.prerender.utils';
@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => ({
       content: {
         highlighter: 'shiki',
         markedOptions: {
-          extensions: [anchorLinkExtension, tableWrapperExtension],
+          extensions: [anchorLinkExtension, tableWrapperExtension, headingIdIsolationExtension],
         },
         shikiOptions: {
           highlight: {
