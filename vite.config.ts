@@ -5,11 +5,11 @@ import angular from '@analogjs/vite-plugin-angular';
 import nitro from '@analogjs/vite-plugin-nitro';
 import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
-import { swBuildPlugin } from './plugins/analog-sw';
-import { anchorLinkExtension, headingIdIsolationExtension, tableWrapperExtension } from './plugins/marked-extensions';
-import { addCopyButton } from './plugins/shiki-transformer';
-import { readingTimePlugin, unsplashImagePlugin } from './plugins/vite.build.start';
-import { getBlogPosts, getBlogTags } from './plugins/vite.prerender.utils';
+import { swBuildPlugin } from './plugins/analog-sw.ts';
+import { anchorLinkExtension, headingIdIsolationExtension, tableWrapperExtension } from './plugins/marked-extensions.ts';
+import { addCopyButton } from './plugins/shiki-transformer.ts';
+import { readingTimePlugin, unsplashImagePlugin } from './plugins/vite.build.start.ts';
+import { getBlogPosts, getBlogTags } from './plugins/vite.prerender.utils.ts';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
