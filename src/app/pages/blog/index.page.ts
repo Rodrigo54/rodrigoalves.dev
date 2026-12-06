@@ -11,7 +11,6 @@ export const routeMeta = resolvePageMeta();
 @Component({
   selector: 'blog-index-page',
   template: `<posts-list [postsPaginated]="postsPaginated()" />`,
-  styles: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PostsList],
 })

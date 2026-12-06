@@ -38,7 +38,6 @@ function imageLoader(config: ImageLoaderConfig): string {
     </picture>
     } }
   `,
-  styles: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FeaturedImage {
