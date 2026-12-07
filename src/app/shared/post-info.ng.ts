@@ -37,6 +37,7 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
       <span>Ouvindo </span>
       <a [href]="music().url" rel="noopener noreferrer" target="_blank">
         <span>{{ music().title }}</span>
+        <span class="visually-hidden">(abre em nova aba)</span>
       </a>
     </div>
     <div class="post-tags">

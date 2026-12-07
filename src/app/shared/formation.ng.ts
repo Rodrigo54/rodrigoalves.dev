@@ -41,6 +41,7 @@ import DurationComponent from '@shared/duration.ng';
             }
             {{ course.name }}
           </h3>
+          <span class="visually-hidden">(abre em nova aba)</span>
           <p class="section-text">{{ course.locale }} - Ano: {{ course.year }}</p>
           <p class="section-text">
             {{ numberFormat(course.duration) }}

@@ -13,21 +13,21 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     <!-- Os rótulos dizem a ação do clique (o estado seguinte), por isso não há aria-pressed. -->
     <div class="top-icons">
       <a class="icon-button" routerLink="/blog" aria-label="Ir para o blog">
-        <ng-icon name="boxHomeSolid" aria-hidden="true" />
+        <ng-icon name="boxHomeSolid" />
       </a>
     </div>
     <div class="bottom-icons">
       <button type="button" class="icon-button only-dark-scheme" (click)="toggleTheme()" aria-label="Ativar tema claro">
-        <ng-icon name="matDarkModeOutline" aria-hidden="true" />
+        <ng-icon name="matDarkModeOutline" />
       </button>
       <button type="button" class="icon-button only-light-scheme" (click)="toggleTheme()" aria-label="Ativar tema escuro">
-        <ng-icon name="matLightModeOutline" aria-hidden="true" />
+        <ng-icon name="matLightModeOutline" />
       </button>
       <button type="button" class="icon-button grid-button" (click)="toggleGrid()" [attr.aria-label]="gridLabel()">
-        <ng-icon [name]="gridIcon()" aria-hidden="true" />
+        <ng-icon [name]="gridIcon()" />
       </button>
       <button type="button" class="icon-button" (click)="toTop()" aria-label="Voltar ao topo">
-        <ng-icon name="iconoirArrowUp" aria-hidden="true" />
+        <ng-icon name="iconoirArrowUp" />
       </button>
     </div>
   `,

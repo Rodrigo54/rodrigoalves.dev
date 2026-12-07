@@ -1,7 +1,7 @@
 import { Marked } from 'marked';
 import { describe, expect, it } from 'vitest';
 
-import { tableExtension } from './marked-extensions.ts';
+import { anchorLinkExtension, tableExtension } from './marked-extensions.ts';
 
 const render = (markdown: string) => new Marked(tableExtension).parse(markdown, { async: false });
 
@@ -40,5 +40,19 @@ describe('tableExtension', () => {
 
   it('rejeita tabela sem legenda', () => {
     expect(() => render(`${TABLE}\n\nOutro parágrafo.`)).toThrow('Tabela sem legenda');
+  });
+});
+
+describe('anchorLinkExtension', () => {
+  const renderLink = (markdown: string) => new Marked(anchorLinkExtension).parse(markdown, { async: false });
+
+  it('abre link externo em nova aba e avisa o leitor de tela', () => {
+    expect(renderLink('[Site](https://exemplo.dev)')).toContain(
+      '<a href="https://exemplo.dev" target="_blank" rel="noopener noreferrer">Site<span class="visually-hidden"> (abre em nova aba)</span></a>',
+    );
+  });
+
+  it('mantém link interno na mesma aba', () => {
+    expect(renderLink('[Sobre](/about)')).toContain('<a href="/about">Sobre</a>');
   });
 });

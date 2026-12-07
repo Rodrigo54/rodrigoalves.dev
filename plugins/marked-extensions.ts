@@ -4,9 +4,9 @@ import { resetHeadings } from 'marked-gfm-heading-id';
 export const anchorLinkExtension = {
   renderer: {
     link: (token: { href: string; text: string }) => {
-      // Check if the link is external
+      // Link externo abre em nova aba, e o leitor de tela é avisado disso
       if (token.href.startsWith('http://') || token.href.startsWith('https://')) {
-        return `<a href="${token.href}" target="_blank" rel="noopener noreferrer">${token.text}</a>`;
+        return `<a href="${token.href}" target="_blank" rel="noopener noreferrer">${token.text}<span class="visually-hidden"> (abre em nova aba)</span></a>`;
       }
       return `<a href="${token.href}">${token.text}</a>`;
     },

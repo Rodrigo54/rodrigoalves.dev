@@ -11,7 +11,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         <li>
           @if (link.external) {
           <a [href]="link.url" target="_blank" rel="noopener noreferrer">
-            {{ link.label }}
+            {{ link.label }} <span class="visually-hidden">(abre em nova aba)</span>
           </a>
           } @else {
           <a [routerLink]="[link.url]" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
