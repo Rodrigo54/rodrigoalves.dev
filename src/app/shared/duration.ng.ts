@@ -1,35 +1,7 @@
 import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { matCalendarMonth } from '@ng-icons/material-icons/baseline';
-import { formatDuration, intervalToDuration } from 'date-fns';
-import { ptBR } from 'date-fns/locale/pt-BR';
-import { capitalize } from 'lodash-es';
-
-const formatData = (data: string | Date, type: 'full' | 'short') => {
-  const dateFormat = new Intl.DateTimeFormat('pt-BR', {
-    month: type === 'full' ? 'long' : '2-digit',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-  if (typeof data === 'string') {
-    data = new Date(data);
-  }
-  if (isNaN(data.getTime())) {
-    return 'Data inválida';
-  }
-  return capitalize(dateFormat.format(data));
-};
-
-const durationFormat = ({ init, end }: { init: string | Date; end: string | Date }) => {
-  const duration = intervalToDuration({
-    start: init instanceof Date ? init : new Date(init),
-    end: end instanceof Date ? end : new Date(end),
-  });
-  return formatDuration(duration, {
-    format: ['years', 'months'],
-    locale: ptBR,
-  });
-};
+import { formatElapsedTime, formatMonthYear } from '@utils/date-format';
 
 @Component({
   selector: 'duration',
@@ -41,7 +13,7 @@ const durationFormat = ({ init, end }: { init: string | Date; end: string | Date
         {{ fullInit() }}
       </time>
       -
-      <time [dateTime]="end()">
+      <time [attr.datetime]="end()">
         {{ fullEnd() }}
       </time>
       •
@@ -53,7 +25,7 @@ const durationFormat = ({ init, end }: { init: string | Date; end: string | Date
         {{ shortInit() }}
       </time>
       -
-      <time [dateTime]="end()">
+      <time [attr.datetime]="end()">
         {{ shortEnd() }}
       </time>
     </p>
@@ -110,27 +82,22 @@ export default class DurationComponent {
   init = input.required<string>();
   end = input<string>();
 
-  fullInit = computed(() => {
-    const init = this.init();
-    return formatData(init, 'full');
-  });
-
-  fullEnd = computed(() => {
-    const endDate = this.end();
-    return endDate ? formatData(endDate, 'full') : 'Até o momento';
-  });
-  fullTimeElapsed = computed(() => {
-    const init = this.init();
-    const end = this.end() ?? new Date();
-    return durationFormat({ init, end });
-  });
-
-  shortInit = computed(() => {
-    const init = this.init();
-    return formatData(init, 'short');
-  });
-  shortEnd = computed(() => {
+  initDate = computed(() => new Date(this.init()));
+  endDate = computed(() => {
     const end = this.end();
-    return end ? formatData(end, 'short') : 'Atualmente';
+    return end ? new Date(end) : undefined;
+  });
+
+  fullInit = computed(() => formatMonthYear(this.initDate(), 'long'));
+  fullEnd = computed(() => {
+    const end = this.endDate();
+    return end ? formatMonthYear(end, 'long') : 'Até o momento';
+  });
+  fullTimeElapsed = computed(() => formatElapsedTime(this.initDate(), this.endDate() ?? new Date()));
+
+  shortInit = computed(() => formatMonthYear(this.initDate(), 'short'));
+  shortEnd = computed(() => {
+    const end = this.endDate();
+    return end ? formatMonthYear(end, 'short') : 'Atualmente';
   });
 }
