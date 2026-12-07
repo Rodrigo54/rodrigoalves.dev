@@ -17,6 +17,9 @@ const GISCUS_THEMES: Record<Scheme, string> = {
   styles: `
     :host {
       display: block;
+      /* Último bloco da página: só renderiza perto da tela. A altura estimada evita pulos na rolagem. */
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 30rem;
       max-width: 75rem;
       width: 90%;
       margin: 30px auto;

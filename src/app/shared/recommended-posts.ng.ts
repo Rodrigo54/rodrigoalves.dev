@@ -34,6 +34,9 @@ import { FrontMatter } from '@utils/frontmatter.signal';
   styles: `
   :host {
     display: block;
+    /* Fica sempre abaixo do post: só renderiza perto da tela. A altura estimada evita pulos na rolagem. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 12rem;
     max-width: 75rem;
     width: 90%;
     margin: 0px auto 30px auto;
