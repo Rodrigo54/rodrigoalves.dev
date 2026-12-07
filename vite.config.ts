@@ -3,6 +3,7 @@
 import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
 import nitro from '@analogjs/vite-plugin-nitro';
+import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { swBuildPlugin } from './plugins/analog-sw.ts';
@@ -15,7 +16,8 @@ import { getBlogPosts, getBlogTags } from './plugins/vite.prerender.utils.ts';
 export default defineConfig(({ mode }) => ({
   publicDir: 'src/assets',
   build: {
-    target: ['es2020'],
+    // Alvo vem do .browserslistrc, a mesma política de navegadores do resto do projeto.
+    target: browserslistToEsbuild(),
   },
   resolve: {
     mainFields: ['module'],
