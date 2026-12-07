@@ -63,6 +63,8 @@ export default defineConfig(({ mode }) => ({
     nitro({
       prerender: {
         failOnError: true,
+        // blog.html em vez de blog/index.html: o Netlify serve /blog direto, sem 301 para /blog/.
+        autoSubfolderIndex: false,
       },
       hooks: {
         'prerender:done': generateServiceWorker,
