@@ -12,6 +12,15 @@
   outline-offset: 2px;
 }
 
+/* Movimento reduzido: a troca de rota acontece sem o cross-fade da View Transition. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
 /* Texto só para leitores de tela (ex.: "(abre em nova aba)"), fora da tela mas no fluxo de leitura. */
 .visually-hidden {
   position: absolute;

@@ -3,6 +3,7 @@ import { provideFileRouter } from '@analogjs/router';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig, isDevMode, provideZonelessChangeDetection } from '@angular/core';
 import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
+import { withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
@@ -11,7 +12,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     provideClientHydration(withIncrementalHydration()),
     provideContent(withMarkdownRenderer()),
-    provideFileRouter(),
+    // Cross-fade entre rotas onde há View Transitions; a primeira (hidratação) não anima.
+    provideFileRouter(withViewTransitions({ skipInitialTransition: true })),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
