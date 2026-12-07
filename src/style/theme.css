@@ -39,7 +39,6 @@
   --paper-color-shade: color-mix(in srgb, var(--paper-color-contrast) 10%, var(--paper-color) 90%);
   --paper-color-alt: color-mix(in srgb, var(--paper-color-contrast) 25%, var(--paper-color) 75%);
   --border-color: var(--background-color-alt);
-  --font-size: 16px;
 }
 
 /* Tipografia: o site só usa estes papéis e três pesos. Um tema com outras fontes troca só

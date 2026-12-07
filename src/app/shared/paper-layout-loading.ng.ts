@@ -39,7 +39,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
         display: block;
         z-index: 2;
         margin: -350px auto 60px auto;
-        max-width: 1200px;
+        max-width: 75rem;
         width: 90%;
         box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
         border-radius: 6px;

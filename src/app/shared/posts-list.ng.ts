@@ -33,12 +33,10 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
         grid-auto-rows: 1fr;
         @container (width < 1170px) {
           grid-template-columns: repeat(2, minmax(300px, 1fr));
-          grid-auto-rows: 250px;
           grid-auto-rows: auto;
         }
         @container (width < 768px) {
           grid-template-columns: 1fr;
-          grid-auto-rows: 250px;
           grid-auto-rows: auto;
         }
 
@@ -49,7 +47,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       flex: 1;
       display: grid;
       grid-template-columns: 1fr;
-      grid-auto-rows: 250px;
+      grid-auto-rows: minmax(15.625rem, auto);
       gap: 20px;
       padding: 20px;
       @media (max-width: 768px) {

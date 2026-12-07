@@ -31,7 +31,6 @@ body {
 
   line-height: 1;
   letter-spacing: 0.04rem;
-  font-size: var(--font-size);
   font-family: var(--font-body);
 }
 

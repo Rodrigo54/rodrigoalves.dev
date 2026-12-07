@@ -17,7 +17,7 @@ const GISCUS_THEMES: Record<Scheme, string> = {
   styles: `
     :host {
       display: block;
-      max-width: 1200px;
+      max-width: 75rem;
       width: 90%;
       margin: 30px auto;
     }

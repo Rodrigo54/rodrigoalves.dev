@@ -34,7 +34,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
   styles: `
   :host {
     display: block;
-    max-width: 1200px;
+    max-width: 75rem;
     width: 90%;
     margin: 0px auto 30px auto;
   }
