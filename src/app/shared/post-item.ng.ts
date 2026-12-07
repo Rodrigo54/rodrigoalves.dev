@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { FeaturedImage } from '@shared/featured-image.ng';
 import PostInfo from '@shared/post-info.ng';
 import { FrontMatter } from '@utils/frontmatter.signal';
-import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 
 type Info = Pick<
   FrontMatter,
@@ -13,23 +12,28 @@ type Info = Pick<
 @Component({
   selector: 'post-item',
   imports: [FeaturedImage, RouterLink, PostInfo],
-  host: {
-    '[class]': 'gridType()',
-  },
   template: `
-    <a class="image" [routerLink]="['/blog', info().slug]">
-      <featured-image [image]="image()" [alt]="info().title" />
-    </a>
-    <a class="title" [routerLink]="['/blog', info().slug]">
-      <h2>{{ info().title }}</h2>
-      <p>{{ description() }}</p>
-    </a>
-    <post-info [info]="info()" />
+    <div class="post">
+      <a class="image" [routerLink]="['/blog', info().slug]">
+        <featured-image [image]="image()" [alt]="info().title" />
+      </a>
+      <a class="title" [routerLink]="['/blog', info().slug]">
+        <h2>{{ info().title }}</h2>
+        <p>{{ description() }}</p>
+      </a>
+      <post-info [info]="info()" />
+    </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
+      /* O card se adapta ao espaço que recebe (linha da lista ou célula da grade), não à tela. */
       :host {
+        display: block;
+        container-type: inline-size;
+        height: 100%;
+      }
+      .post {
         width: 100%;
         height: 100%;
         display: grid;
@@ -39,26 +43,9 @@ type Info = Pick<
           'image title'
           'image info';
         gap: 22px;
-        @media screen and (max-width: 768px) {
+        @container (width < 40rem) {
           grid-template-columns: 1fr;
           grid-template-rows: 120px auto 1fr;
-          grid-template-areas:
-            'image'
-            'title'
-            'info';
-        }
-      }
-      :host(.cell) {
-        grid-template-columns: 1fr;
-        grid-template-rows: 120px auto 1fr;
-        grid-template-areas:
-          'image'
-          'title'
-          'info';
-
-        @media screen and (max-width: 768px) {
-          grid-template-columns: 1fr;
-          grid-template-rows: 80px auto 1fr;
           grid-template-areas:
             'image'
             'title'
@@ -136,7 +123,6 @@ type Info = Pick<
 })
 export default class PostItem {
   info = input.required<Info>();
-  gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
 
   image = computed(() => this.info().featuredImage.raw);
   description = computed(() => this.info().description);

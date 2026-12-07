@@ -11,7 +11,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     '[class]': 'gridType()',
   },
   template: `
-    <div class="posts" [class]="gridType()">
+    <div class="posts">
       @for (post of postsPaginated().postsPaginated; track post.createAt) {
       <post-item [info]="post" />
       }
@@ -26,21 +26,16 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       min-height: 100%;
       container-type: inline-size;
     }
-    :host(.cell) {
-      .posts{
-        display: grid;
-        grid-template-columns: repeat(3, minmax(300px, 1fr));
-        grid-auto-rows: 1fr;
-        @container (width < 1170px) {
-          grid-template-columns: repeat(2, minmax(300px, 1fr));
-          grid-auto-rows: auto;
-        }
-        @container (width < 768px) {
-          grid-template-columns: 1fr;
-          grid-auto-rows: auto;
-        }
-
-
+    /* Na grade o número de colunas segue a largura da lista; cada card se ajusta à própria coluna. */
+    :host(.cell) .posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      @container (width < 73.125rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+      }
+      @container (width < 48rem) {
+        grid-template-columns: 1fr;
       }
     }
     .posts {
@@ -50,7 +45,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       grid-auto-rows: minmax(15.625rem, auto);
       gap: 20px;
       padding: 20px;
-      @media (max-width: 768px) {
+      @container (width < 48rem) {
         grid-auto-rows: auto;
       }
     }
