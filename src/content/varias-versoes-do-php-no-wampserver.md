@@ -17,7 +17,7 @@ music:
   url: 'https://open.spotify.com/track/377e3RYbkuNSpZkV0yEQKE'
 timeToRead:
   minutes: 3
-  words: 512
+  words: 527
 ---
 
 Quando iniciamos um projeto do zero, fica fácil decidir qual a versão do PHP será usada.
@@ -69,6 +69,8 @@ os add-ons do wampserver 3.0.
   | PHP 7.0        | [wampserver3_x86_addon_php7.0.13.exe](https://sourceforge.net/projects/wampserver/files/WampServer%203/WampServer%203.0.0/Addons/Php/wampserver3_x86_addon_php7.0.13.exe/download) |
   | PHP 7.1        | [wampserver3_x86_addon_php7.1.0.exe](https://sourceforge.net/projects/wampserver/files/WampServer%203/WampServer%203.0.0/Addons/Php/wampserver3_x86_addon_php7.1.0.exe/download) |
   | Apache 2.2 (Opcional) | [wampserver3_x86_addon_apache2.2.31.exe](https://sourceforge.net/projects/wampserver/files/WampServer%203/WampServer%203.0.0/Addons/Apache/wampserver3_x86_addon_apache2.2.31.exe/download) |
+
+   Tabela: Add-ons do wampserver x86 para cada versão do PHP e do Apache
 
 ## PHP na linha de comando
 

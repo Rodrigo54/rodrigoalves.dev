@@ -19,7 +19,7 @@ music:
     https://open.spotify.com/intl-pt/track/6OC87jHRiovNPEUrgaqFSu?si=b860002366a54484
 timeToRead:
   minutes: 2
-  words: 382
+  words: 397
 ---
 
 Manter um blog é mais do que escrever posts.
@@ -68,7 +68,7 @@ A experiência de desenvolvimento ficou muito fluida.
 
 ![Imgur](/screenshot/wide.webp)
 
-#### No repositório do projeto você encontra as diferentes versões do blog
+No repositório do projeto você encontra as diferentes versões do blog:
 
 | Versão / Framework        | Link para o código-fonte                                                                |
 |-------------------------|-----------------------------------------------------------------------------------------|
@@ -76,6 +76,8 @@ A experiência de desenvolvimento ficou muito fluida.
 |  v2.0 / Gatsby v3              | [Ver no GitHub](https://github.com/Rodrigo54/rodrigoalves.dev/tree/version/gatsby-v3)      |
 |  v3.0 / Next.js                | [Ver no GitHub](https://github.com/Rodrigo54/rodrigoalves.dev/tree/version/nextjs)      |
 |  v4.0 / Angular + AnalogJS     | [Ver no GitHub](https://github.com/Rodrigo54/rodrigoalves.dev)                          |
+
+Tabela: Versões do blog e onde ver o código-fonte de cada uma
 
 ## 📓 Lições aprendidas
 

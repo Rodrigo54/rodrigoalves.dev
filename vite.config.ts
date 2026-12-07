@@ -7,7 +7,7 @@ import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { swBuildPlugin } from './plugins/analog-sw.ts';
-import { anchorLinkExtension, headingIdIsolationExtension, tableWrapperExtension } from './plugins/marked-extensions.ts';
+import { anchorLinkExtension, headingIdIsolationExtension, tableExtension } from './plugins/marked-extensions.ts';
 import { addCopyButton } from './plugins/shiki-transformer.ts';
 import { readingTimePlugin, unsplashImagePlugin } from './plugins/vite.build.start.ts';
 import { getBlogPosts, getBlogTags } from './plugins/vite.prerender.utils.ts';
@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => ({
       content: {
         highlighter: 'shiki',
         markedOptions: {
-          extensions: [anchorLinkExtension, tableWrapperExtension, headingIdIsolationExtension],
+          extensions: [anchorLinkExtension, tableExtension, headingIdIsolationExtension],
         },
         shikiOptions: {
           highlight: {

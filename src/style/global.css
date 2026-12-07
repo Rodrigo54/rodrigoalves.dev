@@ -104,47 +104,66 @@ main .analog-markdown {
   .table-wrapper {
     display: block;
     overflow-x: auto;
-    max-width: 100%;
+    max-inline-size: 100%;
     margin: 1.6rem auto;
+    container-type: inline-size;
 
     table {
-      max-width: 100%;
+      inline-size: 100%;
       border-collapse: collapse;
       margin: 0;
+    }
+    caption {
+      caption-side: bottom;
+      padding-block-start: 0.5rem;
+      color: var(--text-color-alt);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    th,
+    td {
+      padding: 0.625rem;
+      border: 1px solid var(--primary-color-alt);
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+    th {
+      color: var(--primary-color);
+      font-weight: var(--font-weight-bold);
+    }
+    td {
+      color: var(--text-color);
+    }
 
-      /* Tabela com 2 colunas */
-      &:has(th:nth-child(2):last-child) {
-        min-width: 320px;
-      }
-
-      /* Tabela com mais de 2 colunas */
-      &:has(th:nth-child(3)) {
-        min-width: 425px;
-      }
-
-      thead,
-      tbody,
-      tr {
-        display: table;
-        width: 100%;
-        table-layout: fixed;
-        margin: 0px;
-      }
-      th,
-      td {
-        padding: 0.625rem;
-        border: 1px solid var(--primary-color-alt);
-        text-align: left;
-        word-wrap: break-word;
-      }
-
-      th {
-        color: var(--primary-color);
-        font-weight: var(--font-weight-bold);
-      }
-
-      td {
-        color: var(--text-color);
+    /* Com 3 colunas ou mais, a tabela estreita vira uma lista de blocos, um por linha, e cada
+       célula mostra o rótulo da coluna (data-label). Duas colunas cabem até em 320px. */
+    @container (width < 37.5rem) {
+      table:has(th:nth-child(3)) {
+        display: flex;
+        flex-direction: column;
+        tbody,
+        tr,
+        td {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        caption {
+          order: 1;
+        }
+        tr {
+          border: 1px solid var(--primary-color-alt);
+          margin-block-end: 1rem;
+        }
+        td {
+          border: none;
+          &::before {
+            content: attr(data-label) ': ';
+            color: var(--primary-color);
+            font-weight: var(--font-weight-bold);
+          }
+        }
       }
     }
   }
