@@ -6,7 +6,7 @@ import nitro from '@analogjs/vite-plugin-nitro';
 import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
-import { swBuildPlugin } from './plugins/analog-sw.ts';
+import { generateServiceWorker } from './plugins/analog-sw.ts';
 import { anchorLinkExtension, headingIdIsolationExtension, tableExtension } from './plugins/marked-extensions.ts';
 import { CODE_COLOR_REPLACEMENTS, CODE_THEMES } from './plugins/shiki-themes.ts';
 import { addCopyButton } from './plugins/shiki-transformer.ts';
@@ -64,10 +64,12 @@ export default defineConfig(({ mode }) => ({
       prerender: {
         failOnError: true,
       },
+      hooks: {
+        'prerender:done': generateServiceWorker,
+      },
     }),
     unsplashImagePlugin(),
     readingTimePlugin(),
-    swBuildPlugin(),
     devtoolsJson(),
   ] as PluginOption[],
   test: {

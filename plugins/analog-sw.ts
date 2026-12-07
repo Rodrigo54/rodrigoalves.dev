@@ -1,23 +1,16 @@
 import { augmentAppWithServiceWorker } from '@angular/build/private';
 import * as path from 'node:path';
-import { Plugin } from 'vite';
 
-const CLIENT_ENVIRONMENT = 'client';
+/** Pasta publicada (netlify.toml): o Analog copia o client para cá e o prerender grava as páginas por cima. */
+const PUBLIC_DIR = 'dist/analog/public';
 
-export function swBuildPlugin(): Plugin {
-  return {
-    name: 'analog-sw',
-    apply: 'build',
-    // Os builds de client e SSR rodam em paralelo como environments do Vite; o service worker
-    // só pode ser gerado depois que o client terminou de escrever o outDir dele.
-    applyToEnvironment(environment) {
-      return environment.name === CLIENT_ENVIRONMENT;
-    },
-    async closeBundle() {
-      console.log('Building service worker');
-      const root = process.cwd();
-      const outputPath = path.resolve(root, this.environment.config.build.outDir);
-      await augmentAppWithServiceWorker('.', root, outputPath, '/');
-    },
-  };
+/**
+ * Gera o service worker (ngsw-worker.js e ngsw.json) sobre a pasta publicada. Precisa rodar depois do
+ * prerender: ele reescreve o index.html, e um ngsw.json com o hash antigo deixa o worker degradado
+ * (falha na inicialização e segura cada navegação por segundos).
+ */
+export async function generateServiceWorker() {
+  console.log('Building service worker');
+  const root = process.cwd();
+  await augmentAppWithServiceWorker('.', root, path.resolve(root, PUBLIC_DIR), '/');
 }
