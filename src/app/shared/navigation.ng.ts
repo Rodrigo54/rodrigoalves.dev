@@ -14,7 +14,12 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
             {{ link.label }} <span class="visually-hidden">(abre em nova aba)</span>
           </a>
           } @else {
-          <a [routerLink]="[link.url]" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a
+            [routerLink]="[link.url]"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
             {{ link.label }}
           </a>
           }
