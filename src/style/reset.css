@@ -14,7 +14,6 @@
 html,
 body {
   display: block;
-  color-scheme: light dark;
   max-height: 100dvh;
   max-width: 100dvw;
   margin: 0px;

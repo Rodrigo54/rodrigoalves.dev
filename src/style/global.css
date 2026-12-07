@@ -1,8 +1,24 @@
-/* Aplicado em todo elemento (e não só no :root) porque hoje as variáveis do tema
-   escolhido são injetadas no body; assim cada barra resolve as cores do tema ativo. */
+/* scrollbar-color é herdado; scrollbar-width não, por isso vai em todo elemento. */
+:root {
+  scrollbar-color: oklab(from var(--background-color-shade) 0.5 a b) var(--background-color-shade);
+}
 * {
   scrollbar-width: thin;
-  scrollbar-color: oklab(from var(--background-color-shade) 0.5 a b) var(--background-color-shade);
+}
+
+/* Mostram um elemento só no esquema que está renderizado (sistema ou escolha manual
+   na <meta name="color-scheme">), sem depender de JS nem da hidratação. */
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='dark'])) .only-dark-scheme,
+  :root:has(> head > meta[name='color-scheme'][content='dark']) .only-light-scheme {
+    display: none;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .only-light-scheme,
+  :root:has(> head > meta[name='color-scheme'][content='light']) .only-dark-scheme {
+    display: none;
+  }
 }
 
 /* Título e texto das seções de página (ex.: /about e os componentes que ela compõe).
@@ -205,9 +221,11 @@ main .analog-markdown {
     margin-bottom: 0;
   }
 }
+.shiki {
+  background: var(--background-color);
+}
 .shiki,
 .shiki > code span {
-  background: var(--background-color);
   font-family: var(--font-mono) !important;
   font-weight: 400 !important;
   line-height: 1.4 !important;

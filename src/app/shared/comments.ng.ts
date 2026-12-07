@@ -1,5 +1,11 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, DOCUMENT, effect, inject } from '@angular/core';
-import { injectLocalStorage } from 'ngxtension/inject-local-storage';
+import { ColorScheme, Scheme } from '@utils/color-scheme.service';
+
+const GISCUS_THEMES: Record<Scheme, string> = {
+  dark: 'noborder_dark',
+  // Paleta clara que também atende quem tem tritanopia.
+  light: 'light_tritanopia',
+};
 
 @Component({
   selector: 'comments',
@@ -29,11 +35,10 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 })
 export class Comments {
   document = inject(DOCUMENT);
-  theme = injectLocalStorage<'light' | 'dark'>('theme', { defaultValue: 'dark' });
+  colorScheme = inject(ColorScheme);
 
   #themeRef = effect(() => {
-    const theme = this.theme();
-    const giscusTheme = theme === 'dark' ? 'noborder_dark' : 'light_tritanopia';
+    const giscusTheme = GISCUS_THEMES[this.colorScheme.scheme()];
     this.sendMessage({
       setConfig: {
         theme: giscusTheme,
@@ -42,8 +47,7 @@ export class Comments {
   });
 
   #ref = afterNextRender(() => {
-    const theme = this.theme();
-    const giscusTheme = theme === 'dark' ? 'noborder_dark' : 'noborder_light';
+    const giscusTheme = GISCUS_THEMES[this.colorScheme.scheme()];
     const giscusScript = this.document.createElement('script');
     giscusScript.src = 'https://giscus.app/client.js';
     giscusScript.setAttribute('src', 'https://giscus.app/client.js');

@@ -5,6 +5,17 @@
     <title>Rodrigo .Dev</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Aplica o tema escolhido antes do primeiro paint (evita piscar). Só isso: o resto
+         fica no serviço ColorScheme. A chave e o formato JSON vêm do injectLocalStorage. -->
+    <script>
+      try {
+        const theme = JSON.parse(localStorage.getItem('theme'));
+        if (theme === 'light' || theme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = theme;
+        }
+      } catch {}
+    </script>
     <link rel="shortcut icon" href="/icons/icon-512x512.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!-- Cor da barra de endereço (Android) -->

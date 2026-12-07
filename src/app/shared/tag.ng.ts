@@ -28,7 +28,7 @@ import { RouterLink } from '@angular/router';
         &:focus {
           border-color: var(--tag-color);
           background-color: var(--tag-color);
-          color: light-dark(white, black);
+          color: contrast-color(var(--tag-color));
         }
       }
     }
@@ -36,7 +36,7 @@ import { RouterLink } from '@angular/router';
       --tag-color: hsl(348, 100%, 61%);
     }
     .nodejs {
-      --tag-color: hsl(128, 100%, 30%);
+      --tag-color: light-dark(hsl(128, 100%, 30%), hsl(128, 100%, 40%));
     }
     .react {
       --tag-color: hsl(190, 45%, 50%);
@@ -45,19 +45,11 @@ import { RouterLink } from '@angular/router';
       --tag-color: hsl(204, 86%, 53%);
     }
     .jekyll {
-      --tag-color: hsl(40, 70%, 40.00%);
+      --tag-color: light-dark(hsl(40, 70%, 40%), hsl(48, 100%, 50%));
     }
     .php {
       --tag-color: hsl(230, 30%, 65%);
       text-transform: uppercase;
-    }
-    @scope (html[data-theme="default-dark"]) {
-      .jekyll {
-        --tag-color: hsl(48, 100%, 50%);
-      }
-      .nodejs {
-        --tag-color: hsl(128, 100%, 40%);
-      }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
