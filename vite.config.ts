@@ -8,6 +8,7 @@ import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { swBuildPlugin } from './plugins/analog-sw.ts';
 import { anchorLinkExtension, headingIdIsolationExtension, tableExtension } from './plugins/marked-extensions.ts';
+import { CODE_COLOR_REPLACEMENTS, CODE_THEMES } from './plugins/shiki-themes.ts';
 import { addCopyButton } from './plugins/shiki-transformer.ts';
 import { readingTimePlugin, unsplashImagePlugin } from './plugins/vite.build.start.ts';
 import { getBlogPosts, getBlogTags } from './plugins/vite.prerender.utils.ts';
@@ -34,15 +35,13 @@ export default defineConfig(({ mode }) => ({
         shikiOptions: {
           highlight: {
             transformers: [addCopyButton()],
-            themes: {
-              light: 'light-plus',
-              dark: 'dark-plus',
-            },
+            themes: CODE_THEMES,
+            colorReplacements: CODE_COLOR_REPLACEMENTS,
             defaultColor: false,
             cssVariablePrefix: '--shiki-',
           },
           highlighter: {
-            themes: ['light-plus', 'dark-plus'],
+            themes: Object.values(CODE_THEMES),
             additionalLangs: ['shellscript', 'bat'],
           },
         },

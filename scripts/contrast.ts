@@ -1,11 +1,16 @@
 /**
  * Contraste WCAG dos pares texto/fundo do tema, nos esquemas claro e escuro.
  * Lê os tokens direto do CSS e resolve o subconjunto que o tema usa: var(), light-dark(),
- * color-mix() e contrast-color(). Rodar: `bun scripts/contrast.ts` (sai com erro se algum par reprovar).
+ * color-mix() e contrast-color(). Inclui cada cor que o Shiki gera nos blocos de código dos posts.
+ * Rodar: `bun scripts/contrast.ts` (sai com erro se algum par reprovar).
  */
 import Color from 'colorjs.io';
-import { readFileSync } from 'node:fs';
+import { Lexer, type Token, type Tokens } from 'marked';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { bundledLanguages, createHighlighter, type BundledLanguage } from 'shiki';
+
+import { CODE_COLOR_REPLACEMENTS, CODE_THEMES } from '../plugins/shiki-themes.ts';
 
 export type Scheme = 'light' | 'dark';
 type Tokens = Record<string, string>;
@@ -30,9 +35,15 @@ const BLACK = new Color('black');
 
 const THEME_CSS = readProjectFile('../src/style/theme.css');
 const TAG_COMPONENT = readProjectFile('../src/app/shared/tag.ng.ts');
+const CONTENT_DIR = resolveProjectPath('../src/content/');
+
+/** Caminho relativo a este arquivo. Sempre via variável: o Vite reescreve `new URL('literal', import.meta.url)`. */
+function resolveProjectPath(relativePath: string) {
+  return fileURLToPath(new URL(relativePath, import.meta.url));
+}
 
 function readProjectFile(relativePath: string) {
-  return readFileSync(fileURLToPath(new URL(relativePath, import.meta.url)), 'utf-8');
+  return readFileSync(resolveProjectPath(relativePath), 'utf-8');
 }
 
 function parseTokens(css: string): Tokens {
@@ -143,9 +154,9 @@ export function getContrastPairs(): ContrastPair[] {
   ];
 }
 
-export function measureContrast(scheme: Scheme): ContrastResult[] {
+function measurePairs(pairs: ContrastPair[], scheme: Scheme): ContrastResult[] {
   const themeTokens = parseTokens(THEME_CSS);
-  return getContrastPairs().map((pair) => {
+  return pairs.map((pair) => {
     const tokens = { ...themeTokens, ...pair.tokens };
     const foreground = resolveColor(pair.foreground, tokens, scheme);
     const background = resolveColor(pair.background, tokens, scheme);
@@ -153,8 +164,62 @@ export function measureContrast(scheme: Scheme): ContrastResult[] {
   });
 }
 
+export function measureContrast(scheme: Scheme): ContrastResult[] {
+  return measurePairs(getContrastPairs(), scheme);
+}
+
+/** Blocos de código dos posts, também os de dentro de listas e citações. */
+function readCodeBlocks(): Tokens.Code[] {
+  const collect = (token: Token): Token[] => [
+    token,
+    ...('tokens' in token && token.tokens ? token.tokens.flatMap(collect) : []),
+    ...(token.type === 'list' ? (token as Tokens.List).items.flatMap(collect) : []),
+  ];
+  return readdirSync(CONTENT_DIR)
+    .filter((file) => file.endsWith('.md'))
+    .flatMap((file) => new Lexer().lex(readFileSync(CONTENT_DIR + file, 'utf-8')).flatMap(collect))
+    .filter((token): token is Tokens.Code => token.type === 'code');
+}
+
+/** A linguagem é a primeira palavra da cerca (o resto é o nome do arquivo); sem gramática, vira texto. */
+function getBlockLanguage(block: Tokens.Code): BundledLanguage | 'text' {
+  const language = block.lang?.split(' ')[0] ?? '';
+  return language in bundledLanguages ? (language as BundledLanguage) : 'text';
+}
+
+/** Cada cor que o tema do esquema pinta nos blocos de código, como par texto/fundo do bloco. */
+export async function getCodeContrastPairs(scheme: Scheme): Promise<ContrastPair[]> {
+  const blocks = readCodeBlocks();
+  const languages = [...new Set(blocks.map(getBlockLanguage))].filter((language) => language !== 'text');
+  const theme = CODE_THEMES[scheme];
+  const highlighter = await createHighlighter({ themes: [theme], langs: languages });
+  const defaultColor = highlighter.getTheme(theme).fg;
+  const colors = new Set(
+    blocks.flatMap((block) =>
+      highlighter
+        .codeToTokens(block.text, { lang: getBlockLanguage(block), theme, colorReplacements: CODE_COLOR_REPLACEMENTS })
+        .tokens.flat()
+        .filter((token) => token.content.trim())
+        .map((token) => (token.color ?? defaultColor).toLowerCase()),
+    ),
+  );
+  highlighter.dispose();
+  return [...colors].map((color) => ({
+    name: `código ${theme} ${color}`,
+    foreground: color,
+    background: 'var(--background-color)',
+    minRatio: TEXT_RATIO,
+  }));
+}
+
+export async function measureCodeContrast(scheme: Scheme): Promise<ContrastResult[]> {
+  return measurePairs(await getCodeContrastPairs(scheme), scheme);
+}
+
 if (import.meta.main) {
-  const results = (['light', 'dark'] as const).flatMap(measureContrast);
+  const schemes = ['light', 'dark'] as const;
+  const codeResults = await Promise.all(schemes.map(measureCodeContrast));
+  const results = [...schemes.flatMap(measureContrast), ...codeResults.flat()];
   console.table(
     results.map(({ scheme, name, ratio, minRatio }) => ({
       esquema: scheme,
