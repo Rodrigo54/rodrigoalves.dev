@@ -207,7 +207,6 @@ main .analog-markdown {
     color: var(--primary-color);
     text-decoration: none;
     line-height: 1.4;
-    transition: border-bottom 0.5s;
     svg {
       color: var(--primary-color);
     }

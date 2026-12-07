@@ -45,7 +45,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         font-family: var(--font-body);
         font-size: 1.2rem;
         text-decoration: none;
-        transition: all 0.3s;
+        transition: color 0.3s;
       }
       a:hover,
       a.active {

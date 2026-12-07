@@ -82,6 +82,14 @@ type Info = Pick<
           width: 100%;
           height: 100%;
           aspect-ratio: 16 / 9;
+          scale: 1;
+          transition: filter 0.2s ease-in-out;
+          /* O zoom no hover é movimento: só para quem não pediu movimento reduzido. O escurecer fica. */
+          @media (prefers-reduced-motion: no-preference) {
+            transition:
+              filter 0.2s ease-in-out,
+              scale 0.2s ease-in-out;
+          }
         }
       }
       h2 {
@@ -114,8 +122,9 @@ type Info = Pick<
       :host:has(a:hover) {
         img {
           filter: brightness(0.8);
-          transform: scale(1.1);
-          transition: all 0.2s ease-in-out;
+          @media (prefers-reduced-motion: no-preference) {
+            scale: 1.1;
+          }
         }
         h2,
         p {

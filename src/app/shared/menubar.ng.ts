@@ -91,7 +91,8 @@ export default class Menubar {
   gridIcon = linkedSignal(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
 
   toTop() {
-    this.document.getElementById('content')?.scroll({ top: 0, behavior: 'smooth' });
+    const prefersReducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.document.getElementById('content')?.scroll({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
   }
 
   toggleGrid() {
