@@ -6,6 +6,12 @@
   scrollbar-width: thin;
 }
 
+/* Foco de teclado igual em todo o site: só aparece na navegação por teclado (não no clique). */
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
 /* Mostram um elemento só no esquema que está renderizado (sistema ou escolha manual
    na <meta name="color-scheme">), sem depender de JS nem da hidratação. */
 @media (prefers-color-scheme: light) {

@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, inject, linkedSignal, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DOCUMENT, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { boxHomeSolid } from '@ng-icons/boxicons/solid';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -10,14 +10,25 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 @Component({
   selector: 'menubar',
   template: `
+    <!-- Os rótulos dizem a ação do clique (o estado seguinte), por isso não há aria-pressed. -->
     <div class="top-icons">
-      <ng-icon name="boxHomeSolid" [routerLink]="['/blog']" aria-hidden="false" aria-label="Go to blog" />
+      <a class="icon-button" routerLink="/blog" aria-label="Ir para o blog">
+        <ng-icon name="boxHomeSolid" aria-hidden="true" />
+      </a>
     </div>
     <div class="bottom-icons">
-      <ng-icon class="only-dark-scheme" (click)="toggleTheme()" name="matDarkModeOutline" aria-label="Toggle theme" />
-      <ng-icon class="only-light-scheme" (click)="toggleTheme()" name="matLightModeOutline" aria-label="Toggle theme" />
-      <ng-icon class="grid-icon" [name]="gridIcon()" (click)="toggleGrid()" aria-label="Toggle grid" />
-      <ng-icon (click)="toTop()" name="iconoirArrowUp" aria-label="Scroll to top" />
+      <button type="button" class="icon-button only-dark-scheme" (click)="toggleTheme()" aria-label="Ativar tema claro">
+        <ng-icon name="matDarkModeOutline" aria-hidden="true" />
+      </button>
+      <button type="button" class="icon-button only-light-scheme" (click)="toggleTheme()" aria-label="Ativar tema escuro">
+        <ng-icon name="matLightModeOutline" aria-hidden="true" />
+      </button>
+      <button type="button" class="icon-button grid-button" (click)="toggleGrid()" [attr.aria-label]="gridLabel()">
+        <ng-icon [name]="gridIcon()" aria-hidden="true" />
+      </button>
+      <button type="button" class="icon-button" (click)="toTop()" aria-label="Voltar ao topo">
+        <ng-icon name="iconoirArrowUp" aria-hidden="true" />
+      </button>
     </div>
   `,
   styles: [
@@ -39,7 +50,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
           padding: 0.8rem 1rem;
         }
         @media (max-width: 768px) {
-          .grid-icon {
+          .grid-button {
             display: none;
           }
         }
@@ -62,7 +73,12 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       .bottom-icons {
         grid-area: bottom-icons;
       }
-      ng-icon {
+      .icon-button {
+        display: inline-flex;
+        padding: 0;
+        border: none;
+        background: none;
+        color: inherit;
         cursor: pointer;
         transition: color 0.5s;
         &:hover {
@@ -88,7 +104,8 @@ export default class Menubar {
   document = inject(DOCUMENT);
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
   colorScheme = inject(ColorScheme);
-  gridIcon = linkedSignal(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
+  gridIcon = computed(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
+  gridLabel = computed(() => (this.gridType() === 'row' ? 'Mostrar posts em grade' : 'Mostrar posts em lista'));
 
   toTop() {
     const prefersReducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;

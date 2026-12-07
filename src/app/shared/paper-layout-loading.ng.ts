@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'paper-layout-loading',
+  host: { 'aria-busy': 'true' },
   template: `
     <div class="thumbnail">
       <div class="loading-thumbnail"></div>

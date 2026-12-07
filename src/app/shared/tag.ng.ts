@@ -29,7 +29,7 @@ import { RouterLink } from '@angular/router';
         background-color: var(--tag-background-color);
 
         &:hover,
-        &:focus {
+        &:focus-visible {
           border-color: var(--tag-color);
           background-color: var(--tag-color);
           color: contrast-color(var(--tag-color));

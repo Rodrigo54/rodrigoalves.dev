@@ -131,6 +131,7 @@ export function getContrastPairs(): ContrastPair[] {
     { name: 'texto no papel', foreground: 'var(--text-color)', background: 'var(--paper-color)', minRatio: TEXT_RATIO },
     { name: 'texto secundário no papel', foreground: 'var(--text-color-alt)', background: 'var(--paper-color)', minRatio: TEXT_RATIO },
     { name: 'link no papel', foreground: 'var(--primary-color)', background: 'var(--paper-color)', minRatio: TEXT_RATIO },
+    { name: 'anel de foco no fundo', foreground: 'var(--primary-color)', background: 'var(--background-color)', minRatio: NON_TEXT_RATIO },
     { name: 'linguagem do bloco de código', foreground: 'var(--text-color-alt)', background: 'var(--background-color)', minRatio: TEXT_RATIO },
     {
       name: 'botão copiar (hover)',
