@@ -43,12 +43,12 @@
 }
 
 /* Tipografia: o site só usa estes papéis e três pesos. Um tema com outras fontes troca só
-   estas variáveis, e cada fonte precisa ter os três pesos em normal e itálico (font-synthesis
-   está desligado, o navegador não inventa negrito nem itálico). */
+   estas variáveis (e as faces em fonts.css), e cada fonte precisa ter os três pesos em normal e
+   itálico (font-synthesis está desligado, o navegador não inventa negrito nem itálico). */
 :root {
-  --font-heading: 'Merriweather', serif;
-  --font-body: 'Open Sans', sans-serif;
-  --font-code: 'Fira Code', monospace;
+  --font-heading: 'Merriweather', 'Merriweather Fallback', serif;
+  --font-body: 'Open Sans', 'Open Sans Fallback', sans-serif;
+  --font-code: 'Fira Code', 'Fira Code Fallback', monospace;
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-bold: 700;

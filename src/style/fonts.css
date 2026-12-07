@@ -1,0 +1,160 @@
+/* Fontes do tema, servidas do próprio site: variáveis (eixo wght 300–700), só o subset latin
+   (o conteúdo é pt-BR; emoji vêm da fonte do sistema). Fira Code não tem itálico. */
+@font-face {
+  font-family: 'Merriweather';
+  src: url('/fonts/merriweather-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Merriweather';
+  src: url('/fonts/merriweather-italic-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/open-sans-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/open-sans-italic-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fira Code';
+  src: url('/fonts/fira-code-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* Fallbacks com as métricas das web fonts, para a troca não mexer no layout.
+   Gerado por `bun scripts/font-fallbacks.ts`: rode de novo se trocar alguma fonte. */
+@font-face {
+  font-family: 'Merriweather Fallback';
+  src: local('Georgia');
+  font-style: normal;
+  font-weight: 300 400;
+  size-adjust: 106.29%;
+  ascent-override: 92.57%;
+  descent-override: 25.68%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Merriweather Fallback';
+  src: local('Georgia Bold');
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 106.29%;
+  ascent-override: 92.57%;
+  descent-override: 25.68%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Merriweather Fallback';
+  src: local('Georgia Italic');
+  font-style: italic;
+  font-weight: 300 400;
+  size-adjust: 106.29%;
+  ascent-override: 92.57%;
+  descent-override: 25.68%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Merriweather Fallback';
+  src: local('Georgia Bold Italic');
+  font-style: italic;
+  font-weight: 700;
+  size-adjust: 106.29%;
+  ascent-override: 92.57%;
+  descent-override: 25.68%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial');
+  font-style: normal;
+  font-weight: 300 400;
+  size-adjust: 104.18%;
+  ascent-override: 102.60%;
+  descent-override: 28.12%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial Bold');
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 104.18%;
+  ascent-override: 102.60%;
+  descent-override: 28.12%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial Italic');
+  font-style: italic;
+  font-weight: 300 400;
+  size-adjust: 104.18%;
+  ascent-override: 102.60%;
+  descent-override: 28.12%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial Bold Italic');
+  font-style: italic;
+  font-weight: 700;
+  size-adjust: 104.18%;
+  ascent-override: 102.60%;
+  descent-override: 28.12%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Fira Code Fallback';
+  src: local('Courier New');
+  font-style: normal;
+  font-weight: 300 400;
+  size-adjust: 99.98%;
+  ascent-override: 99.02%;
+  descent-override: 32.21%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Fira Code Fallback';
+  src: local('Courier New Bold');
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 99.98%;
+  ascent-override: 99.02%;
+  descent-override: 32.21%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Fira Code Fallback';
+  src: local('Courier New Italic');
+  font-style: italic;
+  font-weight: 300 400;
+  size-adjust: 99.98%;
+  ascent-override: 99.02%;
+  descent-override: 32.21%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: 'Fira Code Fallback';
+  src: local('Courier New Bold Italic');
+  font-style: italic;
+  font-weight: 700;
+  size-adjust: 99.98%;
+  ascent-override: 99.02%;
+  descent-override: 32.21%;
+  line-gap-override: 0.00%;
+}
