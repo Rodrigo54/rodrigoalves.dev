@@ -1,16 +1,8 @@
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--background-color-shade);
-}
-::-webkit-scrollbar-thumb {
-  background: oklab(from var(--background-color-shade) 0.5 a b);
-  border-radius: 6px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-color);
+/* Aplicado em todo elemento (e não só no :root) porque hoje as variáveis do tema
+   escolhido são injetadas no body; assim cada barra resolve as cores do tema ativo. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: oklab(from var(--background-color-shade) 0.5 a b) var(--background-color-shade);
 }
 
 /* Título e texto das seções de página (ex.: /about e os componentes que ela compõe).
