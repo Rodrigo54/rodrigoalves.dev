@@ -63,7 +63,7 @@ export const routeMeta = resolvePageMeta({
         .abilities-wrapper {
           color: var(--text-color);
           font-size: 1.1rem;
-          font-weight: 300;
+          font-weight: var(--font-weight-light);
           line-height: 1.7;
           letter-spacing: 0.05rem;
           word-break: break-word;

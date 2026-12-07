@@ -16,9 +16,9 @@ import { RouterLink } from '@angular/router';
            para manter 4.5:1 sobre o fundo tingido (conferido por scripts/contrast.ts). */
         --tag-text-color: light-dark(color-mix(in oklab, var(--tag-color), black 30%), var(--tag-color));
         --tag-background-color: color-mix(in srgb, var(--tag-color), var(--background-color) 85%);
-        font-family: var(--font-serif);
+        font-family: var(--font-heading);
         text-transform: capitalize;
-        font-weight: 800;
+        font-weight: var(--font-weight-bold);
         font-size: calc(var(--post-info__font-size, 1rem) - 0.1rem);
         border-width: 1px;
         border-style: solid;

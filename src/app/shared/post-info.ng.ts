@@ -68,7 +68,7 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
           }
           * {
             font-size: var(--post-info__font-size, 1rem);
-            font-family: var(--font-serif);
+            font-family: var(--font-heading);
           }
         }
       }

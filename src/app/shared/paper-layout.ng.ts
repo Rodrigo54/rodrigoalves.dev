@@ -65,18 +65,18 @@ import { FeaturedImage } from '@shared/featured-image.ng';
         padding: 25px;
         padding-bottom: 0px;
         h1 {
-          font-family: var(--font-serif);
-          font-weight: 800;
+          font-family: var(--font-heading);
+          font-weight: var(--font-weight-bold);
           letter-spacing: 0.1rem;
           line-height: 1.4;
           word-break: break-word;
           font-size: 2.2rem;
         }
         p {
-          font-family: var(--font-sans);
+          font-family: var(--font-body);
           line-height: 1.4;
           font-size: 1.5rem;
-          font-weight: 300;
+          font-weight: var(--font-weight-light);
         }
       }
       .paper-content {

@@ -69,7 +69,7 @@ const durationFormat = ({ init, end }: { init: string | Date; end: string | Date
       :host {
         display: block;
         color: var(--text-color);
-        font-family: var(--font-sans);
+        font-family: var(--font-body);
         margin: 0px;
         container-type: inline-size;
         width: 100%;
@@ -80,7 +80,7 @@ const durationFormat = ({ init, end }: { init: string | Date; end: string | Date
           gap: 10px;
 
           line-height: 1;
-          font-weight: 200;
+          font-weight: var(--font-weight-light);
           font-size: 1.1rem;
           margin: 0px;
         }

@@ -25,9 +25,9 @@
    Classes globais porque o encapsulamento do Angular não deixa o estilo de um
    componente alcançar os elementos dos componentes filhos. */
 .section-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   color: var(--text-color);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0.05rem;
   line-height: 1.7;
   word-break: break-word;
@@ -41,7 +41,7 @@
 .section-text {
   color: var(--text-color);
   font-size: 1.1rem;
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   line-height: 1.7;
   letter-spacing: 0.05rem;
   word-break: break-word;
@@ -49,7 +49,7 @@
 }
 
 main .analog-markdown {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   overflow-x: auto;
   max-width: 100%;
   display: block;
@@ -65,7 +65,7 @@ main .analog-markdown {
   .button-post {
     color: var(--text-color);
     font-size: 1rem;
-    font-weight: 300;
+    font-weight: var(--font-weight-light);
     line-height: 1.7;
     letter-spacing: 0.05rem;
     word-break: break-word;
@@ -140,7 +140,7 @@ main .analog-markdown {
 
       th {
         color: var(--primary-color);
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
       }
 
       td {
@@ -177,8 +177,8 @@ main .analog-markdown {
   h4,
   h5 {
     margin: 2rem auto 1rem;
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-regular);
     letter-spacing: 0.05rem;
     line-height: 1.4;
   }
@@ -198,7 +198,7 @@ main .analog-markdown {
     font-size: 0.8rem;
   }
   strong {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
   .instagram-media {
     margin: 1rem auto !important;
@@ -226,8 +226,8 @@ main .analog-markdown {
 }
 .shiki,
 .shiki > code span {
-  font-family: var(--font-mono) !important;
-  font-weight: 400 !important;
+  font-family: var(--font-code) !important;
+  font-weight: var(--font-weight-regular) !important;
   line-height: 1.4 !important;
   text-decoration: none !important;
 }
@@ -249,9 +249,9 @@ main .analog-markdown {
 
     & .lang {
       font-size: 0.75rem;
-      font-weight: 500;
+      font-weight: var(--font-weight-regular);
       text-transform: lowercase;
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       letter-spacing: 0.05em;
       color: var(--text-color-alt) !important;
       user-select: none;

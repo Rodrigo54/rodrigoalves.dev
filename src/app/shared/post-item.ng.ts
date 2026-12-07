@@ -86,9 +86,9 @@ type Info = Pick<
       }
       h2 {
         color: var(--text-color);
-        font-family: var(--font-serif);
+        font-family: var(--font-heading);
         font-size: 1.4rem;
-        font-weight: 400;
+        font-weight: var(--font-weight-regular);
         line-height: 1.2;
         margin: 0px;
         display: -webkit-box;
