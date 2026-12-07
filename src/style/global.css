@@ -1,25 +1,58 @@
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* scrollbar-color é herdado; scrollbar-width não, por isso vai em todo elemento. */
+:root {
+  scrollbar-color: oklab(from var(--background-color-shade) 0.5 a b) var(--background-color-shade);
 }
-::-webkit-scrollbar-track {
-  background: var(--background-color-shade);
+* {
+  scrollbar-width: thin;
 }
-::-webkit-scrollbar-thumb {
-  background: oklab(from var(--background-color-shade) 0.5 a b);
-  border-radius: 6px;
+
+/* Foco de teclado igual em todo o site: só aparece na navegação por teclado (não no clique). */
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-color);
+
+/* Movimento reduzido: a troca de rota acontece sem o cross-fade da View Transition. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* Texto só para leitores de tela (ex.: "(abre em nova aba)"), fora da tela mas no fluxo de leitura. */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Mostram um elemento só no esquema que está renderizado (sistema ou escolha manual
+   na <meta name="color-scheme">), sem depender de JS nem da hidratação. */
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='dark'])) .only-dark-scheme,
+  :root:has(> head > meta[name='color-scheme'][content='dark']) .only-light-scheme {
+    display: none;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .only-light-scheme,
+  :root:has(> head > meta[name='color-scheme'][content='light']) .only-dark-scheme {
+    display: none;
+  }
 }
 
 /* Título e texto das seções de página (ex.: /about e os componentes que ela compõe).
    Classes globais porque o encapsulamento do Angular não deixa o estilo de um
    componente alcançar os elementos dos componentes filhos. */
 .section-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   color: var(--text-color);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0.05rem;
   line-height: 1.7;
   word-break: break-word;
@@ -33,7 +66,7 @@
 .section-text {
   color: var(--text-color);
   font-size: 1.1rem;
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   line-height: 1.7;
   letter-spacing: 0.05rem;
   word-break: break-word;
@@ -41,7 +74,7 @@
 }
 
 main .analog-markdown {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   overflow-x: auto;
   max-width: 100%;
   display: block;
@@ -57,7 +90,7 @@ main .analog-markdown {
   .button-post {
     color: var(--text-color);
     font-size: 1rem;
-    font-weight: 300;
+    font-weight: var(--font-weight-light);
     line-height: 1.7;
     letter-spacing: 0.05rem;
     word-break: break-word;
@@ -96,47 +129,66 @@ main .analog-markdown {
   .table-wrapper {
     display: block;
     overflow-x: auto;
-    max-width: 100%;
+    max-inline-size: 100%;
     margin: 1.6rem auto;
+    container-type: inline-size;
 
     table {
-      max-width: 100%;
+      inline-size: 100%;
       border-collapse: collapse;
       margin: 0;
+    }
+    caption {
+      caption-side: bottom;
+      padding-block-start: 0.5rem;
+      color: var(--text-color-alt);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    th,
+    td {
+      padding: 0.625rem;
+      border: 1px solid var(--primary-color-alt);
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+    th {
+      color: var(--primary-color);
+      font-weight: var(--font-weight-bold);
+    }
+    td {
+      color: var(--text-color);
+    }
 
-      /* Tabela com 2 colunas */
-      &:has(th:nth-child(2):last-child) {
-        min-width: 320px;
-      }
-
-      /* Tabela com mais de 2 colunas */
-      &:has(th:nth-child(3)) {
-        min-width: 425px;
-      }
-
-      thead,
-      tbody,
-      tr {
-        display: table;
-        width: 100%;
-        table-layout: fixed;
-        margin: 0px;
-      }
-      th,
-      td {
-        padding: 0.625rem;
-        border: 1px solid var(--primary-color-alt);
-        text-align: left;
-        word-wrap: break-word;
-      }
-
-      th {
-        color: var(--primary-color);
-        font-weight: 700;
-      }
-
-      td {
-        color: var(--text-color);
+    /* Com 3 colunas ou mais, a tabela estreita vira uma lista de blocos, um por linha, e cada
+       célula mostra o rótulo da coluna (data-label). Duas colunas cabem até em 320px. */
+    @container (width < 37.5rem) {
+      table:has(th:nth-child(3)) {
+        display: flex;
+        flex-direction: column;
+        tbody,
+        tr,
+        td {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        caption {
+          order: 1;
+        }
+        tr {
+          border: 1px solid var(--primary-color-alt);
+          margin-block-end: 1rem;
+        }
+        td {
+          border: none;
+          &::before {
+            content: attr(data-label) ': ';
+            color: var(--primary-color);
+            font-weight: var(--font-weight-bold);
+          }
+        }
       }
     }
   }
@@ -169,8 +221,8 @@ main .analog-markdown {
   h4,
   h5 {
     margin: 2rem auto 1rem;
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-regular);
     letter-spacing: 0.05rem;
     line-height: 1.4;
   }
@@ -190,7 +242,7 @@ main .analog-markdown {
     font-size: 0.8rem;
   }
   strong {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
   .instagram-media {
     margin: 1rem auto !important;
@@ -199,7 +251,6 @@ main .analog-markdown {
     color: var(--primary-color);
     text-decoration: none;
     line-height: 1.4;
-    transition: border-bottom 0.5s;
     svg {
       color: var(--primary-color);
     }
@@ -213,11 +264,13 @@ main .analog-markdown {
     margin-bottom: 0;
   }
 }
+.shiki {
+  background: var(--background-color);
+}
 .shiki,
 .shiki > code span {
-  background: var(--background-color);
-  font-family: var(--font-mono) !important;
-  font-weight: 400 !important;
+  font-family: var(--font-code) !important;
+  font-weight: var(--font-weight-regular) !important;
   line-height: 1.4 !important;
   text-decoration: none !important;
 }
@@ -239,9 +292,9 @@ main .analog-markdown {
 
     & .lang {
       font-size: 0.75rem;
-      font-weight: 500;
+      font-weight: var(--font-weight-regular);
       text-transform: lowercase;
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       letter-spacing: 0.05em;
       color: var(--text-color-alt) !important;
       user-select: none;

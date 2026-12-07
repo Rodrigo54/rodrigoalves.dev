@@ -5,7 +5,20 @@
     <title>Rodrigo .Dev</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="shortcut icon" href="/icons/icon-512x512.png" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Segue a escala de texto do sistema (Android/ChromeOS); onde não há suporte, nada muda. -->
+    <meta name="text-scale" content="scale" />
+    <!-- Aplica o tema escolhido antes do primeiro paint (evita piscar). Só isso: o resto
+         fica no serviço ColorScheme. A chave e o formato JSON vêm do injectLocalStorage. -->
+    <script>
+      try {
+        const theme = JSON.parse(localStorage.getItem('theme'));
+        if (theme === 'light' || theme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = theme;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="/icons/icon-512x512.png" type="image/png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!-- Cor da barra de endereço (Android) -->
     <meta name="theme-color" content="#F7F5EB" media="(prefers-color-scheme: light)">
@@ -18,39 +31,14 @@
     <!-- Ícone para iOS (ideal ter um PNG 180x180 transparente) -->
     <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
 
-    <link
-      rel="preload"
-      href="/src/style/reset.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-
-    <link
-      rel="preload"
-      href="/src/style/theme.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      href="/src/style/global.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;family=Open+Sans:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;family=Fira+Code:wght@400;700&amp;display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="/src/style/reset.css" />
-      <link rel="stylesheet" href="/src/style/theme.css" />
-      <link rel="stylesheet" href="/src/style/global.css" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;family=Open+Sans:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;family=Fira+Code:wght@400;700&amp;display=swap">
-    </noscript>
+    <!-- O Vite junta estas folhas num único CSS no build; são críticas, então bloqueiam a renderização. -->
+    <link rel="stylesheet" href="/src/style/reset.css" />
+    <link rel="stylesheet" href="/src/style/fonts.css" />
+    <link rel="stylesheet" href="/src/style/theme.css" />
+    <link rel="stylesheet" href="/src/style/global.css" />
+    <!-- Só as fontes usadas acima da dobra (texto e títulos); itálico e código carregam sob demanda. -->
+    <link rel="preload" href="/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/merriweather-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <app-root></app-root>

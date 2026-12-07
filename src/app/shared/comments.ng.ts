@@ -1,5 +1,11 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, DOCUMENT, effect, inject } from '@angular/core';
-import { injectLocalStorage } from 'ngxtension/inject-local-storage';
+import { ColorScheme, Scheme } from '@utils/color-scheme.service';
+
+const GISCUS_THEMES: Record<Scheme, string> = {
+  dark: 'noborder_dark',
+  // Paleta clara que também atende quem tem tritanopia.
+  light: 'light_tritanopia',
+};
 
 @Component({
   selector: 'comments',
@@ -11,16 +17,19 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
   styles: `
     :host {
       display: block;
-      max-width: 1200px;
+      /* Último bloco da página: só renderiza perto da tela. A altura estimada evita pulos na rolagem. */
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 30rem;
+      max-width: 75rem;
       width: 90%;
       margin: 30px auto;
     }
     h2 {
       margin: 2rem auto 1rem;
       font-size: 1.7rem;
-      font-family: var(--font-serif);
+      font-family: var(--font-heading);
       color: var(--text-color);
-      font-weight: 400;
+      font-weight: var(--font-weight-regular);
       letter-spacing: 0.05rem;
       line-height: 1.4;
     }
@@ -29,11 +38,10 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 })
 export class Comments {
   document = inject(DOCUMENT);
-  theme = injectLocalStorage<'light' | 'dark'>('theme', { defaultValue: 'dark' });
+  colorScheme = inject(ColorScheme);
 
   #themeRef = effect(() => {
-    const theme = this.theme();
-    const giscusTheme = theme === 'dark' ? 'noborder_dark' : 'light_tritanopia';
+    const giscusTheme = GISCUS_THEMES[this.colorScheme.scheme()];
     this.sendMessage({
       setConfig: {
         theme: giscusTheme,
@@ -42,8 +50,7 @@ export class Comments {
   });
 
   #ref = afterNextRender(() => {
-    const theme = this.theme();
-    const giscusTheme = theme === 'dark' ? 'noborder_dark' : 'noborder_light';
+    const giscusTheme = GISCUS_THEMES[this.colorScheme.scheme()];
     const giscusScript = this.document.createElement('script');
     giscusScript.src = 'https://giscus.app/client.js';
     giscusScript.setAttribute('src', 'https://giscus.app/client.js');

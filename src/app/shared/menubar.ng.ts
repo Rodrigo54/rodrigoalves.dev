@@ -1,22 +1,34 @@
-import { Component, computed, DOCUMENT, effect, inject, linkedSignal, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DOCUMENT, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { boxHomeSolid } from '@ng-icons/boxicons/solid';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { iconoirArrowUp, iconoirCell2x2, iconoirTableRows } from '@ng-icons/iconoir';
 import { matDarkModeOutline, matLightModeOutline } from '@ng-icons/material-icons/outline';
-import { getTheme } from '@utils/theme.class';
+import { ColorScheme } from '@utils/color-scheme.service';
 import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 
 @Component({
   selector: 'menubar',
   template: `
+    <!-- Os rótulos dizem a ação do clique (o estado seguinte), por isso não há aria-pressed. -->
     <div class="top-icons">
-      <ng-icon name="boxHomeSolid" [routerLink]="['/blog']" aria-hidden="false" aria-label="Go to blog" />
+      <a class="icon-button" routerLink="/blog" aria-label="Ir para o blog">
+        <ng-icon name="boxHomeSolid" />
+      </a>
     </div>
     <div class="bottom-icons">
-      <ng-icon (click)="toggleTheme()" [name]="themeIcon()" aria-label="Toggle theme" />
-      <ng-icon class="grid-icon" [name]="gridIcon()" (click)="toggleGrid()" aria-label="Toggle grid" />
-      <ng-icon (click)="toTop()" name="iconoirArrowUp" aria-label="Scroll to top" />
+      <button type="button" class="icon-button only-dark-scheme" (click)="toggleTheme()" aria-label="Ativar tema claro">
+        <ng-icon name="matDarkModeOutline" />
+      </button>
+      <button type="button" class="icon-button only-light-scheme" (click)="toggleTheme()" aria-label="Ativar tema escuro">
+        <ng-icon name="matLightModeOutline" />
+      </button>
+      <button type="button" class="icon-button grid-button" (click)="toggleGrid()" [attr.aria-label]="gridLabel()">
+        <ng-icon [name]="gridIcon()" />
+      </button>
+      <button type="button" class="icon-button" (click)="toTop()" aria-label="Voltar ao topo">
+        <ng-icon name="iconoirArrowUp" />
+      </button>
     </div>
   `,
   styles: [
@@ -38,7 +50,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
           padding: 0.8rem 1rem;
         }
         @media (max-width: 768px) {
-          .grid-icon {
+          .grid-button {
             display: none;
           }
         }
@@ -61,7 +73,12 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       .bottom-icons {
         grid-area: bottom-icons;
       }
-      ng-icon {
+      .icon-button {
+        display: inline-flex;
+        padding: 0;
+        border: none;
+        background: none;
+        color: inherit;
         cursor: pointer;
         transition: color 0.5s;
         &:hover {
@@ -86,32 +103,13 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 export default class Menubar {
   document = inject(DOCUMENT);
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
-  theme = injectLocalStorage<'light' | 'dark'>('theme', { defaultValue: 'dark' });
-  themeIcon = linkedSignal(() => (this.theme() === 'dark' ? 'matDarkModeOutline' : 'matLightModeOutline'));
-  gridIcon = linkedSignal(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
-
-  themeObject = computed(() => {
-    const theme = this.theme();
-    return theme === 'dark' ? getTheme('default-dark') : getTheme('default-light');
-  });
-
-  #themeRef = effect(() => {
-    const themeObject = this.themeObject();
-    this.document.documentElement.setAttribute('data-theme', themeObject.themeName);
-    const styleThemeTag = this.document.createElement('style');
-    styleThemeTag.setAttribute('id', 'currentTheme');
-    const themeStyle = `body { ${themeObject.createCssVariables()} }`;
-    styleThemeTag.innerHTML = themeStyle;
-    const existingThemeTag = this.document.getElementById('currentTheme');
-    if (existingThemeTag) {
-      existingThemeTag.replaceWith(styleThemeTag);
-    } else {
-      this.document.head.appendChild(styleThemeTag);
-    }
-  });
+  colorScheme = inject(ColorScheme);
+  gridIcon = computed(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
+  gridLabel = computed(() => (this.gridType() === 'row' ? 'Mostrar posts em grade' : 'Mostrar posts em lista'));
 
   toTop() {
-    this.document.getElementById('content')?.scroll({ top: 0, behavior: 'smooth' });
+    const prefersReducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.document.getElementById('content')?.scroll({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
   }
 
   toggleGrid() {
@@ -119,7 +117,6 @@ export default class Menubar {
   }
 
   toggleTheme() {
-    this.theme.update((theme) => (theme === 'dark' ? 'light' : 'dark'));
-    this.document.documentElement.setAttribute('data-theme', this.theme());
+    this.colorScheme.toggle();
   }
 }

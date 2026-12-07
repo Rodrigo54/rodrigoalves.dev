@@ -34,16 +34,19 @@ import { FrontMatter } from '@utils/frontmatter.signal';
   styles: `
   :host {
     display: block;
-    max-width: 1200px;
+    /* Fica sempre abaixo do post: só renderiza perto da tela. A altura estimada evita pulos na rolagem. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 12rem;
+    max-width: 75rem;
     width: 90%;
     margin: 0px auto 30px auto;
   }
   h2 {
     margin: 0px auto 1rem auto;
     font-size: 1.7rem;
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     color: var(--text-color);
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
     letter-spacing: 0.05rem;
     line-height: 1.4;
   }
@@ -99,7 +102,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
       }
       h5 {
         margin: 0.6rem 0;
-        font-weight: 500;
+        font-weight: var(--font-weight-regular);
         font-size: 1.2rem;
       }
       p {

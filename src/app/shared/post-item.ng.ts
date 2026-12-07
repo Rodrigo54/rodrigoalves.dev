@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { FeaturedImage } from '@shared/featured-image.ng';
 import PostInfo from '@shared/post-info.ng';
 import { FrontMatter } from '@utils/frontmatter.signal';
-import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 
 type Info = Pick<
   FrontMatter,
@@ -13,23 +12,28 @@ type Info = Pick<
 @Component({
   selector: 'post-item',
   imports: [FeaturedImage, RouterLink, PostInfo],
-  host: {
-    '[class]': 'gridType()',
-  },
   template: `
-    <a class="image" [routerLink]="['/blog', info().slug]">
-      <featured-image [image]="image()" [alt]="info().title" />
-    </a>
-    <a class="title" [routerLink]="['/blog', info().slug]">
-      <h2>{{ info().title }}</h2>
-      <p>{{ description() }}</p>
-    </a>
-    <post-info [info]="info()" />
+    <div class="post">
+      <a class="image" [routerLink]="['/blog', info().slug]">
+        <featured-image [image]="image()" [alt]="info().title" />
+      </a>
+      <a class="title" [routerLink]="['/blog', info().slug]">
+        <h2>{{ info().title }}</h2>
+        <p>{{ description() }}</p>
+      </a>
+      <post-info [info]="info()" />
+    </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
+      /* O card se adapta ao espaço que recebe (linha da lista ou célula da grade), não à tela. */
       :host {
+        display: block;
+        container-type: inline-size;
+        height: 100%;
+      }
+      .post {
         width: 100%;
         height: 100%;
         display: grid;
@@ -39,26 +43,9 @@ type Info = Pick<
           'image title'
           'image info';
         gap: 22px;
-        @media screen and (max-width: 768px) {
+        @container (width < 40rem) {
           grid-template-columns: 1fr;
           grid-template-rows: 120px auto 1fr;
-          grid-template-areas:
-            'image'
-            'title'
-            'info';
-        }
-      }
-      :host(.cell) {
-        grid-template-columns: 1fr;
-        grid-template-rows: 120px auto 1fr;
-        grid-template-areas:
-          'image'
-          'title'
-          'info';
-
-        @media screen and (max-width: 768px) {
-          grid-template-columns: 1fr;
-          grid-template-rows: 80px auto 1fr;
           grid-template-areas:
             'image'
             'title'
@@ -82,13 +69,21 @@ type Info = Pick<
           width: 100%;
           height: 100%;
           aspect-ratio: 16 / 9;
+          scale: 1;
+          transition: filter 0.2s ease-in-out;
+          /* O zoom no hover é movimento: só para quem não pediu movimento reduzido. O escurecer fica. */
+          @media (prefers-reduced-motion: no-preference) {
+            transition:
+              filter 0.2s ease-in-out,
+              scale 0.2s ease-in-out;
+          }
         }
       }
       h2 {
         color: var(--text-color);
-        font-family: var(--font-serif);
+        font-family: var(--font-heading);
         font-size: 1.4rem;
-        font-weight: 400;
+        font-weight: var(--font-weight-regular);
         line-height: 1.2;
         margin: 0px;
         display: -webkit-box;
@@ -114,8 +109,9 @@ type Info = Pick<
       :host:has(a:hover) {
         img {
           filter: brightness(0.8);
-          transform: scale(1.1);
-          transition: all 0.2s ease-in-out;
+          @media (prefers-reduced-motion: no-preference) {
+            scale: 1.1;
+          }
         }
         h2,
         p {
@@ -127,7 +123,6 @@ type Info = Pick<
 })
 export default class PostItem {
   info = input.required<Info>();
-  gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
 
   image = computed(() => this.info().featuredImage.raw);
   description = computed(() => this.info().description);

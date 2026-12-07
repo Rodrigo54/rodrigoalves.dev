@@ -52,7 +52,7 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
           text-decoration: none;
           transition: color 0.5s;
           &:hover {
-            color: var(--color3-light);
+            color: var(--primary-color);
           }
           span {
             margin: 0px 10px;

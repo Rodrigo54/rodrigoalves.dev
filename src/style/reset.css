@@ -9,12 +9,18 @@
 
 :root {
   interpolate-size: allow-keywords;
+  font-synthesis: none;
+}
+
+/* O padrão do navegador é "bolder", relativo ao peso do pai (300 viraria 400, 700 viraria 900). */
+b,
+strong {
+  font-weight: var(--font-weight-bold);
 }
 
 html,
 body {
   display: block;
-  color-scheme: light dark;
   max-height: 100dvh;
   max-width: 100dvw;
   margin: 0px;
@@ -25,8 +31,7 @@ body {
 
   line-height: 1;
   letter-spacing: 0.04rem;
-  font-size: var(--font-size);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
 }
 
 header,

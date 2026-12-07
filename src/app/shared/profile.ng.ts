@@ -45,24 +45,24 @@ import Avatar from '@shared/avatar.ng';
           justify-content: center;
           gap: 0.2rem;
           h1 {
-            font-family: var(--font-serif);
+            font-family: var(--font-heading);
             font-size: 1.6rem;
-            font-weight: normal;
+            font-weight: var(--font-weight-regular);
           }
           h2 {
-            font-family: var(--font-sans);
+            font-family: var(--font-body);
             font-size: 1rem;
-            font-weight: normal;
+            font-weight: var(--font-weight-regular);
           }
         }
       }
       p {
         color: var(--text-color);
         margin: 1.6rem 0rem 2rem;
-        font-family: var(--font-sans);
+        font-family: var(--font-body);
         font-size: 1rem;
         text-wrap: balance;
-        font-weight: 300;
+        font-weight: var(--font-weight-light);
         line-height: 1.4;
       }
       @media (max-width: 1170px) {

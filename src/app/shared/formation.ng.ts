@@ -41,6 +41,7 @@ import DurationComponent from '@shared/duration.ng';
             }
             {{ course.name }}
           </h3>
+          <span class="visually-hidden">(abre em nova aba)</span>
           <p class="section-text">{{ course.locale }} - Ano: {{ course.year }}</p>
           <p class="section-text">
             {{ numberFormat(course.duration) }}
@@ -82,10 +83,10 @@ import DurationComponent from '@shared/duration.ng';
           flex-flow: row nowrap;
           align-items: center;
           gap: 10px;
-          font-family: var(--font-serif);
+          font-family: var(--font-heading);
           color: currentColor;
           line-height: 1.2;
-          font-weight: 500;
+          font-weight: var(--font-weight-regular);
           font-size: 1.2rem;
           span {
             text-overflow: ellipsis;
@@ -106,7 +107,7 @@ import DurationComponent from '@shared/duration.ng';
           color: currentColor;
 
           line-height: 1.2;
-          font-weight: 200;
+          font-weight: var(--font-weight-light);
           font-size: 1rem;
           margin: 0px;
         }
@@ -115,9 +116,9 @@ import DurationComponent from '@shared/duration.ng';
           padding: 0px 15px;
           margin: 15px 27px 15px 7px;
 
-          font-family: var(--font-sans);
+          font-family: var(--font-body);
           line-height: 1.5;
-          font-weight: 200;
+          font-weight: var(--font-weight-light);
           font-size: 1rem;
           font-style: italic;
           letter-spacing: 1px;

@@ -49,7 +49,7 @@ import { FeaturedImage } from '@shared/featured-image.ng';
         display: block;
         z-index: 2;
         margin: -350px auto 60px auto;
-        max-width: 1200px;
+        max-width: 75rem;
         width: 90%;
         box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
         border-radius: 6px;
@@ -65,18 +65,18 @@ import { FeaturedImage } from '@shared/featured-image.ng';
         padding: 25px;
         padding-bottom: 0px;
         h1 {
-          font-family: var(--font-serif);
-          font-weight: 800;
+          font-family: var(--font-heading);
+          font-weight: var(--font-weight-bold);
           letter-spacing: 0.1rem;
           line-height: 1.4;
           word-break: break-word;
           font-size: 2.2rem;
         }
         p {
-          font-family: var(--font-sans);
+          font-family: var(--font-body);
           line-height: 1.4;
           font-size: 1.5rem;
-          font-weight: 300;
+          font-weight: var(--font-weight-light);
         }
       }
       .paper-content {

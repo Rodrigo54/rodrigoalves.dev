@@ -23,6 +23,8 @@ function imageLoader(config: ImageLoaderConfig): string {
       useValue: imageLoader,
     },
   ],
+  // Só a capa do post (full) é o LCP e leva priority (fetchpriority alto + preload). As miniaturas da
+  // lista ficam eager, sem disputar banda com ela: estão quase todas acima da dobra.
   template: `
     @switch (this.imageType()) { @case ('full') {
     <picture>
@@ -30,11 +32,11 @@ function imageLoader(config: ImageLoaderConfig): string {
     </picture>
     } @case ('cell') {
     <picture>
-      <img [ngSrc]="this.imageCell()" [width]="700" [height]="320" placeholder priority [alt]="this.alt()" />
+      <img [ngSrc]="this.imageCell()" [width]="700" [height]="320" placeholder loading="eager" [alt]="this.alt()" />
     </picture>
     } @case ('row') {
     <picture>
-      <img [ngSrc]="this.imageRow()" [width]="320" [height]="250" placeholder priority [alt]="this.alt()" />
+      <img [ngSrc]="this.imageRow()" [width]="320" [height]="250" placeholder loading="eager" [alt]="this.alt()" />
     </picture>
     } }
   `,

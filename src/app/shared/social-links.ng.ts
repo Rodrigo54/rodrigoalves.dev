@@ -29,6 +29,7 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
     @for (icon of socialLinksList(); track icon.url) { @if (!showAll() && icon.show) {
     <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
       <ng-icon [name]="icon.icon" [size]="'36'" />
+      <span class="visually-hidden">{{ icon.label }} (abre em nova aba)</span>
     </a>
     } } @if (showAll()) {
     <div class="social-links">
@@ -42,6 +43,7 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
               <h3>{{ icon.label }}</h3>
               <span>{{ icon.value }}</span>
             </div>
+            <span class="visually-hidden">(abre em nova aba)</span>
           </a>
         </li>
         }

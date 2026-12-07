@@ -5,13 +5,14 @@ import PaperLayoutLoading from '@shared/paper-layout-loading.ng';
 import PaperLayout from '@shared/paper-layout.ng';
 import PostInfo from '@shared/post-info.ng';
 import { RecommendedPosts } from '@shared/recommended-posts.ng';
+import { CopyCode } from '@utils/copy-code.directive';
 import { frontMatterSignal } from '@utils/frontmatter.signal';
 import { resolvePageMeta } from '@utils/meta-tags.resolvers';
 
 export const routeMeta = resolvePageMeta();
 
 @Component({
-  imports: [PaperLayout, PaperLayoutLoading, PostInfo, MarkdownComponent, RecommendedPosts, Comments],
+  imports: [PaperLayout, PaperLayoutLoading, PostInfo, MarkdownComponent, RecommendedPosts, Comments, CopyCode],
   template: `
     @if (post(); as postItem) {
     <paper-layout [image]="postItem.featuredImage.raw" [alt]="postItem.title">
@@ -20,7 +21,7 @@ export const routeMeta = resolvePageMeta();
         <p>{{ postItem.description }}</p>
         <post-info [info]="postItem" />
       </ng-container>
-      <article>
+      <article copyCode>
         <analog-markdown [content]="postItem.body" />
       </article>
     </paper-layout>
