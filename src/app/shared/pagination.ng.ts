@@ -73,14 +73,16 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
           p {
             margin: 0px;
             font-size: 1rem;
-            @media (max-width: 450px) {
+            @media (width <= 28.125em) {
+              /* 450px */
               span {
                 display: none;
               }
             }
           }
         }
-        @media (max-width: 1170px) {
+        @media (width <= 73.125em) {
+          /* 1170px */
           padding: 1rem 2rem;
           font-size: 0.8rem;
           a {

@@ -57,7 +57,8 @@ import { formatElapsedTime, formatMonthYear } from '@utils/date-format';
           margin: 0px;
         }
 
-        @container (width < 525px) {
+        @container (width < 32.8125em) {
+          /* 525px */
           p.full-date {
             display: none;
           }
@@ -66,7 +67,8 @@ import { formatElapsedTime, formatMonthYear } from '@utils/date-format';
           }
         }
 
-        @container (width >= 525px) {
+        @container (width >= 32.8125em) {
+          /* 525px */
           p.full-date {
             display: flex;
           }

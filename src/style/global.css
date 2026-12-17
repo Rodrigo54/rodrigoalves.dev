@@ -58,7 +58,8 @@
   word-break: break-word;
   font-size: 1.7rem;
   margin: 2rem auto 1rem;
-  @media (max-width: 768px) {
+  @media (width <= 48em) {
+    /* 768px */
     font-size: 1.4rem;
     margin: 1.5rem auto 0.8rem;
   }

@@ -28,7 +28,8 @@ import Sidebar from '@shared/sidebar.ng';
         max-width: 100dvw;
         overflow: hidden;
         background: var(--paper-color);
-        @media (max-width: 1170px) {
+        @media (width <= 73.125em) {
+          /* 1170px */
           grid-template-columns: auto;
           grid-template-rows: 4.5rem 1fr 3.75rem;
           grid-template-areas: 'sidebar' 'content' 'menubar';

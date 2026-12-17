@@ -80,7 +80,8 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
         .post-date-long {
           display: block;
         }
-        @container (width < 425px) {
+        @container (width < 26.5625em) {
+          /* 425px */
           .post-date-long {
             display: none;
           }
@@ -106,7 +107,8 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
             text-underline-offset: 0.2rem;
           }
         }
-        @container (width < 425px) {
+        @container (width < 26.5625em) {
+          /* 425px */
           & > span {
             display: none;
           }

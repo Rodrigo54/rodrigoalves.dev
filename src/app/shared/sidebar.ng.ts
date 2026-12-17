@@ -22,7 +22,8 @@ import SocialLinks from '@shared/social-links.ng';
         align-items: center;
         justify-content: flex-start;
         padding: 2rem;
-        @media (max-width: 1170px) {
+        @media (width <= 73.125em) {
+          /* 1170px */
           align-items: flex-start;
           justify-content: center;
           padding: 1rem;

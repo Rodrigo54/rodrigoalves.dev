@@ -43,7 +43,8 @@ import DurationComponent from '@shared/duration.ng';
           flex-flow: column nowrap;
           gap: 10px;
           padding: 0px 0px 0px 20px;
-          @media (max-width: 768px) {
+          @media (width <= 48em) {
+            /* 768px */
             padding: 0px;
           }
         }
@@ -61,7 +62,8 @@ import DurationComponent from '@shared/duration.ng';
             text-overflow: ellipsis;
             overflow: hidden;
           }
-          @media (max-width: 768px) {
+          @media (width <= 48em) {
+            /* 768px */
             span {
               font-size: 1rem;
             }
@@ -87,7 +89,8 @@ import DurationComponent from '@shared/duration.ng';
           font-size: 1rem;
           font-style: italic;
           letter-spacing: 1px;
-          @media (max-width: 768px) {
+          @media (width <= 48em) {
+            /* 768px */
             margin: 15px 7px;
           }
         }
