@@ -9,8 +9,8 @@ import Avatar from '@shared/avatar.ng';
     <a [routerLink]="['/blog']">
       <avatar />
       <div class="user-info">
-        <h1>{{ userInfo.name }}</h1>
-        <h2>{{ userInfo.position }}</h2>
+        <span class="name">{{ userInfo.name }}</span>
+        <span class="position">{{ userInfo.position }}</span>
       </div>
     </a>
     <p>{{ userInfo.description }}</p>
@@ -44,12 +44,18 @@ import Avatar from '@shared/avatar.ng';
           align-items: center;
           justify-content: center;
           gap: 0.2rem;
-          h1 {
+          /* Mesma métrica do reset de títulos: nome e cargo eram h1/h2 e não são mais títulos da página. */
+          .name,
+          .position {
+            text-wrap: balance;
+            line-height: 1.4;
+          }
+          .name {
             font-family: var(--font-heading);
             font-size: 1.6rem;
             font-weight: var(--font-weight-regular);
           }
-          h2 {
+          .position {
             font-family: var(--font-body);
             font-size: 1rem;
             font-weight: var(--font-weight-regular);
@@ -65,7 +71,8 @@ import Avatar from '@shared/avatar.ng';
         font-weight: var(--font-weight-light);
         line-height: 1.4;
       }
-      @media (max-width: 1170px) {
+      @media (width <= 73.125em) {
+        /* 1170px */
         a {
           grid-template-columns: auto 1fr;
           grid-template-rows: 1fr;
@@ -76,13 +83,13 @@ import Avatar from '@shared/avatar.ng';
             justify-content: center;
             align-items: flex-start;
             gap: 0.4rem;
-            h1 {
+            .name {
               font-size: 1rem;
               margin-top: 0;
               text-align: left;
               height: 1rem;
             }
-            h2 {
+            .position {
               font-size: 0.8rem;
               height: 0.8rem;
               margin-top: 0;
@@ -95,7 +102,8 @@ import Avatar from '@shared/avatar.ng';
           visibility: hidden;
         }
       }
-      @media (max-height: 700px) {
+      @media (height <= 43.75em) {
+        /* 700px */
         a {
           grid-template-columns: auto 1fr;
           grid-template-rows: 1fr;
@@ -106,13 +114,13 @@ import Avatar from '@shared/avatar.ng';
             justify-content: center;
             align-items: flex-start;
             gap: 0.4rem;
-            h1 {
+            .name {
               font-size: 1rem;
               margin-top: 0;
               text-align: left;
               height: 1rem;
             }
-            h2 {
+            .position {
               font-size: 0.8rem;
               height: 0.8rem;
               margin-top: 0;

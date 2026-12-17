@@ -41,6 +41,25 @@ function imageLoader(config: ImageLoaderConfig): string {
     } }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // O img é deste componente: o estilo do pai não o alcança. Quem usa ajusta o efeito de destaque por
+  // --featured-image-scale e --featured-image-filter, que atravessam o encapsulamento por herança.
+  styles: `
+    img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      filter: var(--featured-image-filter, none);
+      transition: filter 0.2s ease-in-out;
+      /* O zoom é movimento: só para quem não pediu movimento reduzido. O escurecer fica. */
+      @media (prefers-reduced-motion: no-preference) {
+        scale: var(--featured-image-scale, 1);
+        transition:
+          filter 0.2s ease-in-out,
+          scale 0.2s ease-in-out;
+      }
+    }
+  `,
 })
 export class FeaturedImage {
   image = input.required<string>();

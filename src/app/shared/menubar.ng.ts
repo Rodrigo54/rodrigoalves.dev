@@ -42,14 +42,16 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
         grid-template-areas: 'top-icons' '.' 'bottom-icons';
         height: 100%;
         padding: 2rem 0.8rem;
-        @media (max-width: 1170px) {
+        @media (width <= 73.125em) {
+          /* 1170px */
           --ng-icon__size: 1.6rem;
           grid-template-columns: 2rem 1fr auto;
           grid-template-rows: 1fr;
           grid-template-areas: 'top-icons . bottom-icons';
           padding: 0.8rem 1rem;
         }
-        @media (max-width: 768px) {
+        @media (width <= 48em) {
+          /* 768px */
           .grid-button {
             display: none;
           }
@@ -62,7 +64,8 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
         justify-content: center;
         align-items: center;
         gap: 2rem;
-        @media (max-width: 1170px) {
+        @media (width <= 73.125em) {
+          /* 1170px */
           flex-flow: row nowrap;
           gap: 2rem;
         }

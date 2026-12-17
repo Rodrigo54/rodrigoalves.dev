@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Pagination } from '@shared/pagination.ng';
 import PostItem from '@shared/post-item.ng';
-import { FrontMatter } from '@utils/frontmatter.signal';
+import { PostsPage } from '@utils/paginate-posts';
 import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 
 @Component({
@@ -11,6 +11,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     '[class]': 'gridType()',
   },
   template: `
+    <h1>{{ heading() }}</h1>
     <div class="posts">
       @for (post of postsPaginated().postsPaginated; track post.createAt) {
       <post-item [info]="post" />
@@ -25,6 +26,13 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       width: 100%;
       min-height: 100%;
       container-type: inline-size;
+    }
+    h1 {
+      padding: 20px 20px 0;
+      color: var(--text-color);
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: var(--font-weight-regular);
     }
     /* Na grade o número de colunas segue a largura da lista; cada card se ajusta à própria coluna. */
     :host(.cell) .posts {
@@ -53,12 +61,8 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostsList {
-  postsPaginated = input.required<{
-    currentPage: number;
-    postsPaginated: FrontMatter[];
-    postsPerPage: number;
-    totalPages: number;
-  }>();
+  heading = input.required<string>();
+  postsPaginated = input.required<PostsPage>();
 
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
 }

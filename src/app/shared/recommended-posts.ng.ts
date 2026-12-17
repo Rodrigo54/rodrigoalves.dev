@@ -57,7 +57,8 @@ import { FrontMatter } from '@utils/frontmatter.signal';
     grid-template-rows: 1fr;
     align-items: center;
     align-content: stretch;
-    @media (max-width: 768px) {
+    @media (width <= 48em) {
+      /* 768px */
       grid-template-columns: 1fr;
       grid-template-rows: repeat(2, auto);
     }
@@ -65,7 +66,8 @@ import { FrontMatter } from '@utils/frontmatter.signal';
       grid-column: 1;
       text-align: left;
       grid-template-areas: "icon title";
-      @media (max-width: 768px) {
+      @media (width <= 48em) {
+        /* 768px */
         grid-column: 1;
       }
     }
@@ -74,7 +76,8 @@ import { FrontMatter } from '@utils/frontmatter.signal';
       text-align: right;
       grid-template-columns: 1fr 60px;
       grid-template-areas: "title icon";
-      @media (max-width: 768px) {
+      @media (width <= 48em) {
+        /* 768px */
         grid-column: 1;
       }
     }

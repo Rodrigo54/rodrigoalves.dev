@@ -19,8 +19,8 @@
   },
   "private": true,
   "dependencies": {
-    "@analogjs/content": "3.1.0-beta.22",
-    "@analogjs/router": "3.1.0-beta.22",
+    "@analogjs/content": "^3.2.0",
+    "@analogjs/router": "^3.2.0",
     "@angular/animations": "^22.3.2",
     "@angular/common": "^22.3.2",
     "@angular/compiler": "^22.3.2",
@@ -50,10 +50,10 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@analogjs/platform": "3.1.0-beta.22",
-    "@analogjs/vite-plugin-angular": "3.1.0-beta.22",
-    "@analogjs/vite-plugin-nitro": "3.1.0-beta.22",
-    "@analogjs/vitest-angular": "3.1.0-beta.22",
+    "@analogjs/platform": "^3.2.0",
+    "@analogjs/vite-plugin-angular": "^3.2.0",
+    "@analogjs/vite-plugin-nitro": "^3.2.0",
+    "@analogjs/vitest-angular": "^3.2.0",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",

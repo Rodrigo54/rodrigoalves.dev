@@ -5,6 +5,8 @@ import { ApplicationConfig, isDevMode, provideZonelessChangeDetection } from '@a
 import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import { withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { provideFocusHeadingOnNavigation } from '@utils/focus-heading-on-navigation';
+import { provideReloadOnUnrecoverable } from '@utils/reload-on-unrecoverable';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,5 +20,7 @@ export const appConfig: ApplicationConfig = {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
+    provideReloadOnUnrecoverable(),
+    provideFocusHeadingOnNavigation(),
   ],
 };
