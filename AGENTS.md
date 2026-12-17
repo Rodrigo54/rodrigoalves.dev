@@ -13,3 +13,9 @@ Chrome, Chrome Android, Firefox, Safari, iOS Safari e Edge).
   quebrar onde não existem. Nada de polyfill.
 - Ao seguir guias do Modern Web Guidance, aplique esta política no lugar do padrão
   "só Widely available sem fallback".
+
+## Branches
+
+- As branches remotas `version/*` (`version/hugo`, `version/gatsby-v3`, `version/nextjs`,
+  `version/angular`) guardam as versões antigas do blog. Ficam no GitHub como estão: ao limpar
+  branches mergeadas, deixe-as de fora e não proponha apagá-las nem trocá-las por tags.
