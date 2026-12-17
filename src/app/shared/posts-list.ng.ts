@@ -49,6 +49,8 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     .posts {
       flex: 1;
       display: grid;
+      /* Sem isto, a sobra de altura de uma lista curta estica as linhas auto (e a imagem junto). */
+      align-content: start;
       grid-template-columns: 1fr;
       grid-auto-rows: minmax(15.625rem, auto);
       gap: 20px;
