@@ -42,6 +42,9 @@ import Sidebar from '@shared/sidebar.ng';
       }
       .content {
         display: block;
+        /* Contêiner de scroll vira o bloco de contenção: sem isso, um .visually-hidden (position: absolute)
+           no fim da lista é posicionado em relação à página e estica o scroll do <html>. */
+        position: relative;
         grid-area: content;
         background: var(--background-color);
         overflow: auto;
