@@ -64,20 +64,6 @@ type Info = Pick<
       .image {
         grid-area: image;
         overflow: hidden;
-        & img {
-          object-fit: cover;
-          width: 100%;
-          height: 100%;
-          aspect-ratio: 16 / 9;
-          scale: 1;
-          transition: filter 0.2s ease-in-out;
-          /* O zoom no hover é movimento: só para quem não pediu movimento reduzido. O escurecer fica. */
-          @media (prefers-reduced-motion: no-preference) {
-            transition:
-              filter 0.2s ease-in-out,
-              scale 0.2s ease-in-out;
-          }
-        }
       }
       h2 {
         color: var(--text-color);
@@ -107,11 +93,10 @@ type Info = Pick<
         --post-info__font-size: 1rem;
       }
       :host:has(a:hover) {
-        img {
-          filter: brightness(0.8);
-          @media (prefers-reduced-motion: no-preference) {
-            scale: 1.1;
-          }
+        /* O featured-image só aplica o zoom para quem não pediu movimento reduzido. */
+        featured-image {
+          --featured-image-filter: brightness(0.8);
+          --featured-image-scale: 1.1;
         }
         h2,
         p {
