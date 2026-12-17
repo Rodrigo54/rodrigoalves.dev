@@ -132,7 +132,6 @@ export default class PostInfo {
     const { minutes } = this.info().timeToRead;
     return `Leia em ${minutes} minuto${minutes > 1 ? 's' : ''}`;
   });
-  formattedTags = computed(() => this.info().tags?.join(', '));
   music = computed(() => this.info().music ?? { title: '', url: '' });
   tags = computed(() => this.info().tags ?? []);
 }

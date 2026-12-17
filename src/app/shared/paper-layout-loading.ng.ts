@@ -8,12 +8,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       <div class="loading-thumbnail"></div>
     </div>
     <div class="paper-box">
-      <header class="paper-header">
-        <ng-content select="[slot=header]"></ng-content>
-      </header>
-      <section class="paper-content">
-        <ng-content></ng-content>
-      </section>
+      <header class="paper-header"></header>
+      <section class="paper-content"></section>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
