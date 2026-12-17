@@ -15,10 +15,10 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
   template: `
     <div class="pagination-prev">
       @if (showPrev()) {
-      <a [routerLink]="[]" [queryParams]="{ page: previousPage() }" aria-label="Página Anterior">
-        <ng-icon name="matArrowBackIosOutline" />
-        <span>Página Anterior</span>
-      </a>
+        <a [routerLink]="[]" [queryParams]="{ page: previousPage() }" aria-label="Página Anterior">
+          <ng-icon name="matArrowBackIosOutline" />
+          <span>Página Anterior</span>
+        </a>
       }
     </div>
     <div class="pagination-info">
@@ -26,10 +26,10 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
     </div>
     <div class="pagination-next">
       @if (showNext()) {
-      <a [routerLink]="[]" [queryParams]="{ page: nextPage() }" aria-label="Próxima Página">
-        <span>Próxima Página</span>
-        <ng-icon name="matArrowForwardIosOutline" />
-      </a>
+        <a [routerLink]="[]" [queryParams]="{ page: nextPage() }" aria-label="Próxima Página">
+          <span>Próxima Página</span>
+          <ng-icon name="matArrowForwardIosOutline" />
+        </a>
       }
     </div>
   `,

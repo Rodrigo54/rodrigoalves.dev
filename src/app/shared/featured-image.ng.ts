@@ -26,19 +26,23 @@ function imageLoader(config: ImageLoaderConfig): string {
   // Só a capa do post (full) é o LCP e leva priority (fetchpriority alto + preload). As miniaturas da
   // lista ficam eager, sem disputar banda com ela: estão quase todas acima da dobra.
   template: `
-    @switch (this.imageType()) { @case ('full') {
-    <picture>
-      <img [ngSrc]="this.imageFull()" [width]="1920" [height]="1080" placeholder priority [alt]="this.alt()" />
-    </picture>
-    } @case ('cell') {
-    <picture>
-      <img [ngSrc]="this.imageCell()" [width]="700" [height]="320" placeholder loading="eager" [alt]="this.alt()" />
-    </picture>
-    } @case ('row') {
-    <picture>
-      <img [ngSrc]="this.imageRow()" [width]="320" [height]="250" placeholder loading="eager" [alt]="this.alt()" />
-    </picture>
-    } }
+    @switch (this.imageType()) {
+      @case ('full') {
+        <picture>
+          <img [ngSrc]="this.imageFull()" [width]="1920" [height]="1080" placeholder priority [alt]="this.alt()" />
+        </picture>
+      }
+      @case ('cell') {
+        <picture>
+          <img [ngSrc]="this.imageCell()" [width]="700" [height]="320" placeholder loading="eager" [alt]="this.alt()" />
+        </picture>
+      }
+      @case ('row') {
+        <picture>
+          <img [ngSrc]="this.imageRow()" [width]="320" [height]="250" placeholder loading="eager" [alt]="this.alt()" />
+        </picture>
+      }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   // O img é deste componente: o estilo do pai não o alcança. Quem usa ajusta o efeito de destaque por

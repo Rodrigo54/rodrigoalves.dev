@@ -35,7 +35,7 @@
   },
   "files.associations": {
     "*.ag": "analog",
-    "*.txt": "plaintext",
+    "*.txt": "plaintext"
   },
   "material-icon-theme.files.customClones": [
     {
@@ -61,19 +61,14 @@
       "base": "angular",
       "color": "orange-400",
       "fileExtensions": ["signal.ts"]
-    },
+    }
   ],
   "github.copilot.chat.commitMessageGeneration.instructions": [
     {
       "text": "Use conventional commit message format. No exceed 80 caracteres. Add lots of emojis. Use emojis list ['✨ feat', '🔥 fix', '🛠️ chore', '🐛 bug', '📦 build', '⚙️ config', '🚀 release', '📚 docs', '🧪 test', '💄 style', '🚀 deploy']. For example: ✨ feat(any-component): add new feature"
     }
   ],
-  "cSpell.words": [
-    "analogjs",
-    "iconoir",
-    "itemprop",
-    "webp"
-  ],
+  "cSpell.words": ["analogjs", "iconoir", "itemprop", "webp"],
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   }

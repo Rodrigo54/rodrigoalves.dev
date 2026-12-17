@@ -16,7 +16,7 @@ function mockSystemScheme(initial: 'light' | 'dark') {
   return {
     change(scheme: 'light' | 'dark') {
       query.matches = scheme === 'dark';
-      listeners.forEach((listener) => listener({ matches: query.matches }));
+      listeners.forEach(listener => listener({ matches: query.matches }));
     },
   };
 }
@@ -115,7 +115,9 @@ describe('ColorScheme', () => {
 
     colorScheme.toggle();
 
-    const colors = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((meta) => meta.content);
+    const colors = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map(
+      meta => meta.content,
+    );
     expect(colors).toEqual(['#1e1e1e', '#1e1e1e']);
   });
 

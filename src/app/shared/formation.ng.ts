@@ -13,18 +13,18 @@ import DurationComponent from '@shared/duration.ng';
       <h2 class="section-title">Formação Acadêmica</h2>
       <div class="formation-item">
         @for (formation of formations(); track $index) {
-        <div class="info-wrap">
-          <h3>
-            <ng-icon name="faSolidUserGraduate" size="20" />
-            <span>{{ formation.name }}</span>
-          </h3>
-          <p class="section-text">
-            <ng-icon name="faSolidBuildingColumns" size="20" />
-            <span>{{ formation.locale }}</span>
-          </p>
-          <duration [init]="formation.duration.init" [end]="formation.duration.end" />
-          <blockquote>{{ formation.description }}</blockquote>
-        </div>
+          <div class="info-wrap">
+            <h3>
+              <ng-icon name="faSolidUserGraduate" size="20" />
+              <span>{{ formation.name }}</span>
+            </h3>
+            <p class="section-text">
+              <ng-icon name="faSolidBuildingColumns" size="20" />
+              <span>{{ formation.locale }}</span>
+            </p>
+            <duration [init]="formation.duration.init" [end]="formation.duration.end" />
+            <blockquote>{{ formation.description }}</blockquote>
+          </div>
         }
       </div>
     </div>
@@ -32,22 +32,22 @@ import DurationComponent from '@shared/duration.ng';
       <h2 class="section-title">Cursos</h2>
       <div class="formation-item">
         @for (course of courses(); track $index) {
-        <a class="info-wrap" [href]="course.link" [title]="course.name" target="_blank" rel="noopener noreferrer">
-          <h3>
-            @if (course.online) {
-            <ng-icon name="matOndemandVideo" size="20" />
-            } @else {
-            <ng-icon name="faSolidGraduationCap" size="20" />
-            }
-            {{ course.name }}
-          </h3>
-          <span class="visually-hidden">(abre em nova aba)</span>
-          <p class="section-text">{{ course.locale }} - Ano: {{ course.year }}</p>
-          <p class="section-text">
-            {{ numberFormat(course.duration) }}
-            {{ course.online ? '( Online )' : '( Presencial )' }}
-          </p>
-        </a>
+          <a class="info-wrap" [href]="course.link" [title]="course.name" target="_blank" rel="noopener noreferrer">
+            <h3>
+              @if (course.online) {
+                <ng-icon name="matOndemandVideo" size="20" />
+              } @else {
+                <ng-icon name="faSolidGraduationCap" size="20" />
+              }
+              {{ course.name }}
+            </h3>
+            <span class="visually-hidden">(abre em nova aba)</span>
+            <p class="section-text">{{ course.locale }} - Ano: {{ course.year }}</p>
+            <p class="section-text">
+              {{ numberFormat(course.duration) }}
+              {{ course.online ? '( Online )' : '( Presencial )' }}
+            </p>
+          </a>
         }
       </div>
     </div>

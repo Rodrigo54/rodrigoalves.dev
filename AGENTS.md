@@ -7,7 +7,7 @@ Orientações para agentes de IA que trabalham neste repositório.
 O projeto suporta apenas a última versão de cada navegador principal (ver `.browserslistrc`:
 Chrome, Chrome Android, Firefox, Safari, iOS Safari e Edge).
 
-- **Browser Support:** recursos Baseline *Newly available* podem ser usados sem fallback.
+- **Browser Support:** recursos Baseline _Newly available_ podem ser usados sem fallback.
 - Recursos de disponibilidade limitada (fora de algum navegador principal) só entram como
   melhoria progressiva: com detecção de suporte (`@supports`, checagem de API em JS) e sem
   quebrar onde não existem. Nada de polyfill.

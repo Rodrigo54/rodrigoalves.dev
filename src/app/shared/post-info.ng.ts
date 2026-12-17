@@ -42,7 +42,7 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
     <div class="post-tags">
       <ng-icon name="faSolidTags" />
       @for (tag of tags(); track tag) {
-      <tag [tag]="tag" />
+        <tag [tag]="tag" />
       }
     </div>
   `,

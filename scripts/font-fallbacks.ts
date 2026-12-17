@@ -30,7 +30,12 @@ const FAMILIES: FallbackFamily[] = [
     fallback: {
       family: 'Georgia',
       file: 'georgia.ttf',
-      localNames: { regular: 'Georgia', bold: 'Georgia Bold', italic: 'Georgia Italic', boldItalic: 'Georgia Bold Italic' },
+      localNames: {
+        regular: 'Georgia',
+        bold: 'Georgia Bold',
+        italic: 'Georgia Italic',
+        boldItalic: 'Georgia Bold Italic',
+      },
     },
   },
   {
@@ -57,7 +62,20 @@ const FAMILIES: FallbackFamily[] = [
 ];
 
 /** Tags conhecidas do WOFF2 (índice nos 6 bits baixos do flag), até as tabelas que interessam aqui. */
-const WOFF2_KNOWN_TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post', 'cvt ', 'fpgm', 'glyf', 'loca'];
+const WOFF2_KNOWN_TAGS = [
+  'cmap',
+  'head',
+  'hhea',
+  'hmtx',
+  'maxp',
+  'name',
+  'OS/2',
+  'post',
+  'cvt ',
+  'fpgm',
+  'glyf',
+  'loca',
+];
 const WOFF2_CUSTOM_TAG = 63;
 
 function readBase128(view: DataView, offset: number) {
@@ -113,7 +131,10 @@ function readSfntTables(buffer: Buffer) {
   for (let index = 0; index < view.getUint16(4); index++) {
     const record = 12 + index * 16;
     const tag = buffer.toString('latin1', record, record + 4);
-    tables.set(tag, new DataView(buffer.buffer, buffer.byteOffset + view.getUint32(record + 8), view.getUint32(record + 12)));
+    tables.set(
+      tag,
+      new DataView(buffer.buffer, buffer.byteOffset + view.getUint32(record + 8), view.getUint32(record + 12)),
+    );
   }
   return tables;
 }
@@ -121,7 +142,7 @@ function readSfntTables(buffer: Buffer) {
 /** Frequência das letras e do espaço no texto dos posts (a distribuição real do blog). */
 function countContentCharacters() {
   const counts = new Map<number, number>();
-  for (const file of readdirSync(CONTENT_DIR).filter((name) => name.endsWith('.md'))) {
+  for (const file of readdirSync(CONTENT_DIR).filter(name => name.endsWith('.md'))) {
     for (const char of readFileSync(new URL(file, CONTENT_DIR), 'utf-8')) {
       if (!/[\p{L} ]/u.test(char)) continue;
       const codePoint = char.codePointAt(0)!;
@@ -134,8 +155,8 @@ function countContentCharacters() {
 /** Glifo de um caractere pela subtabela Unicode BMP (formato 4) do cmap; 0 quando a fonte não tem. */
 function createGlyphLookup(cmap: DataView) {
   const subtable = Array.from({ length: cmap.getUint16(2) }, (_, index) => 4 + index * 8)
-    .filter((record) => cmap.getUint16(record) === 3 && cmap.getUint16(record + 2) === 1)
-    .map((record) => cmap.getUint32(record + 4))[0];
+    .filter(record => cmap.getUint16(record) === 3 && cmap.getUint16(record + 2) === 1)
+    .map(record => cmap.getUint32(record + 4))[0];
   if (subtable === undefined || cmap.getUint16(subtable) !== 4) throw new Error('cmap sem subtabela formato 4');
   const segments = cmap.getUint16(subtable + 6) / 2;
   const endCodes = subtable + 14;
@@ -216,5 +237,5 @@ function buildFallbackFaces({ webFont, fallback }: FallbackFamily, characters: M
 
 if (import.meta.main) {
   const characters = countContentCharacters();
-  console.log(FAMILIES.map((family) => buildFallbackFaces(family, characters)).join('\n'));
+  console.log(FAMILIES.map(family => buildFallbackFaces(family, characters)).join('\n'));
 }

@@ -14,7 +14,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     <h1>{{ heading() }}</h1>
     <div class="posts">
       @for (post of postsPaginated().postsPaginated; track post.createAt) {
-      <post-item [info]="post" />
+        <post-item [info]="post" />
       }
     </div>
     <pagination [total]="postsPaginated().totalPages" [page]="postsPaginated().currentPage" />

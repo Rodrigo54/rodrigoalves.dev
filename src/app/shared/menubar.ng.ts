@@ -20,7 +20,11 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       <button type="button" class="icon-button only-dark-scheme" (click)="toggleTheme()" aria-label="Ativar tema claro">
         <ng-icon name="matDarkModeOutline" />
       </button>
-      <button type="button" class="icon-button only-light-scheme" (click)="toggleTheme()" aria-label="Ativar tema escuro">
+      <button
+        type="button"
+        class="icon-button only-light-scheme"
+        (click)="toggleTheme()"
+        aria-label="Ativar tema escuro">
         <ng-icon name="matLightModeOutline" />
       </button>
       <button type="button" class="icon-button grid-button" (click)="toggleGrid()" [attr.aria-label]="gridLabel()">
@@ -116,7 +120,7 @@ export default class Menubar {
   }
 
   toggleGrid() {
-    this.gridType.update((icon) => (icon === 'row' ? 'cell' : 'row'));
+    this.gridType.update(icon => (icon === 'row' ? 'cell' : 'row'));
   }
 
   toggleTheme() {

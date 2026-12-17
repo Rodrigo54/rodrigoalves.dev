@@ -27,8 +27,7 @@ const TYPE_EMOJI = {
 const COAUTORIA_IA = /^[ \t]*co-authored-by:.*(claude|anthropic)/im;
 
 /** Remove variation selectors/ZWJ para comparar emojis de forma estável. */
-const normalizeEmoji = (value) =>
-  (value ?? '').replace(/[\u{FE0E}\u{FE0F}\u{200D}]/gu, '').trim();
+const normalizeEmoji = value => (value ?? '').replace(/[\u{FE0E}\u{FE0F}\u{200D}]/gu, '').trim();
 
 /** @type {import('@commitlint/types').UserConfig} */
 export default {
@@ -59,10 +58,7 @@ export default {
         },
         'no-ia-coauthor': ({ raw }) => {
           if (COAUTORIA_IA.test(raw ?? '')) {
-            return [
-              false,
-              'a mensagem não pode ter trailer "Co-Authored-By" de Claude/Anthropic — apague a linha',
-            ];
+            return [false, 'a mensagem não pode ter trailer "Co-Authored-By" de Claude/Anthropic — apague a linha'];
           }
           return [true];
         },

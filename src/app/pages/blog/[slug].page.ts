@@ -15,20 +15,20 @@ export const routeMeta = resolvePageMeta();
   imports: [PaperLayout, PaperLayoutLoading, PostInfo, MarkdownComponent, RecommendedPosts, Comments, CopyCode],
   template: `
     @if (post(); as postItem) {
-    <paper-layout [image]="postItem.featuredImage.raw" [alt]="postItem.title">
-      <ng-container slot="header">
-        <h1>{{ postItem.title }}</h1>
-        <p>{{ postItem.description }}</p>
-        <post-info [info]="postItem" />
-      </ng-container>
-      <article copyCode>
-        <analog-markdown [content]="postItem.body" />
-      </article>
-    </paper-layout>
-    <recommended-posts [nextPost]="postItem.nextPost" [prevPost]="postItem.prevPost" />
-    <comments />
+      <paper-layout [image]="postItem.featuredImage.raw" [alt]="postItem.title">
+        <ng-container slot="header">
+          <h1>{{ postItem.title }}</h1>
+          <p>{{ postItem.description }}</p>
+          <post-info [info]="postItem" />
+        </ng-container>
+        <article copyCode>
+          <analog-markdown [content]="postItem.body" />
+        </article>
+      </paper-layout>
+      <recommended-posts [nextPost]="postItem.nextPost" [prevPost]="postItem.prevPost" />
+      <comments />
     } @else {
-    <paper-layout-loading />
+      <paper-layout-loading />
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

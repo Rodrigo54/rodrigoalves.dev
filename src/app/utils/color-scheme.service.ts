@@ -38,10 +38,10 @@ export class ColorScheme {
 
     const darkQuery = window.matchMedia(DARK_QUERY);
     this.#systemScheme.set(darkQuery.matches ? 'dark' : 'light');
-    darkQuery.addEventListener('change', (event) => this.#systemScheme.set(event.matches ? 'dark' : 'light'));
+    darkQuery.addEventListener('change', event => this.#systemScheme.set(event.matches ? 'dark' : 'light'));
 
     this.#storedScheme.set(this.#readStoredScheme());
-    window.addEventListener('storage', (event) => {
+    window.addEventListener('storage', event => {
       if (event.key !== STORAGE_KEY) return;
       this.#storedScheme.set(parseStoredScheme(event.newValue));
       this.#applyToDocument();

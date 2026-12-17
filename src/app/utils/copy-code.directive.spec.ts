@@ -70,7 +70,8 @@ describe('CopyCode', () => {
 
   it('ignora cliques fora do botão', () => {
     renderBlock()
-      .querySelector('code')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      .querySelector('code')!
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }));
     expect(writeText).not.toHaveBeenCalled();
   });
 });

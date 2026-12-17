@@ -310,7 +310,10 @@ main .analog-markdown {
       background-color: var(--paper-color);
       cursor: pointer;
       color: var(--text-color);
-      transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+      transition:
+        background-color 0.3s,
+        border-color 0.3s,
+        color 0.3s;
       & svg {
         width: 100%;
         height: 100%;

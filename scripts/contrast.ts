@@ -47,7 +47,9 @@ function readProjectFile(relativePath: string) {
 }
 
 function parseTokens(css: string): Tokens {
-  return Object.fromEntries([...css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]));
+  return Object.fromEntries(
+    [...css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
+  );
 }
 
 /** Cores por tag: a padrão (`:host`) e as das classes `.nome { --tag-color: ... }`. */
@@ -79,7 +81,7 @@ function splitArguments(body: string) {
 function mixColors(args: string[], resolve: (expression: string) => Color) {
   const [interpolation, ...stops] = args;
   const space = interpolation.replace(/^in\s+/, '');
-  const [first, second] = stops.map((stop) => {
+  const [first, second] = stops.map(stop => {
     const match = stop.match(/^(.*?)\s+([\d.]+)%$/);
     return match ? { color: resolve(match[1]), weight: Number(match[2]) } : { color: resolve(stop), weight: undefined };
   });
@@ -140,10 +142,30 @@ export function getContrastPairs(): ContrastPair[] {
   });
   return [
     { name: 'texto no papel', foreground: 'var(--text-color)', background: 'var(--paper-color)', minRatio: TEXT_RATIO },
-    { name: 'texto secundário no papel', foreground: 'var(--text-color-alt)', background: 'var(--paper-color)', minRatio: TEXT_RATIO },
-    { name: 'link no papel', foreground: 'var(--primary-color)', background: 'var(--paper-color)', minRatio: TEXT_RATIO },
-    { name: 'anel de foco no fundo', foreground: 'var(--primary-color)', background: 'var(--background-color)', minRatio: NON_TEXT_RATIO },
-    { name: 'linguagem do bloco de código', foreground: 'var(--text-color-alt)', background: 'var(--background-color)', minRatio: TEXT_RATIO },
+    {
+      name: 'texto secundário no papel',
+      foreground: 'var(--text-color-alt)',
+      background: 'var(--paper-color)',
+      minRatio: TEXT_RATIO,
+    },
+    {
+      name: 'link no papel',
+      foreground: 'var(--primary-color)',
+      background: 'var(--paper-color)',
+      minRatio: TEXT_RATIO,
+    },
+    {
+      name: 'anel de foco no fundo',
+      foreground: 'var(--primary-color)',
+      background: 'var(--background-color)',
+      minRatio: NON_TEXT_RATIO,
+    },
+    {
+      name: 'linguagem do bloco de código',
+      foreground: 'var(--text-color-alt)',
+      background: 'var(--background-color)',
+      minRatio: TEXT_RATIO,
+    },
     {
       name: 'botão copiar (hover)',
       foreground: 'var(--primary-color)',
@@ -156,7 +178,7 @@ export function getContrastPairs(): ContrastPair[] {
 
 function measurePairs(pairs: ContrastPair[], scheme: Scheme): ContrastResult[] {
   const themeTokens = parseTokens(THEME_CSS);
-  return pairs.map((pair) => {
+  return pairs.map(pair => {
     const tokens = { ...themeTokens, ...pair.tokens };
     const foreground = resolveColor(pair.foreground, tokens, scheme);
     const background = resolveColor(pair.background, tokens, scheme);
@@ -176,8 +198,8 @@ function readCodeBlocks(): Tokens.Code[] {
     ...(token.type === 'list' ? (token as Tokens.List).items.flatMap(collect) : []),
   ];
   return readdirSync(CONTENT_DIR)
-    .filter((file) => file.endsWith('.md'))
-    .flatMap((file) => new Lexer().lex(readFileSync(CONTENT_DIR + file, 'utf-8')).flatMap(collect))
+    .filter(file => file.endsWith('.md'))
+    .flatMap(file => new Lexer().lex(readFileSync(CONTENT_DIR + file, 'utf-8')).flatMap(collect))
     .filter((token): token is Tokens.Code => token.type === 'code');
 }
 
@@ -190,21 +212,21 @@ function getBlockLanguage(block: Tokens.Code): BundledLanguage | 'text' {
 /** Cada cor que o tema do esquema pinta nos blocos de código, como par texto/fundo do bloco. */
 export async function getCodeContrastPairs(scheme: Scheme): Promise<ContrastPair[]> {
   const blocks = readCodeBlocks();
-  const languages = [...new Set(blocks.map(getBlockLanguage))].filter((language) => language !== 'text');
+  const languages = [...new Set(blocks.map(getBlockLanguage))].filter(language => language !== 'text');
   const theme = CODE_THEMES[scheme];
   const highlighter = await createHighlighter({ themes: [theme], langs: languages });
   const defaultColor = highlighter.getTheme(theme).fg;
   const colors = new Set(
-    blocks.flatMap((block) =>
+    blocks.flatMap(block =>
       highlighter
         .codeToTokens(block.text, { lang: getBlockLanguage(block), theme, colorReplacements: CODE_COLOR_REPLACEMENTS })
         .tokens.flat()
-        .filter((token) => token.content.trim())
-        .map((token) => (token.color ?? defaultColor).toLowerCase()),
+        .filter(token => token.content.trim())
+        .map(token => (token.color ?? defaultColor).toLowerCase()),
     ),
   );
   highlighter.dispose();
-  return [...colors].map((color) => ({
+  return [...colors].map(color => ({
     name: `código ${theme} ${color}`,
     foreground: color,
     background: 'var(--background-color)',
