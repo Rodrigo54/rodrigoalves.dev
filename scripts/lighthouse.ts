@@ -6,6 +6,8 @@
  * A CPU do mobile é calibrada pela máquina, como no PageSpeed Insights: o desktop roda primeiro, mede o
  * benchmarkIndex e o mobile desacelera até um celular de referência, em vez dos 4x fixos do Lighthouse,
  * que num runner fraco do CI simulam um celular bem mais lento que o real.
+ * Também grava em badges/ do build um JSON por categoria, no formato endpoint do shields.io, com a
+ * menor nota mobile entre as páginas: o deploy publica e os badges do README leem do site.
  * Rodar depois do build: `bun scripts/lighthouse.ts`; `--update-baseline` grava as notas atuais.
  */
 import { gzipSync } from 'bun';
@@ -14,7 +16,7 @@ import matter from 'gray-matter';
 import lighthouse, { type Flags } from 'lighthouse';
 import { throttling } from 'lighthouse/core/config/constants.js';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
-import { appendFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLIC_DIR } from '../plugins/analog-sw.ts';
 
@@ -30,6 +32,16 @@ const PROFILES = { desktop: desktopConfig, mobile: undefined } as const;
  * baseline local foi gerada com ~950 (índice ~3800 com 4x).
  */
 const TARGET_BENCHMARK_INDEX = 1000;
+const BADGES_DIR = join(PUBLIC_DIR, 'badges');
+const CATEGORY_LABELS: Record<Category, string> = {
+  performance: 'performance',
+  accessibility: 'acessibilidade',
+  'best-practices': 'boas práticas',
+  seo: 'SEO',
+};
+/** Faixas de cor do próprio Lighthouse: 90+ verde, 50–89 laranja, abaixo disso vermelho. */
+const GOOD_SCORE = 90;
+const AVERAGE_SCORE = 50;
 const METRICS = {
   FCP: 'first-contentful-paint',
   LCP: 'largest-contentful-paint',
@@ -185,6 +197,24 @@ const compareWithBaseline = (results: Results, baseline: Baseline | undefined): 
   return regressions;
 };
 
+const getBadgeColor = (score: number) =>
+  score >= GOOD_SCORE ? 'brightgreen' : score >= AVERAGE_SCORE ? 'orange' : 'red';
+
+/** Um arquivo por categoria, com a pior nota mobile entre as páginas medidas. */
+const writeBadges = (results: Results) => {
+  mkdirSync(BADGES_DIR, { recursive: true });
+  for (const category of CATEGORIES) {
+    const score = Math.min(...Object.values(results).map(profiles => profiles.mobile[category]));
+    const badge = {
+      schemaVersion: 1,
+      label: CATEGORY_LABELS[category],
+      message: `${score}`,
+      color: getBadgeColor(score),
+    };
+    writeFileSync(join(BADGES_DIR, `lighthouse-${category}.json`), `${JSON.stringify(badge)}\n`);
+  }
+};
+
 const isUpdatingBaseline = process.argv.includes('--update-baseline');
 const latestPostSlug = getLatestPostSlug();
 const pages: Page[] = [
@@ -211,6 +241,7 @@ console.table(
   })),
 );
 writeStepSummary(results, runs);
+writeBadges(results);
 
 const baselineText = await Bun.file(BASELINE_FILE)
   .text()

@@ -45,6 +45,10 @@ jobs:
     needs: verify
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    # Registra cada deploy em /deployments do GitHub, com o link do site publicado.
+    environment:
+      name: ${{ github.ref_name == 'main' && 'production' || 'develop' }}
+      url: ${{ github.ref_name == 'main' && 'https://rodrigoalves.dev' || 'https://develop--rodrigo54-blog.netlify.app' }}
     # Deploy não é cancelado no meio: o próximo espera este terminar.
     concurrency:
       group: deploy-${{ github.ref }}
