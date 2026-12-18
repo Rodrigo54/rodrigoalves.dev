@@ -10,7 +10,7 @@ export const routeMeta = resolvePageMeta();
 
 @Component({
   selector: 'blog-index-page',
-  template: `<posts-list heading="Blog | Rodrigo Alves" [postsPaginated]="postsPaginated()" />`,
+  template: `<posts-list heading="Artigos" [postsPaginated]="postsPaginated()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PostsList],
 })

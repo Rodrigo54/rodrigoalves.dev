@@ -32,7 +32,7 @@ Além disso, o NestJS é altamente modular e escalável, o que o torna uma excel
 
 Outra vantagem do NestJS é sua poderosa CLI, que ajuda os desenvolvedores a automatizar tarefas repetitivas e criar rapidamente aplicativos de backend. Isso significa que os desenvolvedores podem se concentrar em escrever código de alta qualidade em vez de gastar tempo em configuração e gerenciamento de projeto.
 
-### Vantagens do NestJS
+## Vantagens do NestJS
 
 1. Produtividade: o NestJS tem uma CLI poderosa que ajuda a criar aplicativos rapidamente e de forma organizada.
 
@@ -44,7 +44,7 @@ Outra vantagem do NestJS é sua poderosa CLI, que ajuda os desenvolvedores a aut
 
 1. Documentação: a documentação do NestJS é muito boa e ajuda bastante a aprender e usar o framework.
 
-### Arquitetura do NestJS
+## Arquitetura do NestJS
 
 O NestJS é baseado no padrão MVC (Model-View-Controller) e fornece uma estrutura sólida e modular para construir aplicativos. Ele usa os conceitos de injeção de dependência e controle inverso para fornecer uma arquitetura flexível e escalável.
 

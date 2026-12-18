@@ -46,7 +46,7 @@
   size-adjust: 106.29%;
   ascent-override: 92.57%;
   descent-override: 25.68%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Merriweather Fallback';
@@ -56,7 +56,7 @@
   size-adjust: 106.29%;
   ascent-override: 92.57%;
   descent-override: 25.68%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Merriweather Fallback';
@@ -66,7 +66,7 @@
   size-adjust: 106.29%;
   ascent-override: 92.57%;
   descent-override: 25.68%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Merriweather Fallback';
@@ -76,7 +76,7 @@
   size-adjust: 106.29%;
   ascent-override: 92.57%;
   descent-override: 25.68%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Open Sans Fallback';
@@ -84,9 +84,9 @@
   font-style: normal;
   font-weight: 300 400;
   size-adjust: 104.18%;
-  ascent-override: 102.60%;
+  ascent-override: 102.6%;
   descent-override: 28.12%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Open Sans Fallback';
@@ -94,9 +94,9 @@
   font-style: normal;
   font-weight: 700;
   size-adjust: 104.18%;
-  ascent-override: 102.60%;
+  ascent-override: 102.6%;
   descent-override: 28.12%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Open Sans Fallback';
@@ -104,9 +104,9 @@
   font-style: italic;
   font-weight: 300 400;
   size-adjust: 104.18%;
-  ascent-override: 102.60%;
+  ascent-override: 102.6%;
   descent-override: 28.12%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Open Sans Fallback';
@@ -114,9 +114,9 @@
   font-style: italic;
   font-weight: 700;
   size-adjust: 104.18%;
-  ascent-override: 102.60%;
+  ascent-override: 102.6%;
   descent-override: 28.12%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Fira Code Fallback';
@@ -126,7 +126,7 @@
   size-adjust: 99.98%;
   ascent-override: 99.02%;
   descent-override: 32.21%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Fira Code Fallback';
@@ -136,7 +136,7 @@
   size-adjust: 99.98%;
   ascent-override: 99.02%;
   descent-override: 32.21%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Fira Code Fallback';
@@ -146,7 +146,7 @@
   size-adjust: 99.98%;
   ascent-override: 99.02%;
   descent-override: 32.21%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Fira Code Fallback';
@@ -156,5 +156,5 @@
   size-adjust: 99.98%;
   ascent-override: 99.02%;
   descent-override: 32.21%;
-  line-gap-override: 0.00%;
+  line-gap-override: 0%;
 }

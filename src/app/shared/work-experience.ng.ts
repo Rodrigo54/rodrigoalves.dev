@@ -12,20 +12,20 @@ import DurationComponent from '@shared/duration.ng';
     <div>
       <h2 class="section-title">Experiências Profissionais</h2>
       @for (work of works(); track $index) {
-      <div class="work-item">
-        <div class="info-wrap">
-          <h3>
-            <ng-icon name="matWorkOutline" size="20" />
-            <span>{{ work.position }}</span>
-          </h3>
-          <p class="section-text">
-            <ng-icon name="matMapsHomeWork" size="20" />
-            <span>{{ work.locale }}</span>
-          </p>
-          <duration [init]="work.duration.init" [end]="work.duration.end" />
+        <div class="work-item">
+          <div class="info-wrap">
+            <h3>
+              <ng-icon name="matWorkOutline" size="20" />
+              <span>{{ work.position }}</span>
+            </h3>
+            <p class="section-text">
+              <ng-icon name="matMapsHomeWork" size="20" />
+              <span>{{ work.locale }}</span>
+            </p>
+            <duration [init]="work.duration.init" [end]="work.duration.end" />
+          </div>
+          <blockquote>{{ work.description }}</blockquote>
         </div>
-        <blockquote>{{ work.description }}</blockquote>
-      </div>
       }
     </div>
   `,

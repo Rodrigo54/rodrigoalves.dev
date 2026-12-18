@@ -8,22 +8,21 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     <nav>
       <ul>
         @for (link of links; track link.url) {
-        <li>
-          @if (link.external) {
-          <a [href]="link.url" target="_blank" rel="noopener noreferrer">
-            {{ link.label }} <span class="visually-hidden">(abre em nova aba)</span>
-          </a>
-          } @else {
-          <a
-            [routerLink]="[link.url]"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            [routerLinkActiveOptions]="{ exact: true }"
-          >
-            {{ link.label }}
-          </a>
-          }
-        </li>
+          <li>
+            @if (link.external) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                {{ link.label }} <span class="visually-hidden">(abre em nova aba)</span>
+              </a>
+            } @else {
+              <a
+                [routerLink]="[link.url]"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: true }">
+                {{ link.label }}
+              </a>
+            }
+          </li>
         }
       </ul>
     </nav>

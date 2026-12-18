@@ -38,14 +38,15 @@ interface CaptionedTable extends Tokens.Table {
   captionId: string;
 }
 
-const escapeAttribute = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const escapeAttribute = (value: string) =>
+  value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
 /** Move o parágrafo `Tabela: …` que segue cada tabela (também dentro de listas e citações) para dentro dela, como legenda. */
 function attachTableCaptions(tokens: Token[]) {
   let tableCount = 0;
   const visit = (blockTokens: Token[]) => {
     for (const [index, token] of blockTokens.entries()) {
-      if (token.type === 'list') (token as Tokens.List).items.forEach((item) => visit(item.tokens));
+      if (token.type === 'list') (token as Tokens.List).items.forEach(item => visit(item.tokens));
       else if ('tokens' in token && token.tokens) visit(token.tokens);
       if (token.type !== 'table') continue;
       const captionIndex = blockTokens.findIndex((next, nextIndex) => nextIndex > index && next.type !== 'space');
@@ -76,12 +77,12 @@ export const tableExtension: MarkedExtension = {
       if (!caption) {
         throw new Error(`Tabela sem legenda: escreva "${TABLE_CAPTION_PREFIX}…" no parágrafo logo após ela`);
       }
-      const labels = token.header.map((cell) => this.parser.parseInline(cell.tokens, this.parser.textRenderer));
+      const labels = token.header.map(cell => this.parser.parseInline(cell.tokens, this.parser.textRenderer));
       const header = token.header
-        .map((cell) => `<th scope="col"${alignStyle(cell.align)}>${this.parser.parseInline(cell.tokens)}</th>`)
+        .map(cell => `<th scope="col"${alignStyle(cell.align)}>${this.parser.parseInline(cell.tokens)}</th>`)
         .join('');
       const body = token.rows
-        .map((row) => {
+        .map(row => {
           const cells = row
             .map(
               (cell, column) =>

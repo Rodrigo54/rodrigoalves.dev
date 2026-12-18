@@ -20,7 +20,11 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       <button type="button" class="icon-button only-dark-scheme" (click)="toggleTheme()" aria-label="Ativar tema claro">
         <ng-icon name="matDarkModeOutline" />
       </button>
-      <button type="button" class="icon-button only-light-scheme" (click)="toggleTheme()" aria-label="Ativar tema escuro">
+      <button
+        type="button"
+        class="icon-button only-light-scheme"
+        (click)="toggleTheme()"
+        aria-label="Ativar tema escuro">
         <ng-icon name="matLightModeOutline" />
       </button>
       <button type="button" class="icon-button grid-button" (click)="toggleGrid()" [attr.aria-label]="gridLabel()">
@@ -108,7 +112,7 @@ export default class Menubar {
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
   colorScheme = inject(ColorScheme);
   gridIcon = computed(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
-  gridLabel = computed(() => (this.gridType() === 'row' ? 'Mostrar posts em grade' : 'Mostrar posts em lista'));
+  gridLabel = computed(() => (this.gridType() === 'row' ? 'Mostrar artigos em grade' : 'Mostrar artigos em lista'));
 
   toTop() {
     const prefersReducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,7 +120,7 @@ export default class Menubar {
   }
 
   toggleGrid() {
-    this.gridType.update((icon) => (icon === 'row' ? 'cell' : 'row'));
+    this.gridType.update(icon => (icon === 'row' ? 'cell' : 'row'));
   }
 
   toggleTheme() {

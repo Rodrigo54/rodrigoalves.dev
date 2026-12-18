@@ -26,29 +26,32 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
     '[class.show-all]': 'showAll()',
   },
   template: `
-    @for (icon of socialLinksList(); track icon.url) { @if (!showAll() && icon.show) {
-    <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
-      <ng-icon [name]="icon.icon" [size]="'36'" />
-      <span class="visually-hidden">{{ icon.label }} (abre em nova aba)</span>
-    </a>
-    } } @if (showAll()) {
-    <div class="social-links">
-      <h2 class="section-title">Redes Sociais</h2>
-      <ul>
-        @for (icon of socialLinksList(); track icon.url) {
-        <li>
-          <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
-            <ng-icon [name]="icon.icon" [size]="'32'" />
-            <div>
-              <h3>{{ icon.label }}</h3>
-              <span>{{ icon.value }}</span>
-            </div>
-            <span class="visually-hidden">(abre em nova aba)</span>
-          </a>
-        </li>
-        }
-      </ul>
-    </div>
+    @for (icon of socialLinksList(); track icon.url) {
+      @if (!showAll() && icon.show) {
+        <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
+          <ng-icon [name]="icon.icon" [size]="'36'" />
+          <span class="visually-hidden">{{ icon.label }} (abre em nova aba)</span>
+        </a>
+      }
+    }
+    @if (showAll()) {
+      <div class="social-links">
+        <h2 class="section-title">Redes Sociais</h2>
+        <ul>
+          @for (icon of socialLinksList(); track icon.url) {
+            <li>
+              <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
+                <ng-icon [name]="icon.icon" [size]="'32'" />
+                <div>
+                  <h3>{{ icon.label }}</h3>
+                  <span>{{ icon.value }}</span>
+                </div>
+                <span class="visually-hidden">(abre em nova aba)</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
     }
   `,
   styles: [

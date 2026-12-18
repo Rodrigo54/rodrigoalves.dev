@@ -1,4 +1,4 @@
-import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FeaturedImage } from '@shared/featured-image.ng';
 import PostInfo from '@shared/post-info.ng';
@@ -15,7 +15,7 @@ type Info = Pick<
   template: `
     <div class="post">
       <a class="image" [routerLink]="['/blog', info().slug]">
-        <featured-image [image]="image()" [alt]="info().title" />
+        <featured-image [image]="image()" [alt]="info().title" [priority]="priority()" />
       </a>
       <a class="title" [routerLink]="['/blog', info().slug]">
         <h2>{{ info().title }}</h2>
@@ -108,6 +108,7 @@ type Info = Pick<
 })
 export default class PostItem {
   info = input.required<Info>();
+  priority = input(false, { transform: booleanAttribute });
 
   image = computed(() => this.info().featuredImage.raw);
   description = computed(() => this.info().description);

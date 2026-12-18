@@ -7,6 +7,7 @@ import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { generateServiceWorker } from './plugins/analog-sw.ts';
+import { inlineGlobalStyles } from './plugins/inline-global-styles.ts';
 import { anchorLinkExtension, headingIdIsolationExtension, tableExtension } from './plugins/marked-extensions.ts';
 import { CODE_COLOR_REPLACEMENTS, CODE_THEMES } from './plugins/shiki-themes.ts';
 import { addCopyButton } from './plugins/shiki-transformer.ts';
@@ -57,8 +58,7 @@ export default defineConfig(({ mode }) => ({
       // angular.json's fileReplacements never worked with @analogjs/platform:vite
       // (see https://github.com/analogjs/analog/issues/1241) — it's silently
       // ignored there, so the swap has to happen here instead.
-      fileReplacements:
-        mode === 'production' ? [{ replace: 'src/env/env.ts', with: 'src/env/env.prod.ts' }] : [],
+      fileReplacements: mode === 'production' ? [{ replace: 'src/env/env.ts', with: 'src/env/env.prod.ts' }] : [],
     }),
     nitro({
       prerender: {
@@ -67,7 +67,11 @@ export default defineConfig(({ mode }) => ({
         autoSubfolderIndex: false,
       },
       hooks: {
-        'prerender:done': generateServiceWorker,
+        // Nesta ordem: o service worker guarda o hash de cada HTML, então o CSS já tem que estar inline.
+        'prerender:done': async () => {
+          await inlineGlobalStyles();
+          await generateServiceWorker();
+        },
       },
     }),
     unsplashImagePlugin(),
