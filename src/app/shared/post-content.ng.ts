@@ -180,9 +180,6 @@ import { CopyCode } from '@utils/copy-code.directive';
           color: var(--primary-color);
           text-decoration: none;
           line-height: 1.4;
-          svg {
-            color: var(--primary-color);
-          }
           &:hover {
             text-decoration: underline dashed var(--primary-color);
             text-decoration-thickness: 0.1rem;
