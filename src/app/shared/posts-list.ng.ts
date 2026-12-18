@@ -1,19 +1,24 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ListBar } from '@shared/list-bar.ng';
 import { Pagination } from '@shared/pagination.ng';
 import PostItem from '@shared/post-item.ng';
-import { FrontMatter } from '@utils/frontmatter.signal';
+import { PostsPage } from '@utils/paginate-posts';
 import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 
 @Component({
   selector: 'posts-list',
-  imports: [PostItem, Pagination],
+  imports: [ListBar, PostItem, Pagination],
   host: {
     '[class]': 'gridType()',
   },
   template: `
-    <div class="posts" [class]="gridType()">
+    <list-bar edge="bottom">
+      <h1>{{ heading() }}</h1>
+    </list-bar>
+    <div class="posts">
       @for (post of postsPaginated().postsPaginated; track post.createAt) {
-      <post-item [info]="post" />
+        <!-- A miniatura do primeiro card é o LCP da lista. -->
+        <post-item [info]="post" [priority]="$first" />
       }
     </div>
     <pagination [total]="postsPaginated().totalPages" [page]="postsPaginated().currentPage" />
@@ -26,33 +31,42 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       min-height: 100%;
       container-type: inline-size;
     }
-    :host(.cell) {
-      .posts{
-        display: grid;
-        grid-template-columns: repeat(3, minmax(300px, 1fr));
-        grid-auto-rows: 1fr;
-        @container (width < 1170px) {
-          grid-template-columns: repeat(2, minmax(300px, 1fr));
-          grid-auto-rows: 250px;
-          grid-auto-rows: auto;
-        }
-        @container (width < 768px) {
-          grid-template-columns: 1fr;
-          grid-auto-rows: 250px;
-          grid-auto-rows: auto;
-        }
-
-
+    /* Uma linha só: a altura da faixa é fixa (list-bar). */
+    h1 {
+      min-inline-size: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--text-color);
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: var(--font-weight-regular);
+    }
+    /* Na grade o número de colunas segue a largura da lista; cada card se ajusta à própria coluna. */
+    :host(.cell) .posts {
+      /* Altura indefinida: o 1fr iguala as linhas à mais alta em vez de repartir a sobra da tela.
+         A paginação continua no rodapé pelo margin-top: auto dela. */
+      flex: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      @container (width < 73.125rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+      }
+      @container (width < 48rem) {
+        grid-template-columns: 1fr;
       }
     }
     .posts {
       flex: 1;
       display: grid;
+      /* Sem isto, a sobra de altura de uma lista curta estica as linhas auto (e a imagem junto). */
+      align-content: start;
       grid-template-columns: 1fr;
-      grid-auto-rows: 250px;
+      grid-auto-rows: minmax(15.625rem, auto);
       gap: 20px;
       padding: 20px;
-      @media (max-width: 768px) {
+      @container (width < 48rem) {
         grid-auto-rows: auto;
       }
     }
@@ -60,12 +74,8 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostsList {
-  postsPaginated = input.required<{
-    currentPage: number;
-    postsPaginated: FrontMatter[];
-    postsPerPage: number;
-    totalPages: number;
-  }>();
+  heading = input.required<string>();
+  postsPaginated = input.required<PostsPage>();
 
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
 }

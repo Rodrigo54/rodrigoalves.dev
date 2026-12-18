@@ -10,22 +10,22 @@ import DurationComponent from '@shared/duration.ng';
   imports: [NgIcon, DurationComponent],
   template: `
     <div>
-      <h2>Experiências Profissionais</h2>
+      <h2 class="section-title">Experiências Profissionais</h2>
       @for (work of works(); track $index) {
-      <div class="work-item">
-        <div class="info-wrap">
-          <h3>
-            <ng-icon name="matWorkOutline" size="20" />
-            <span>{{ work.position }}</span>
-          </h3>
-          <p>
-            <ng-icon name="matMapsHomeWork" size="20" />
-            <span>{{ work.locale }}</span>
-          </p>
-          <duration [init]="work.duration.init" [end]="work.duration.end" />
+        <div class="work-item">
+          <div class="info-wrap">
+            <h3>
+              <ng-icon name="matWorkOutline" size="20" />
+              <span>{{ work.position }}</span>
+            </h3>
+            <p class="section-text">
+              <ng-icon name="matMapsHomeWork" size="20" />
+              <span>{{ work.locale }}</span>
+            </p>
+            <duration [init]="work.duration.init" [end]="work.duration.end" />
+          </div>
+          <blockquote>{{ work.description }}</blockquote>
         </div>
-        <blockquote>{{ work.description }}</blockquote>
-      </div>
       }
     </div>
   `,
@@ -43,7 +43,8 @@ import DurationComponent from '@shared/duration.ng';
           flex-flow: column nowrap;
           gap: 10px;
           padding: 0px 0px 0px 20px;
-          @media (max-width: 768px) {
+          @media (width <= 48em) {
+            /* 768px */
             padding: 0px;
           }
         }
@@ -52,16 +53,17 @@ import DurationComponent from '@shared/duration.ng';
           flex-flow: row nowrap;
           align-items: center;
           gap: 10px;
-          font-family: var(--font-serif);
+          font-family: var(--font-heading);
           color: var(--text-color);
           line-height: 1;
-          font-weight: 500;
+          font-weight: var(--font-weight-regular);
           span {
             font-size: 1.2rem;
             text-overflow: ellipsis;
             overflow: hidden;
           }
-          @media (max-width: 768px) {
+          @media (width <= 48em) {
+            /* 768px */
             span {
               font-size: 1rem;
             }
@@ -73,7 +75,7 @@ import DurationComponent from '@shared/duration.ng';
           align-items: center;
           gap: 10px;
           line-height: 1.2;
-          font-weight: 200;
+          font-weight: var(--font-weight-light);
           font-size: 1rem;
           margin: 0px;
         }
@@ -81,13 +83,14 @@ import DurationComponent from '@shared/duration.ng';
           border-left: 0.3rem solid var(--primary-color);
           padding: 0px 15px;
           margin: 30px 27px;
-          font-family: var(--font-sans);
+          font-family: var(--font-body);
           line-height: 1.5;
-          font-weight: 200;
+          font-weight: var(--font-weight-light);
           font-size: 1rem;
           font-style: italic;
           letter-spacing: 1px;
-          @media (max-width: 768px) {
+          @media (width <= 48em) {
+            /* 768px */
             margin: 15px 7px;
           }
         }

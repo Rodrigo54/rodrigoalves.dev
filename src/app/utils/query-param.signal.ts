@@ -1,10 +1,4 @@
-import {
-  assertInInjectionContext,
-  inject,
-  Injector,
-  runInInjectionContext,
-  Signal,
-} from '@angular/core';
+import { assertInInjectionContext, inject, Injector, runInInjectionContext, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
@@ -29,11 +23,11 @@ export function queryParamSignal<T>({
 
     return toSignal(
       route.queryParamMap.pipe(
-        map((params) => params.get(queryParamKey)),
-        map((value) => (parse ? (value ? parse(value) : defaultValue) : value)),
-        map((value) => (value === null ? defaultValue : (value as T)))
+        map(params => params.get(queryParamKey)),
+        map(value => (parse ? (value ? parse(value) : defaultValue) : value)),
+        map(value => (value === null ? defaultValue : (value as T))),
       ),
-      { initialValue: defaultValue }
+      { initialValue: defaultValue },
     );
   });
 }

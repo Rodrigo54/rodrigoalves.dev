@@ -74,7 +74,7 @@ async function processFile(file: string): Promise<void> {
   const filePath = path.join(targetDirectory, file);
 
   // Lê o arquivo completo como string
-  let fileContent = await fs.readFile(filePath, 'utf-8');
+  const fileContent = await fs.readFile(filePath, 'utf-8');
 
   // Verifica se tem front matter - usando multiline flag
   const frontMatterMatch = fileContent.match(/^---\r?\n([\s\S]*?)\r?\n---/m);

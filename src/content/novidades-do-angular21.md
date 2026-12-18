@@ -18,7 +18,7 @@ music:
   url: 'https://open.spotify.com/intl-pt/track/1GPmqcYcbgQeOiu7P3S6Xo?si=d98e7ea4dede4039'
 timeToRead:
   minutes: 5
-  words: 966
+  words: 976
 ---
 
 O Angular 21 marca uma das maiores mudanças na história recente do framework. Lançado em novembro de 2025, ele não apenas consolida a arquitetura baseada em *Signals*, como também redefine padrões de performance, produtividade e assistência ao desenvolvedor.
@@ -177,6 +177,8 @@ Se você está planejando atualizar ou iniciar um novo projeto, estas são as pr
 | Média      | Signal Forms  | Experimental | Testar, mas evitar produção           |
 | Média      | Vitest        | Estável      | Adotar como padrão nos novos projetos |
 | Baixa      | Angular Aria  | Preview      | Avaliar se você usa Design System     |
+
+Tabela: Prioridades de adoção dos recursos do Angular 21
 
 O Angular 21 é, acima de tudo, uma versão que prepara o terreno para um futuro mais leve, mais rápido e mais assistido por IA. As equipes que abraçarem desde cedo o novo modelo — especialmente Signals e Zoneless — terão um ciclo de desenvolvimento mais simples, estável e moderno.
 

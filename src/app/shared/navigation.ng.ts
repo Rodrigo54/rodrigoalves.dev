@@ -8,17 +8,21 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     <nav>
       <ul>
         @for (link of links; track link.url) {
-        <li>
-          @if (link.external) {
-          <a [href]="link.url" target="_blank" rel="noopener noreferrer">
-            {{ link.label }}
-          </a>
-          } @else {
-          <a [routerLink]="[link.url]" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-            {{ link.label }}
-          </a>
-          }
-        </li>
+          <li>
+            @if (link.external) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                {{ link.label }} <span class="visually-hidden">(abre em nova aba)</span>
+              </a>
+            } @else {
+              <a
+                [routerLink]="[link.url]"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: true }">
+                {{ link.label }}
+              </a>
+            }
+          </li>
         }
       </ul>
     </nav>
@@ -33,7 +37,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       }
       ul {
         width: 100%;
-        font-weight: 300;
+        font-weight: var(--font-weight-light);
       }
       li {
         list-style: none;
@@ -42,17 +46,17 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       }
       a {
         color: var(--text-color);
-        font-family: var(--font-sans);
+        font-family: var(--font-body);
         font-size: 1.2rem;
         text-decoration: none;
-        transition: all 0.3s;
+        transition: color 0.3s;
       }
       a:hover,
       a.active {
         color: var(--primary-color);
       }
       a.active {
-        font-weight: bold;
+        font-weight: var(--font-weight-bold);
       }
     `,
   ],

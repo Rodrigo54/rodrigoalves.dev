@@ -26,27 +26,32 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
     '[class.show-all]': 'showAll()',
   },
   template: `
-    @for (icon of socialLinksList(); track icon.url) { @if (!showAll() && icon.show) {
-    <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
-      <ng-icon [name]="icon.icon" [size]="'36'" />
-    </a>
-    } } @if (showAll()) {
-    <div class="social-links">
-      <h2>Redes Sociais</h2>
-      <ul>
-        @for (icon of socialLinksList(); track icon.url) {
-        <li>
-          <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
-            <ng-icon [name]="icon.icon" [size]="'32'" />
-            <div>
-              <h3>{{ icon.label }}</h3>
-              <span>{{ icon.value }}</span>
-            </div>
-          </a>
-        </li>
-        }
-      </ul>
-    </div>
+    @for (icon of socialLinksList(); track icon.url) {
+      @if (!showAll() && icon.show) {
+        <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
+          <ng-icon [name]="icon.icon" [size]="'36'" />
+          <span class="visually-hidden">{{ icon.label }} (abre em nova aba)</span>
+        </a>
+      }
+    }
+    @if (showAll()) {
+      <div class="social-links">
+        <h2 class="section-title">Redes Sociais</h2>
+        <ul>
+          @for (icon of socialLinksList(); track icon.url) {
+            <li>
+              <a [href]="icon.url" target="_blank" rel="noopener noreferrer">
+                <ng-icon [name]="icon.icon" [size]="'32'" />
+                <div>
+                  <h3>{{ icon.label }}</h3>
+                  <span>{{ icon.value }}</span>
+                </div>
+                <span class="visually-hidden">(abre em nova aba)</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
     }
   `,
   styles: [
@@ -99,19 +104,22 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
               }
             }
           }
-          @container (width < 1150px) {
+          @container (width < 71.875em) {
+            /* 1150px */
             ul {
               grid-template-columns: repeat(3, 1fr);
               grid-template-rows: repeat(4, 1fr);
             }
           }
-          @container (width < 830px) {
+          @container (width < 51.875em) {
+            /* 830px */
             ul {
               grid-template-columns: repeat(2, 1fr);
               grid-template-rows: repeat(auto-fill, 1fr);
             }
           }
-          @container (width < 480px) {
+          @container (width < 30em) {
+            /* 480px */
             ul {
               grid-template-columns: repeat(1, 1fr);
               grid-template-rows: repeat(auto-fill, 1fr);

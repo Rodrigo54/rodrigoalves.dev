@@ -13,15 +13,13 @@
     "declaration": false,
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
+    "rewriteRelativeImportExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "importHelpers": true,
     "target": "ES2023",
     "module": "ES2022",
-    "lib": [
-      "ES2023",
-      "dom"
-    ],
+    "lib": ["ES2023", "ES2025.Intl", "dom"],
     "useDefineForClassFields": false,
     "skipLibCheck": true,
     "paths": {

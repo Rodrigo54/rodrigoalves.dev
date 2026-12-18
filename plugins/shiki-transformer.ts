@@ -1,20 +1,11 @@
 import type { ShikiTransformer } from '@shikijs/types';
 import { h } from 'hastscript';
 
-export interface CopyButtonOptions {
-  /**
-   * Duração em ms que o estado "copiado" fica visível
-   * @default 2000
-   */
-  toggle?: number;
-}
-
 /**
- * Adiciona um header com o nome da linguagem e um botão de copiar código
+ * Adiciona um header com o nome da linguagem, o botão de copiar código e a região que anuncia a cópia.
+ * O clique é tratado no app pela diretiva CopyCode (src/app/utils/copy-code.directive.ts).
  */
-export function addCopyButton(options: CopyButtonOptions = {}): ShikiTransformer {
-  const toggleMs = options.toggle ?? 2000;
-
+export function addCopyButton(): ShikiTransformer {
   return {
     name: 'shiki-copy-button',
     pre(node) {
@@ -28,12 +19,6 @@ export function addCopyButton(options: CopyButtonOptions = {}): ShikiTransformer
           class: 'copy',
           type: 'button',
           'aria-label': 'Copiar código',
-          onclick: `
-            const code = this.parentElement.nextElementSibling;
-            navigator.clipboard.writeText(code.innerText.trim());
-            this.classList.add('copied');
-            setTimeout(() => this.classList.remove('copied'), ${toggleMs});
-          `.trim(),
         },
         [
           h('div', { class: 'ready' }, [
@@ -76,7 +61,8 @@ export function addCopyButton(options: CopyButtonOptions = {}): ShikiTransformer
         ],
       );
 
-      const header = h('div', { class: 'code-header' }, [langLabel, button]);
+      const status = h('span', { class: 'visually-hidden', role: 'status' });
+      const header = h('div', { class: 'code-header' }, [langLabel, button, status]);
 
       node.children.unshift(header);
     },

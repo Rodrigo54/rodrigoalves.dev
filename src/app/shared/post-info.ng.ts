@@ -5,8 +5,7 @@ import { faSolidMusic, faSolidTags } from '@ng-icons/font-awesome/solid';
 import { matCalendarMonth } from '@ng-icons/material-icons/baseline';
 import TagComponent from '@shared/tag.ng';
 import { FrontMatter } from '@utils/frontmatter.signal';
-import { format, formatISO, parseISO } from 'date-fns';
-import { ptBR } from 'date-fns/locale/pt-BR';
+import { formatPostDate, formatPostedOn } from '@utils/date-format';
 
 type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
 
@@ -25,8 +24,8 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
   template: `
     <div class="post-date">
       <ng-icon name="matCalendarMonth" />
-      <time [attr.datetime]="formattedDateISO()" class="post-date-long">{{ formattedDateLong() }}</time>
-      <time [attr.datetime]="formattedDateISO()" class="post-date-short">{{ formattedDateShort() }}</time>
+      <time [attr.datetime]="info().createAt" class="post-date-long">{{ formattedDateLong() }}</time>
+      <time [attr.datetime]="info().createAt" class="post-date-short">{{ formattedDateShort() }}</time>
     </div>
     <div class="post-read-time">
       <ng-icon name="faClock" />
@@ -37,12 +36,13 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
       <span>Ouvindo </span>
       <a [href]="music().url" rel="noopener noreferrer" target="_blank">
         <span>{{ music().title }}</span>
+        <span class="visually-hidden">(abre em nova aba)</span>
       </a>
     </div>
     <div class="post-tags">
       <ng-icon name="faSolidTags" />
       @for (tag of tags(); track tag) {
-      <tag [tag]="tag" />
+        <tag [tag]="tag" />
       }
     </div>
   `,
@@ -68,7 +68,7 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
           }
           * {
             font-size: var(--post-info__font-size, 1rem);
-            font-family: var(--font-serif);
+            font-family: var(--font-heading);
           }
         }
       }
@@ -80,7 +80,8 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
         .post-date-long {
           display: block;
         }
-        @container (width < 425px) {
+        @container (width < 26.5625em) {
+          /* 425px */
           .post-date-long {
             display: none;
           }
@@ -106,7 +107,8 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
             text-underline-offset: 0.2rem;
           }
         }
-        @container (width < 425px) {
+        @container (width < 26.5625em) {
+          /* 425px */
           & > span {
             display: none;
           }
@@ -123,19 +125,13 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
 })
 export default class PostInfo {
   info = input.required<Info>();
-  parsedDate = computed(() => (this.info().createAt ? parseISO(this.info().createAt) : new Date()));
-  formattedDateISO = computed(() => formatISO(this.parsedDate()));
-  formattedDateShort = computed(() => format(this.parsedDate(), `d 'de' MMMM 'de' yyyy`, { locale: ptBR }));
-  formattedDateLong = computed(() => {
-    const dayOfWeek = format(this.parsedDate(), 'EEEE', { locale: ptBR });
-    const prefix = ['sábado', 'domingo'].includes(dayOfWeek) ? 'no' : 'na';
-    return format(this.parsedDate(), `'Postado ${prefix}' EEEE, d 'de' MMMM 'de' yyyy`, { locale: ptBR });
-  });
+  createdAt = computed(() => new Date(this.info().createAt));
+  formattedDateShort = computed(() => formatPostDate(this.createdAt()));
+  formattedDateLong = computed(() => formatPostedOn(this.createdAt()));
   formattedReadTime = computed(() => {
     const { minutes } = this.info().timeToRead;
     return `Leia em ${minutes} minuto${minutes > 1 ? 's' : ''}`;
   });
-  formattedTags = computed(() => this.info().tags?.join(', '));
   music = computed(() => this.info().music ?? { title: '', url: '' });
   tags = computed(() => this.info().tags ?? []);
 }

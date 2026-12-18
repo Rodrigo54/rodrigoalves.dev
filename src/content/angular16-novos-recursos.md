@@ -26,21 +26,21 @@ timeToRead:
 Com o Angular 16 muitos desenvolvedores estão animados com as novas funcionalidades e melhorias que vieram com essa nova versão.
 Neste artigo, vamos explorar as principais novidades do Angular 16 e o que elas significam para o desenvolvimento de aplicações web modernas.
 
-### Signals
+## Signals
 
 Um dos recursos mais aguardados do Angular 16 é a introdução dos Signals.
 Os Signals são uma nova forma de gerenciamento de estados em aplicações Angular, inspirados no Solid.js.
 Os Signals também podem depender de outros Signals, criando um grafo de valores reativos que é atualizado automaticamente sempre que houver mudanças nas dependências.
 Os Signals podem ser usados com os observables do RxJS, que ainda são suportados no Angular 16, para criar fluxos de dados poderosos e declarativos.
 
-#### O que são signals?
+### O que são signals?
 
 Um signal é uma abstração em torno de um valor que pode notificar consumidores interessados quando esse valor muda.
 Signals podem conter qualquer valor, desde tipos primitivos simples até estruturas de dados complexas.
 O valor de um signal é sempre lido por meio de uma função getter, o que permite que o Angular rastreie onde o signal é usado.
 Signals podem ser graváveis ou somente leitura.
 
-#### Signals graváveis
+### Signals graváveis
 
 Signals graváveis fornecem uma API para atualizar seus valores diretamente.
 Você cria signals graváveis chamando a função signal com o valor inicial do signal:
@@ -78,7 +78,7 @@ todos.mutate(valor => {
 
 Signals graváveis têm o tipo WritableSignal.
 
-#### Signals computados
+### Signals computados
 
 Um signal computado deriva seu valor de outros signals. Defina um signal computado usando a função computed e especificando uma função de derivação:
 
@@ -107,7 +107,7 @@ Eles oferecem uma forma mais clara e simples de modelar dependências e fluxos d
 além de proporcionar melhor desempenho e interoperabilidade com outras bibliotecas, como o RxJS.
 Com os signals, é possível criar sistemas reativos mais eficientes e elegantes, sem comprometer a simplicidade e a legibilidade do código.
 
-### Required Inputs
+## Required Inputs
 
 Outra funcionalidade interessante do Angular 16 é a capacidade de marcar algumas entradas de componentes como obrigatórias,
 o que significa que o componente pai deve fornecê-las, ou então um erro será lançado.
@@ -134,7 +134,7 @@ export class App {
 
 ```
 
-### Passando dados do roteador como entradas de componentes
+## Passando dados do roteador como entradas de componentes
 
 A nova versão do Angular, a v16, traz uma funcionalidade muito aguardada pelos desenvolvedores: a capacidade de passar parâmetros de rota diretamente para os inputs dos componentes correspondentes.
 Isso significa que agora é possível acessar dados de resolvers, propriedades de dados, parâmetros de caminho e parâmetros de consulta diretamente nos inputs do componente de roteamento correspondente.
@@ -156,7 +156,7 @@ export class About {
 }
 ```
 
-### Tags Auto fechadas
+## Tags Auto fechadas
 
 Uma funcionalidade recentemente implementada no Angular 16 é a possibilidade de usar tags auto-fecháveis para componentes em templates.
 Essa é uma pequena melhoria na experiência de desenvolvimento que pode economizar tempo de digitação.
@@ -171,7 +171,7 @@ Essa é uma atualização simples, mas útil, que pode tornar o desenvolvimento 
 <super-duper-long-component-name [prop]="someVar"/>
 ```
 
-### DestroyRef provider
+## DestroyRef provider
 
 Os hooks de ciclo de vida do Angular fornecem muita flexibilidade para conectar diferentes momentos da execução do seu aplicativo.
 Nos últimos anos, uma oportunidade de melhoria tem sido permitir maior flexibilidade, por exemplo, fornecendo acesso a OnDestroy como um observável.
@@ -205,7 +205,7 @@ export class App implements OnInit {
 }
 ```
 
-### Re-hidratação não destrutiva
+## Re-hidratação não destrutiva
 
 O Angular 16 traz uma novidade muito esperada pelos desenvolvedores: melhorias na renderização do lado do servidor (SSR) e na hidratação de aplicações.
 Essa nova hidratação não destrutiva de aplicativos completos evita que o Angular renderize a aplicação do zero.
@@ -220,7 +220,7 @@ Entre os benefícios dessa nova funcionalidade estão:
 
 Em testes iniciais, foi observado uma melhoria de até 45% no Largest Contentful Paint com a hidratação completa do aplicativo!
 
-### Conclusão
+## Conclusão
 
 Em conclusão, a versão 16 do Angular trouxe diversas novidades e
 melhorias que vão facilitar a vida dos desenvolvedores e aumentar a performance e eficiência das aplicações criadas com o framework.

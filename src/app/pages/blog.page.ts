@@ -11,6 +11,5 @@ import LayoutComponent from '@shared/layout.ng';
     </layout>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [``],
 })
 export default class BlogPage {}
