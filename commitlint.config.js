@@ -19,6 +19,7 @@ const TYPE_EMOJI = {
   ci: '🚧',
   chore: '🛠️',
   revert: '⏪',
+  release: '🚀',
 };
 
 /** Trailer de coautoria de assistente de IA — proibido em qualquer commit
