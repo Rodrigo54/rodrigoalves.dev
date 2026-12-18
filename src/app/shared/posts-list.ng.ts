@@ -36,6 +36,9 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     }
     /* Na grade o número de colunas segue a largura da lista; cada card se ajusta à própria coluna. */
     :host(.cell) .posts {
+      /* Altura indefinida: o 1fr iguala as linhas à mais alta em vez de repartir a sobra da tela.
+         A paginação continua no rodapé pelo margin-top: auto dela. */
+      flex: none;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-auto-rows: 1fr;
       @container (width < 73.125rem) {
