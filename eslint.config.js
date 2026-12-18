@@ -3,7 +3,7 @@ import css from '@eslint/css';
 import angular from 'angular-eslint';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
-import { MAX_FILE_LINES } from './scripts/max-lines.js';
+import { MAX_FILE_LINES } from './scripts/max-lines.ts';
 
 // Linhas brutas, como o wc -l. Nos .css quem aplica é o scripts/check-css-lines.ts.
 const MAX_LINES = { max: MAX_FILE_LINES, skipBlankLines: false, skipComments: false };

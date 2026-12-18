@@ -6,7 +6,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { MAX_FILE_LINES } from './max-lines.js';
+import { MAX_FILE_LINES } from './max-lines.ts';
 
 const listTrackedCss = () =>
   execFileSync('git', ['ls-files', '*.css'], { encoding: 'utf-8' }).split('\n').filter(Boolean);
