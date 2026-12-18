@@ -112,7 +112,7 @@ export default class Menubar {
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
   colorScheme = inject(ColorScheme);
   gridIcon = computed(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
-  gridLabel = computed(() => (this.gridType() === 'row' ? 'Mostrar posts em grade' : 'Mostrar posts em lista'));
+  gridLabel = computed(() => (this.gridType() === 'row' ? 'Mostrar artigos em grade' : 'Mostrar artigos em lista'));
 
   toTop() {
     const prefersReducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;

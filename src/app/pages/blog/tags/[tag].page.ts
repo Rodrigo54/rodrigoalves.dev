@@ -1,3 +1,4 @@
+import { TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, numberAttribute } from '@angular/core';
 import { PostsList } from '@shared/posts-list.ng';
 import { frontMatterSignal } from '@utils/frontmatter.signal';
@@ -11,9 +12,9 @@ export const routeMeta = resolvePageMeta();
 
 @Component({
   selector: 'blog-tag-page',
-  template: `<posts-list [heading]="'Posts sobre ' + tag()" [postsPaginated]="postsPaginated()" />`,
+  template: `<posts-list [heading]="'Artigos sobre ' + (tag() | titlecase)" [postsPaginated]="postsPaginated()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PostsList],
+  imports: [PostsList, TitleCasePipe],
 })
 export default class BlogTagPage {
   currentPage = queryParamSignal({
