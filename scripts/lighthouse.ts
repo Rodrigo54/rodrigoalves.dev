@@ -3,14 +3,18 @@
  * baseline versionada. Uma execução por página em cada perfil (mobile e desktop), sem mediana: cada
  * combinação de página, perfil e categoria é comparada sozinha.
  * O "último post" é comparado pelo papel, não pelo slug: um post novo herda a baseline do anterior.
+ * A CPU do mobile é calibrada pela máquina, como no PageSpeed Insights: o desktop roda primeiro, mede o
+ * benchmarkIndex e o mobile desacelera até um celular de referência, em vez dos 4x fixos do Lighthouse,
+ * que num runner fraco do CI simulam um celular bem mais lento que o real.
  * Rodar depois do build: `bun scripts/lighthouse.ts`; `--update-baseline` grava as notas atuais.
  */
 import { gzipSync } from 'bun';
 import * as chromeLauncher from 'chrome-launcher';
 import matter from 'gray-matter';
 import lighthouse, { type Flags } from 'lighthouse';
+import { throttling } from 'lighthouse/core/config/constants.js';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLIC_DIR } from '../plugins/analog-sw.ts';
 
@@ -19,7 +23,20 @@ const CONTENT_DIR = 'src/content';
 /** Pontos que uma nota pode cair abaixo da baseline sem falhar. */
 const TOLERANCE_POINTS = 2;
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'] as const;
-const PROFILES = { mobile: undefined, desktop: desktopConfig } as const;
+/** O desktop vem primeiro: o benchmarkIndex dele calibra a CPU do mobile da mesma página. */
+const PROFILES = { desktop: desktopConfig, mobile: undefined } as const;
+/**
+ * benchmarkIndex do celular simulado. O PageSpeed Insights simula ~1070 (índice ~1290 com 1,2x); a
+ * baseline local foi gerada com ~950 (índice ~3800 com 4x).
+ */
+const TARGET_BENCHMARK_INDEX = 1000;
+const METRICS = {
+  FCP: 'first-contentful-paint',
+  LCP: 'largest-contentful-paint',
+  TBT: 'total-blocking-time',
+  CLS: 'cumulative-layout-shift',
+  SI: 'speed-index',
+} as const;
 /** Tipos de texto que o Netlify entrega comprimidos; sem isso a simulação de rede pesaria bytes a mais. */
 const COMPRESSIBLE = /^(text\/|application\/(javascript|json|manifest\+json)|image\/svg)/;
 
@@ -27,6 +44,15 @@ type Category = (typeof CATEGORIES)[number];
 type Profile = keyof typeof PROFILES;
 type Scores = Record<Category, number>;
 type Results = Record<string, Record<Profile, Scores>>;
+
+/** Contexto de cada execução, para explicar a nota: não entra na baseline. */
+interface RunInfo {
+  role: string;
+  profile: Profile;
+  benchmarkIndex: number;
+  cpuSlowdown: number;
+  metrics: Record<keyof typeof METRICS, string>;
+}
 
 interface Baseline {
   latestPostSlug: string;
@@ -76,28 +102,66 @@ const serveBuild = () =>
     },
   });
 
-const measurePages = async (origin: string, pages: Page[]): Promise<Results> => {
+const getCpuSlowdown = (benchmarkIndex: number) =>
+  Math.max(1, Math.round((benchmarkIndex / TARGET_BENCHMARK_INDEX) * 10) / 10);
+
+const getMobileFlags = (flags: Flags, cpuSlowdownMultiplier: number): Flags => ({
+  ...flags,
+  throttling: { ...throttling.mobileSlow4G, cpuSlowdownMultiplier },
+});
+
+const measurePages = async (origin: string, pages: Page[]) => {
   const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new'] });
   const flags: Flags = { port: chrome.port, output: 'json', logLevel: 'error' };
   const results: Results = {};
+  const runs: RunInfo[] = [];
   try {
     for (const { role, path } of pages) {
       results[role] = {} as Record<Profile, Scores>;
+      let cpuSlowdown = 1;
       for (const [profile, config] of Object.entries(PROFILES) as [Profile, typeof desktopConfig | undefined][]) {
-        const result = await lighthouse(`${origin}${path}`, flags, config);
+        const runFlags = profile === 'mobile' ? getMobileFlags(flags, cpuSlowdown) : flags;
+        const result = await lighthouse(`${origin}${path}`, runFlags, config);
         if (!result) {
           throw new Error(`O Lighthouse não devolveu resultado para ${path} (${profile})`);
         }
-        const { categories } = result.lhr;
+        const { categories, audits, environment } = result.lhr;
         results[role][profile] = Object.fromEntries(
           CATEGORIES.map(category => [category, Math.round((categories[category].score ?? 0) * 100)]),
         ) as Scores;
+        const metrics = Object.fromEntries(
+          Object.entries(METRICS).map(([name, id]) => [name, audits[id].displayValue ?? '']),
+        ) as RunInfo['metrics'];
+        runs.push({ role, profile, benchmarkIndex: environment.benchmarkIndex, cpuSlowdown, metrics });
+        if (profile === 'desktop') {
+          cpuSlowdown = getCpuSlowdown(environment.benchmarkIndex);
+        }
       }
     }
   } finally {
     chrome.kill();
   }
-  return results;
+  return { results, runs };
+};
+
+/** No GitHub Actions, as notas e as métricas também vão para o resumo da execução. */
+const writeStepSummary = (results: Results, runs: RunInfo[]) => {
+  const summaryFile = process.env['GITHUB_STEP_SUMMARY'];
+  if (!summaryFile) {
+    return;
+  }
+  const lines = [
+    '## Lighthouse',
+    '',
+    '| página | perfil | índice da CPU | desaceleração | perf | a11y | BP | SEO | FCP | LCP | TBT | CLS | SI |',
+    '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+    ...runs.map(({ role, profile, benchmarkIndex, cpuSlowdown, metrics }) => {
+      const scores = CATEGORIES.map(category => results[role][profile][category]);
+      return `| ${[role, profile, benchmarkIndex, `${cpuSlowdown}x`, ...scores, ...Object.values(metrics)].join(' | ')} |`;
+    }),
+    '',
+  ];
+  appendFileSync(summaryFile, lines.join('\n'));
 };
 
 /** Imprime a tabela e devolve as linhas que caíram além da tolerância. */
@@ -130,12 +194,23 @@ const pages: Page[] = [
 ];
 
 const server = serveBuild();
-let results: Results;
+let measured: Awaited<ReturnType<typeof measurePages>>;
 try {
-  results = await measurePages(server.url.origin, pages);
+  measured = await measurePages(server.url.origin, pages);
 } finally {
   server.stop(true);
 }
+const { results, runs } = measured;
+console.table(
+  runs.map(({ role, profile, benchmarkIndex, cpuSlowdown, metrics }) => ({
+    role,
+    profile,
+    benchmarkIndex,
+    cpuSlowdown,
+    ...metrics,
+  })),
+);
+writeStepSummary(results, runs);
 
 const baselineText = await Bun.file(BASELINE_FILE)
   .text()
