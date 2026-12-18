@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ListBar } from '@shared/list-bar.ng';
 import { Pagination } from '@shared/pagination.ng';
 import PostItem from '@shared/post-item.ng';
 import { PostsPage } from '@utils/paginate-posts';
@@ -6,12 +7,14 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 
 @Component({
   selector: 'posts-list',
-  imports: [PostItem, Pagination],
+  imports: [ListBar, PostItem, Pagination],
   host: {
     '[class]': 'gridType()',
   },
   template: `
-    <h1>{{ heading() }}</h1>
+    <list-bar edge="bottom">
+      <h1>{{ heading() }}</h1>
+    </list-bar>
     <div class="posts">
       @for (post of postsPaginated().postsPaginated; track post.createAt) {
         <!-- A miniatura do primeiro card é o LCP da lista. -->
@@ -28,8 +31,12 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       min-height: 100%;
       container-type: inline-size;
     }
+    /* Uma linha só: a altura da faixa é fixa (list-bar). */
     h1 {
-      padding: 20px 20px 0;
+      min-inline-size: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
       color: var(--text-color);
       font-family: var(--font-heading);
       font-size: 1.6rem;

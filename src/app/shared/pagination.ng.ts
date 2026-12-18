@@ -1,11 +1,12 @@
 import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
+import { ListBar } from '@shared/list-bar.ng';
 import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/material-icons/outline';
 
 @Component({
   selector: 'pagination',
-  imports: [NgIcon, RouterLink],
+  imports: [ListBar, NgIcon, RouterLink],
   providers: [
     provideIcons({
       matArrowBackIosOutline,
@@ -13,37 +14,41 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
     }),
   ],
   template: `
-    <div class="pagination-prev">
-      @if (showPrev()) {
-        <a [routerLink]="[]" [queryParams]="{ page: previousPage() }" aria-label="Página Anterior">
-          <ng-icon name="matArrowBackIosOutline" />
-          <span>Página Anterior</span>
-        </a>
-      }
-    </div>
-    <div class="pagination-info">
-      <p><span>Página</span> {{ page() }} de {{ total() }}</p>
-    </div>
-    <div class="pagination-next">
-      @if (showNext()) {
-        <a [routerLink]="[]" [queryParams]="{ page: nextPage() }" aria-label="Próxima Página">
-          <span>Próxima Página</span>
-          <ng-icon name="matArrowForwardIosOutline" />
-        </a>
-      }
-    </div>
+    <list-bar edge="top">
+      <div class="pagination-prev">
+        @if (showPrev()) {
+          <a [routerLink]="[]" [queryParams]="{ page: previousPage() }" aria-label="Página Anterior">
+            <ng-icon name="matArrowBackIosOutline" />
+            <span>Página Anterior</span>
+          </a>
+        }
+      </div>
+      <div class="pagination-info">
+        <p><span>Página</span> {{ page() }} de {{ total() }}</p>
+      </div>
+      <div class="pagination-next">
+        @if (showNext()) {
+          <a [routerLink]="[]" [queryParams]="{ page: nextPage() }" aria-label="Próxima Página">
+            <span>Próxima Página</span>
+            <ng-icon name="matArrowForwardIosOutline" />
+          </a>
+        }
+      </div>
+    </list-bar>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
       :host {
-        border-top: 1px solid color-mix(in srgb, var(--border-color), transparent 50%);
+        display: block;
         margin-top: auto;
-        padding: 1.5rem 3rem;
         color: var(--text-color);
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        grid-template-rows: 1fr;
+        /* Altura, recuo e borda vêm do list-bar; aqui só a divisão em três colunas. */
+        list-bar {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          align-items: center;
+        }
         a {
           display: flex;
           flex-flow: row nowrap;
@@ -83,7 +88,6 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
         }
         @media (width <= 73.125em) {
           /* 1170px */
-          padding: 1rem 2rem;
           font-size: 0.8rem;
           a {
             span {
