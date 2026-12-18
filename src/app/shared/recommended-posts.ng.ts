@@ -14,7 +14,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
           <a [href]="makeHref(prevPostItem.slug)" class="prev-post">
             <ng-icon name="matArrowLeft" size="60" />
             <div>
-              <h5>{{ prevPostItem.title }}</h5>
+              <h3>{{ prevPostItem.title }}</h3>
               <p>{{ prevPostItem.description }}</p>
             </div>
           </a>
@@ -23,7 +23,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
           <a [href]="makeHref(nextPostItem.slug)" class="next-post">
             <ng-icon name="matArrowRight" size="60" />
             <div>
-              <h5>{{ nextPostItem.title }}</h5>
+              <h3>{{ nextPostItem.title }}</h3>
               <p>{{ nextPostItem.description }}</p>
             </div>
           </a>
@@ -103,7 +103,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
           display: block;
           grid-area: title;
         }
-        h5 {
+        h3 {
           margin: 0.6rem 0;
           font-weight: var(--font-weight-regular);
           font-size: 1.2rem;
@@ -115,7 +115,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
         }
         &:hover {
           color: var(--primary-color);
-          h5,
+          h3,
           p {
             color: var(--primary-color);
           }
