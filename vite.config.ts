@@ -7,6 +7,7 @@ import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { defineConfig, PluginOption } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { generateServiceWorker } from './plugins/analog-sw.ts';
+import { inlineGlobalStyles } from './plugins/inline-global-styles.ts';
 import { anchorLinkExtension, headingIdIsolationExtension, tableExtension } from './plugins/marked-extensions.ts';
 import { CODE_COLOR_REPLACEMENTS, CODE_THEMES } from './plugins/shiki-themes.ts';
 import { addCopyButton } from './plugins/shiki-transformer.ts';
@@ -66,7 +67,11 @@ export default defineConfig(({ mode }) => ({
         autoSubfolderIndex: false,
       },
       hooks: {
-        'prerender:done': generateServiceWorker,
+        // Nesta ordem: o service worker guarda o hash de cada HTML, então o CSS já tem que estar inline.
+        'prerender:done': async () => {
+          await inlineGlobalStyles();
+          await generateServiceWorker();
+        },
       },
     }),
     unsplashImagePlugin(),

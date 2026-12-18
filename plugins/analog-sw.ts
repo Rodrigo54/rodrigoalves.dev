@@ -5,7 +5,7 @@ import * as path from 'node:path';
 /** Saída do build do client: o index.html daqui é o template sem conteúdo prerenderizado. */
 const CLIENT_DIR = 'dist/client';
 /** Pasta publicada (netlify.toml): o Analog copia o client para cá e o prerender grava as páginas por cima. */
-const PUBLIC_DIR = 'dist/analog/public';
+export const PUBLIC_DIR = 'dist/analog/public';
 /** Shell servido pelo worker nas navegações offline; precisa bater com o "index" do ngsw-config.json. */
 const SHELL_FILE = 'index.csr.html';
 
