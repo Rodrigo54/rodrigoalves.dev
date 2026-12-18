@@ -14,7 +14,8 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     <h1>{{ heading() }}</h1>
     <div class="posts">
       @for (post of postsPaginated().postsPaginated; track post.createAt) {
-        <post-item [info]="post" />
+        <!-- A miniatura do primeiro card é o LCP da lista. -->
+        <post-item [info]="post" [priority]="$first" />
       }
     </div>
     <pagination [total]="postsPaginated().totalPages" [page]="postsPaginated().currentPage" />

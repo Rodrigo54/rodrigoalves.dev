@@ -23,8 +23,9 @@ function imageLoader(config: ImageLoaderConfig): string {
       useValue: imageLoader,
     },
   ],
-  // Só a capa do post (full) é o LCP e leva priority (fetchpriority alto + preload). As miniaturas da
-  // lista ficam eager, sem disputar banda com ela: estão quase todas acima da dobra.
+  // A capa do post (full) é o LCP e leva priority (fetchpriority alto + preload).
+  // Nas miniaturas, priority só no primeiro card da lista, que é o LCP dela. As outras ficam eager, sem
+  // disputar banda com ele: estão quase todas acima da dobra.
   template: `
     @switch (this.imageType()) {
       @case ('full') {
@@ -34,12 +35,26 @@ function imageLoader(config: ImageLoaderConfig): string {
       }
       @case ('cell') {
         <picture>
-          <img [ngSrc]="this.imageCell()" [width]="700" [height]="320" placeholder loading="eager" [alt]="this.alt()" />
+          <img
+            [ngSrc]="this.imageCell()"
+            [width]="700"
+            [height]="320"
+            placeholder
+            [priority]="priority()"
+            [loading]="thumbnailLoading()"
+            [alt]="this.alt()" />
         </picture>
       }
       @case ('row') {
         <picture>
-          <img [ngSrc]="this.imageRow()" [width]="320" [height]="250" placeholder loading="eager" [alt]="this.alt()" />
+          <img
+            [ngSrc]="this.imageRow()"
+            [width]="320"
+            [height]="250"
+            placeholder
+            [priority]="priority()"
+            [loading]="thumbnailLoading()"
+            [alt]="this.alt()" />
         </picture>
       }
     }
@@ -70,7 +85,11 @@ export class FeaturedImage {
   featuredImagesMap = FeaturedImagesMap;
   alt = input('Featured Image');
   fullWidth = input(false, { transform: booleanAttribute });
+  priority = input(false, { transform: booleanAttribute });
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
+
+  // O NgOptimizedImage recusa loading numa imagem priority (NG02952): ela já carrega eager.
+  thumbnailLoading = computed(() => (this.priority() ? undefined : 'eager'));
 
   imageType = computed<'full' | 'cell' | 'row'>(() => {
     if (this.fullWidth()) {
