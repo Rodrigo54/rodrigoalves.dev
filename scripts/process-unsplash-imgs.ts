@@ -14,10 +14,19 @@ const sizes = [
   [320, 250],
   [700, 320],
   [1920, 1080],
+  // Recorte vertical da capa para celular: a capa tem 600px de altura fixa e, numa tela estreita, a versão 16:9
+  // seria quase toda cortada nas laterais.
+  [720, 1050],
 ]; // tamanhos em pixels
+// AVIF é Baseline em todos os navegadores suportados (.browserslistrc): dispensa fallback em WebP.
+const IMAGE_FORMAT = 'avif';
+// Qualidade medida contra o Lighthouse: em 45 a capa cai de ~665 KB (WebP 80) para ~255 KB.
+const IMAGE_QUALITY = 45;
 
 async function clearBeforeBuild() {
-  await fs.rm(outputDir, { recursive: true, force: true }).catch(() => {});
+  // Caminho absoluto: no Bun 1.4.2 (Windows) o rm recursivo de um caminho com './' não apaga nada e não
+  // dá erro, e as imagens de formatos antigos ficavam na pasta.
+  await fs.rm(path.resolve(outputDir), { recursive: true, force: true }).catch(() => {});
   await fs.mkdir(outputDir, { recursive: true });
   await fs.rm(outputMeta, { force: true }).catch(() => {});
 }
@@ -27,11 +36,11 @@ function gerarId(code: string) {
   return hash.slice(0, 12); // usa os primeiros 12 caracteres do hash
 }
 
-function gerarNome(id: string, size: number[], format = 'webp') {
+function gerarNome(id: string, size: number[], format = IMAGE_FORMAT) {
   return `${id}-${size[0]}x${size[1]}.${format}`;
 }
 
-function gerarUrl(raw: string, size: number[], format = 'webp') {
+function gerarUrl(raw: string, size: number[], format = IMAGE_FORMAT) {
   const url = new URL(raw);
   const defaultParams = {
     w: size[0],
@@ -40,7 +49,7 @@ function gerarUrl(raw: string, size: number[], format = 'webp') {
     fit: 'crop',
     crop: 'entropy',
     fm: format,
-    q: 80,
+    q: IMAGE_QUALITY,
   };
 
   Object.entries(defaultParams).forEach(([key, value]) => {
@@ -69,9 +78,11 @@ async function processarPost(filepath: string) {
   const paths: Record<string, string> = {};
 
   for (const size of sizes) {
-    const nome = gerarNome(id, size);
-    const localPath = path.join(outputDir, nome);
     const url = gerarUrl(rawUrl, size);
+    // O nome vem da URL com todos os parâmetros (formato, qualidade, tamanho): mudar qualquer um gera um
+    // arquivo novo, o que permite servir /img/featured/* com cache immutable.
+    const nome = gerarNome(gerarId(url), size);
+    const localPath = path.join(outputDir, nome);
     await baixarImagem(url, localPath);
     paths[`${size[0]}x${size[1]}`] = `/img/featured/${nome}`;
   }

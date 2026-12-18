@@ -23,14 +23,23 @@ function imageLoader(config: ImageLoaderConfig): string {
       useValue: imageLoader,
     },
   ],
-  // A capa do post (full) é o LCP e leva priority (fetchpriority alto + preload).
-  // Nas miniaturas, priority só no primeiro card da lista, que é o LCP dela. As outras ficam eager, sem
-  // disputar banda com ele: estão quase todas acima da dobra.
+  // A capa do post é o LCP e tem duas versões (recorte vertical no celular), por isso é um <picture> comum: o
+  // preload do priority do NgOptimizedImage não tem media e faria o celular baixar também a versão larga. Ela
+  // está no HTML prerenderizado, então o navegador a encontra cedo mesmo sem preload.
+  // Nas miniaturas, priority (fetchpriority alto + preload) só no primeiro card da lista, que é o LCP dela. As
+  // outras ficam eager, sem disputar banda com ele: estão quase todas acima da dobra.
   template: `
     @switch (this.imageType()) {
       @case ('full') {
         <picture>
-          <img [ngSrc]="this.imageFull()" [width]="1920" [height]="1080" placeholder priority [alt]="this.alt()" />
+          <source media="(width <= 30em)" [srcset]="this.imageFullNarrow()" width="720" height="1050" />
+          <img
+            [src]="this.imageFull()"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            loading="eager"
+            [alt]="this.alt()" />
         </picture>
       }
       @case ('cell') {
@@ -104,6 +113,11 @@ export class FeaturedImage {
   imageFull = computed((): string => {
     const image = this.image();
     return this.featuredImagesMap.get(image)?.sizes['1920x1080'] || image;
+  });
+
+  imageFullNarrow = computed((): string => {
+    const image = this.image();
+    return this.featuredImagesMap.get(image)?.sizes['720x1050'] || image;
   });
 
   imageCell = computed((): string => {
