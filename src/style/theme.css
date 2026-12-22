@@ -79,6 +79,7 @@
   --paper-padding: var(--space-page);
   --paper-cover-block-size: 20rem;
   --paper-shadow: 2px 3px 8px var(--paper-shadow-color);
+  --paper-shadow-small: 1px 2px 4px var(--paper-shadow-color);
   @media (width <= 48em) {
     /* 768px */
     --paper-inline-size: 100%;

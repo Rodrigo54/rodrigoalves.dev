@@ -86,8 +86,7 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
           ul {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            grid-template-rows: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: var(--space-group);
             li {
               display: contents;
@@ -115,25 +114,10 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
               }
             }
           }
-          @container (width < 71.875em) {
-            /* 1150px */
-            ul {
-              grid-template-columns: repeat(3, 1fr);
-              grid-template-rows: repeat(4, 1fr);
-            }
-          }
-          @container (width < 51.875em) {
-            /* 830px */
-            ul {
-              grid-template-columns: repeat(2, 1fr);
-              grid-template-rows: repeat(auto-fill, 1fr);
-            }
-          }
           @container (width < 30em) {
             /* 480px */
             ul {
-              grid-template-columns: repeat(1, 1fr);
-              grid-template-rows: repeat(auto-fill, 1fr);
+              grid-template-columns: 1fr;
             }
           }
         }

@@ -20,12 +20,12 @@ const GISCUS_THEMES: Record<Scheme, string> = {
       /* Último bloco da página: só renderiza perto da tela. A altura estimada evita pulos na rolagem. */
       content-visibility: auto;
       contain-intrinsic-size: auto none auto 30rem;
-      max-width: 75rem;
-      width: 90%;
-      margin: 30px auto;
+      /* A largura do papel; no celular, onde ele ocupa a tela toda, sobra o recuo dos lados. */
+      width: min(var(--paper-inline-size), 100% - 2 * var(--space-group));
+      margin: var(--space-chapter) auto;
     }
     h2 {
-      margin: 2rem auto 1rem;
+      margin: 0 0 var(--space-group);
       font-size: var(--font-size-x-large);
       font-family: var(--font-heading);
       color: var(--text-color);

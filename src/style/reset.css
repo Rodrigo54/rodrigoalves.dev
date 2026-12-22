@@ -23,7 +23,7 @@ body {
   display: block;
   max-height: 100dvh;
   max-width: 100dvw;
-  margin: 0px;
+  margin: 0;
   padding-top: env(safe-area-inset-top);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);

@@ -38,8 +38,8 @@ import { FrontMatter } from '@utils/frontmatter.signal';
       /* Fica sempre abaixo do post: só renderiza perto da tela. A altura estimada evita pulos na rolagem. */
       content-visibility: auto;
       contain-intrinsic-size: auto none auto 12rem;
-      /* Ocupa a largura toda: o conteúdo fica na coluna de 90% e o ícone usa a sobra dos lados. */
-      margin-bottom: 30px;
+      /* Ocupa a largura toda: o conteúdo alinha com o papel e o ícone usa a sobra dos lados. */
+      margin-bottom: var(--space-chapter);
       @media (width <= 48em) {
         /* 768px */
         --recommended-icon-size: 2.5rem;
@@ -48,13 +48,13 @@ import { FrontMatter } from '@utils/frontmatter.signal';
     .recommended-posts {
       /* O reset.css deixa toda div em display: contents; a coluna precisa de caixa própria. */
       display: block;
-      max-width: 75rem;
-      /* Estreita além dos 90% quando a sobra lateral não comporta o ícone. */
-      width: min(90%, 100% - 2 * var(--recommended-icon-size));
+      max-width: 56.25rem;
+      /* A mesma largura do papel, menor quando a sobra lateral não comporta o ícone. */
+      width: calc(100% - 2 * var(--recommended-icon-size));
       margin-inline: auto;
     }
     h2 {
-      margin: 0px auto 1rem auto;
+      margin: 0 0 var(--space-group);
       font-size: var(--font-size-x-large);
       font-family: var(--font-heading);
       color: var(--text-color);
@@ -71,7 +71,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
 
     .recommended-posts-list {
       display: grid;
-      gap: 2rem;
+      gap: var(--space-block);
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr;
       align-items: center;
@@ -108,9 +108,9 @@ import { FrontMatter } from '@utils/frontmatter.signal';
         grid-template-areas: 'icon title';
         align-content: stretch;
         align-items: center;
-        /* Sem recuo lateral: título e descrição alinham com a largura de 90%, como o h2. */
-        padding-block: 10px;
-        grid-gap: 0px;
+        /* Sem recuo lateral: título e descrição alinham com o papel, como o h2. */
+        padding-block: var(--space-item);
+        gap: 0;
         height: 100%;
         color: var(--text-color);
         border-radius: 0.5rem;
@@ -125,7 +125,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
           grid-area: title;
         }
         h3 {
-          margin: 0.6rem 0;
+          margin: 0 0 var(--space-item);
           font-weight: var(--font-weight-regular);
           font-size: var(--font-size-large);
         }
@@ -134,12 +134,10 @@ import { FrontMatter } from '@utils/frontmatter.signal';
           font-size: var(--font-size-ui);
           color: var(--text-color);
         }
-        &:hover {
-          color: var(--primary-color);
-          h3,
-          p {
-            color: var(--primary-color);
-          }
+        /* Direto no degradê o azul não tem contraste como texto: o hover sublinha. */
+        &:hover h3 {
+          text-decoration: underline;
+          text-underline-offset: 0.2rem;
         }
       }
     }

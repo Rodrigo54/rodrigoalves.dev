@@ -69,7 +69,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       align-content: start;
       grid-template-columns: 1fr;
       grid-auto-rows: minmax(15.625rem, auto);
-      gap: 20px;
+      gap: var(--space-block);
       padding: 0 var(--list-inset);
       @container (width < 48rem) {
         grid-auto-rows: auto;
