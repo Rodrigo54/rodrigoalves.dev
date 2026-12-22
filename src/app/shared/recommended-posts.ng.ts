@@ -134,7 +134,7 @@ import { FrontMatter } from '@utils/frontmatter.signal';
         p {
           margin: 0;
           font-size: 0.9rem;
-          color: var(--text-color-alt);
+          color: var(--text-color);
         }
         &:hover {
           color: var(--primary-color);

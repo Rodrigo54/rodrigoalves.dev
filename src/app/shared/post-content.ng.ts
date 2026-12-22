@@ -82,14 +82,14 @@ import { CopyCode } from '@utils/copy-code.directive';
           caption {
             caption-side: bottom;
             padding-block-start: 0.5rem;
-            color: var(--text-color-alt);
+            color: var(--text-color-soft);
             font-size: 0.9rem;
             line-height: 1.4;
           }
           th,
           td {
             padding: 0.625rem;
-            border: 1px solid var(--primary-color-alt);
+            border: 1px solid var(--primary-line-color);
             text-align: left;
             overflow-wrap: break-word;
           }
@@ -119,7 +119,7 @@ import { CopyCode } from '@utils/copy-code.directive';
                 order: 1;
               }
               tr {
-                border: 1px solid var(--primary-color-alt);
+                border: 1px solid var(--primary-line-color);
                 margin-block-end: 1rem;
               }
               td {
@@ -203,9 +203,9 @@ import { CopyCode } from '@utils/copy-code.directive';
         text-decoration: none !important;
       }
       .shiki {
-        background: var(--background-color);
+        background: var(--code-background-color);
         margin: 1rem auto;
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--paper-edge-color);
         border-radius: 6px;
         code {
           display: block;
@@ -216,7 +216,7 @@ import { CopyCode } from '@utils/copy-code.directive';
           display: flex;
           justify-content: space-between;
           align-items: center;
-          border-bottom: 1px solid var(--border-color);
+          border-bottom: 1px solid var(--paper-edge-color);
           padding: 0.2rem 1rem;
 
           & .lang {
@@ -225,7 +225,7 @@ import { CopyCode } from '@utils/copy-code.directive';
             text-transform: lowercase;
             font-family: var(--font-body);
             letter-spacing: 0.05em;
-            color: var(--text-color-alt) !important;
+            color: var(--text-color-soft) !important;
             user-select: none;
           }
 

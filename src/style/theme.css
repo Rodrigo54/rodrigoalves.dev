@@ -11,34 +11,29 @@
   }
 }
 
-/* Paleta "default": só as cores-base, cada uma no formato light-dark(claro, escuro).
-   Uma paleta nova redefine apenas estas três variáveis. */
+/* Paleta "default", a mesma do resume.rodrigoalves.dev, inspirada no Word 2007: o claro lembra o esquema azul da
+   janela e o escuro, o preto. Cada cor tem uma só definição: light-dark(claro, escuro).
+   Uma paleta nova redefine apenas estas variáveis. */
 :root {
-  --primary-color: light-dark(oklch(0.51 0.16 255.96), oklch(70.7% 0.165 254.624));
-  --background-color: light-dark(oklch(92.3% 0.003 48.717), oklch(14.7% 0.004 49.25));
-  --paper-color: light-dark(oklch(98.5% 0 0), oklch(20.5% 0 0));
+  --primary-color: light-dark(#365f91, #95b3d7);
+  --primary-line-color: light-dark(#95b3d7, #4f6f94);
+  --text-color: light-dark(#0a0a0a, #e6e6e6);
+  --paper-color: light-dark(#fff, #262626);
+  --paper-edge-color: light-dark(#8ea9cc, #4f4f4f);
+  --paper-shadow-color: light-dark(rgb(31 73 125 / 0.45), rgb(0 0 0 / 0.6));
+  --backdrop-start-color: light-dark(#d6e6f9, #4a4a4a);
+  --backdrop-end-color: light-dark(#9fbfe8, #1a1a1a);
+  --code-background-color: light-dark(#f3f6fa, #1a1a1a);
+  --scrollbar-track-color: light-dark(#dce6f2, #2b2b2b);
+  --scrollbar-thumb-color: light-dark(#5b7ba6, #8a8a8a);
 }
 
-/* Tokens derivados da paleta, válidos para qualquer paleta e esquema. */
+/* Tokens derivados da paleta, válidos para qualquer paleta e esquema. O texto suave e o azul como cor de texto só
+   têm contraste sobre o papel: direto no fundo (o degradê) o texto é sempre --text-color. */
 :root {
   --primary-color-contrast: contrast-color(var(--primary-color));
-  --background-color-contrast: contrast-color(var(--background-color));
-  --paper-color-contrast: contrast-color(var(--paper-color));
-  --text-color: var(--paper-color-contrast);
-  --text-color-contrast: var(--paper-color);
-  --text-color-tint: color-mix(in srgb, var(--text-color-contrast) 60%, var(--text-color) 40%);
-  --text-color-shade: color-mix(in srgb, var(--text-color-contrast) 10%, var(--text-color) 90%);
-  --text-color-alt: color-mix(in srgb, var(--text-color-contrast) 25%, var(--text-color) 75%);
-  --primary-color-tint: color-mix(in srgb, var(--primary-color-contrast) 60%, var(--primary-color) 40%);
-  --primary-color-shade: color-mix(in srgb, var(--primary-color-contrast) 10%, var(--primary-color) 90%);
-  --primary-color-alt: color-mix(in srgb, var(--primary-color-contrast) 25%, var(--primary-color) 75%);
-  --background-color-tint: color-mix(in srgb, var(--background-color-contrast) 60%, var(--background-color) 40%);
-  --background-color-shade: color-mix(in srgb, var(--background-color-contrast) 10%, var(--background-color) 90%);
-  --background-color-alt: color-mix(in srgb, var(--background-color-contrast) 25%, var(--background-color) 75%);
-  --paper-color-tint: color-mix(in srgb, var(--paper-color-contrast) 60%, var(--paper-color) 40%);
-  --paper-color-shade: color-mix(in srgb, var(--paper-color-contrast) 10%, var(--paper-color) 90%);
-  --paper-color-alt: color-mix(in srgb, var(--paper-color-contrast) 25%, var(--paper-color) 75%);
-  --border-color: var(--background-color-alt);
+  --primary-color-soft: color-mix(in srgb, var(--primary-color) 75%, var(--paper-color) 25%);
+  --text-color-soft: color-mix(in srgb, var(--text-color) 65%, var(--paper-color) 35%);
 }
 
 /* Tipografia: o site só usa estes papéis e três pesos. Um tema com outras fontes troca só

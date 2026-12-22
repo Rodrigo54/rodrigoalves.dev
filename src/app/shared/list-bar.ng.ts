@@ -12,7 +12,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   template: `<ng-content />`,
   styles: `
     :host {
-      --list-bar-border: 1px solid color-mix(in srgb, var(--border-color), transparent 50%);
+      --list-bar-border: 1px solid color-mix(in srgb, var(--paper-edge-color), transparent 50%);
       display: flex;
       align-items: center;
       block-size: 4.5rem;

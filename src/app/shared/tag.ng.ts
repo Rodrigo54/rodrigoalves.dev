@@ -12,10 +12,13 @@ import { RouterLink } from '@angular/router';
     :host {
       --tag-color: var(--primary-color);
       a {
-        /* No claro as cores das tags são vivas demais para texto: o texto escurece com preto
-           para manter 4.5:1 sobre o fundo tingido (conferido por scripts/contrast.ts). */
-        --tag-text-color: light-dark(color-mix(in oklab, var(--tag-color), black 30%), var(--tag-color));
-        --tag-background-color: color-mix(in srgb, var(--tag-color), var(--background-color) 85%);
+        /* As cores das tags são vivas demais para texto: ele escurece no claro e clareia no escuro para manter
+           4.5:1 sobre o fundo tingido (conferido por scripts/contrast.ts). */
+        --tag-text-color: light-dark(
+          color-mix(in oklab, var(--tag-color), black 30%),
+          color-mix(in oklab, var(--tag-color), white 30%)
+        );
+        --tag-background-color: color-mix(in srgb, var(--tag-color), var(--paper-color) 85%);
         font-family: var(--font-heading);
         text-transform: capitalize;
         font-weight: var(--font-weight-bold);

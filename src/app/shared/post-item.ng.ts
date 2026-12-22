@@ -79,7 +79,7 @@ type Info = Pick<
         text-overflow: ellipsis;
       }
       p {
-        color: var(--text-color-alt);
+        color: var(--text-color-soft);
         font-size: 1.2rem;
         line-height: 1.3;
         display: -webkit-box;

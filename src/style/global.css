@@ -1,6 +1,6 @@
 /* scrollbar-color é herdado; scrollbar-width não, por isso vai em todo elemento. */
 :root {
-  scrollbar-color: oklab(from var(--background-color-shade) 0.5 a b) var(--background-color-shade);
+  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
 }
 * {
   scrollbar-width: thin;

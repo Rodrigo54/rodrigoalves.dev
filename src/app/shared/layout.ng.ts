@@ -27,7 +27,7 @@ import Sidebar from '@shared/sidebar.ng';
         max-height: 100dvh;
         max-width: 100dvw;
         overflow: hidden;
-        background: var(--paper-color);
+        background: linear-gradient(to bottom, var(--backdrop-start-color), var(--backdrop-end-color));
         @media (width <= 73.125em) {
           /* 1170px */
           grid-template-columns: auto;
@@ -38,7 +38,6 @@ import Sidebar from '@shared/sidebar.ng';
       .sidebar {
         display: block;
         grid-area: sidebar;
-        background: var(--paper-color);
       }
       .content {
         display: block;
@@ -46,13 +45,11 @@ import Sidebar from '@shared/sidebar.ng';
            no fim da lista é posicionado em relação à página e estica o scroll do <html>. */
         position: relative;
         grid-area: content;
-        background: var(--background-color);
         overflow: auto;
       }
       .menubar {
         display: block;
         grid-area: menubar;
-        background: var(--paper-color);
       }
     `,
   ],
