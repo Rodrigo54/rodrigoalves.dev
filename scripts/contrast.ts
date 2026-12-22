@@ -126,7 +126,7 @@ export function getContrastPairs(): ContrastPair[] {
     return [
       {
         name: `tag ${tag}`,
-        foreground: 'var(--tag-text-color)',
+        foreground: 'var(--tag-color)',
         background: 'var(--tag-background-color)',
         minRatio: TEXT_RATIO,
         tokens,
