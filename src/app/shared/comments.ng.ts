@@ -1,15 +1,15 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, DOCUMENT, effect, inject } from '@angular/core';
-import { ColorScheme, Scheme } from '@utils/color-scheme.service';
+import { afterNextRender, ChangeDetectionStrategy, Component, DOCUMENT, effect, inject, signal } from '@angular/core';
+import { ColorScheme } from '@utils/color-scheme.service';
+import { buildGiscusTheme, GISCUS_BASE_THEMES } from '@utils/giscus-theme';
 
-const GISCUS_THEMES: Record<Scheme, string> = {
-  dark: 'noborder_dark',
-  // Paleta clara que também atende quem tem tritanopia.
-  light: 'light_tritanopia',
-};
+const GISCUS_ORIGIN = 'https://giscus.app';
 
 @Component({
   selector: 'comments',
   imports: [],
+  host: {
+    '(window:message)': 'handleMessage($event)',
+  },
   template: `
     <h2>Comentários</h2>
     <div id="comments" class="giscus"></div>
@@ -38,17 +38,18 @@ export class Comments {
   document = inject(DOCUMENT);
   colorScheme = inject(ColorScheme);
 
+  /** O iframe só recebe o tema depois de montado; a primeira mensagem dele avisa isso. */
+  isWidgetReady = signal(false);
+
   #themeRef = effect(() => {
-    const giscusTheme = GISCUS_THEMES[this.colorScheme.scheme()];
-    this.sendMessage({
-      setConfig: {
-        theme: giscusTheme,
-      },
-    });
+    const scheme = this.colorScheme.scheme();
+    if (!this.isWidgetReady()) return;
+    const pageStyles = getComputedStyle(this.document.documentElement);
+    this.sendMessage({ setConfig: { theme: buildGiscusTheme(scheme, pageStyles) } });
   });
 
   #ref = afterNextRender(() => {
-    const giscusTheme = GISCUS_THEMES[this.colorScheme.scheme()];
+    const giscusTheme = GISCUS_BASE_THEMES[this.colorScheme.scheme()];
     const giscusScript = this.document.createElement('script');
     giscusScript.src = 'https://giscus.app/client.js';
     giscusScript.setAttribute('src', 'https://giscus.app/client.js');
@@ -68,9 +69,13 @@ export class Comments {
     this.document.head.appendChild(giscusScript);
   });
 
+  handleMessage(event: MessageEvent) {
+    if (event.origin === GISCUS_ORIGIN) this.isWidgetReady.set(true);
+  }
+
   sendMessage<T>(message: T) {
     const iframe = this.document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
     if (!iframe || !iframe.contentWindow) return;
-    iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+    iframe.contentWindow.postMessage({ giscus: message }, GISCUS_ORIGIN);
   }
 }

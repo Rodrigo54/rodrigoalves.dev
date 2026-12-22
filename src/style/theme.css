@@ -11,7 +11,7 @@
   }
 }
 
-/* Paleta "default", a mesma do resume.rodrigoalves.dev, inspirada no Word 2007: o claro lembra o esquema azul da
+/* Paleta padrão, "word-2007": a mesma do resume.rodrigoalves.dev, inspirada no Word 2007: o claro lembra o esquema azul da
    janela e o escuro, o preto. Cada cor tem uma só definição: light-dark(claro, escuro).
    Uma paleta nova redefine apenas estas variáveis. */
 :root {
@@ -29,11 +29,12 @@
 }
 
 /* Tokens derivados da paleta, válidos para qualquer paleta e esquema. O texto suave e o azul como cor de texto só
-   têm contraste sobre o papel: direto no fundo (o degradê) o texto é sempre --text-color. */
+   têm contraste sobre o papel: direto no fundo (o degradê) o texto é --text-color ou --text-color-backdrop-soft. */
 :root {
   --primary-color-contrast: contrast-color(var(--primary-color));
   --primary-color-soft: color-mix(in srgb, var(--primary-color) 75%, var(--paper-color) 25%);
   --text-color-soft: color-mix(in srgb, var(--text-color) 65%, var(--paper-color) 35%);
+  --text-color-backdrop-soft: color-mix(in srgb, var(--text-color) 90%, var(--paper-color) 10%);
 }
 
 /* Tipografia: o site só usa estes papéis e dois pesos; quem cria hierarquia no texto é a cor. Um tema com outras

@@ -160,6 +160,7 @@ export function getContrastPairs(): ContrastPair[] {
     onPaper('título e link', 'var(--primary-color)'),
     onPaper('sublinhado do link externo', 'var(--primary-color-soft)', NON_TEXT_RATIO),
     ...onBackdrop('texto', 'var(--text-color)'),
+    ...onBackdrop('texto suave dos comentários', 'var(--text-color-backdrop-soft)'),
     ...onBackdrop('anel de foco', 'var(--primary-color)', NON_TEXT_RATIO),
     {
       name: 'texto sobre o azul (item ativo e hover)',
