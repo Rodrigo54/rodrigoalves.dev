@@ -72,6 +72,28 @@
   margin: 0 0 var(--space-paragraph);
 }
 
+/* Citação de um item com ícone nos títulos (experiências e formação): a linha fica sob o centro dos ícones e o texto,
+   sob o texto dos títulos. */
+.section-quote {
+  --icon-size: 1.25rem; /* o size="20" dos ícones do item */
+  --line-size: 0.25rem;
+  --line-inset: calc((var(--icon-size) - var(--line-size)) / 2);
+  margin: var(--space-item) 0 var(--space-item) var(--line-inset);
+  border-inline-start: var(--line-size) solid var(--primary-color);
+  padding-inline-start: calc(var(--icon-size) + var(--space-item) - var(--line-inset) - var(--line-size));
+  color: var(--text-color);
+  font-size: var(--font-size-body);
+  font-style: italic;
+}
+
+/* O svg do ng-icon é inline: numa fonte maior que o ícone, a linha de texto o empurra para fora da caixa, que corta. */
+ng-icon {
+  flex-shrink: 0;
+  svg {
+    display: block;
+  }
+}
+
 /* Link externo no meio do texto (posts e música): o tracejado o distingue do texto sem depender da cor. */
 :is(.analog-markdown, .post-music) a[target='_blank'] {
   text-decoration: underline dashed var(--primary-color-soft) 1px;

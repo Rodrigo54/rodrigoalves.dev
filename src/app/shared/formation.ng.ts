@@ -23,7 +23,7 @@ import DurationComponent from '@shared/duration.ng';
               <span>{{ formation.locale }}</span>
             </p>
             <duration [init]="formation.duration.init" [end]="formation.duration.end" />
-            <blockquote>{{ formation.description }}</blockquote>
+            <blockquote class="section-quote">{{ formation.description }}</blockquote>
           </div>
         }
       </div>
@@ -99,20 +99,6 @@ import DurationComponent from '@shared/duration.ng';
           font-size: var(--font-size-ui);
           margin: 0;
         }
-        blockquote {
-          border-left: 0.3rem solid var(--primary-color);
-          padding: 0 var(--space-group);
-          margin: var(--space-item) 0;
-          font-family: var(--font-body);
-          line-height: var(--line-height-body);
-          font-weight: var(--font-weight-regular);
-          font-size: var(--font-size-body);
-          font-style: italic;
-        }
-      }
-      ng-icon {
-        min-width: 20px;
-        min-height: 20px;
       }
     `,
   ],

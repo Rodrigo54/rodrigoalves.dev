@@ -24,7 +24,7 @@ import DurationComponent from '@shared/duration.ng';
             </p>
             <duration [init]="work.duration.init" [end]="work.duration.end" />
           </div>
-          <blockquote>{{ work.description }}</blockquote>
+          <blockquote class="section-quote">{{ work.description }}</blockquote>
         </div>
       }
     </div>
@@ -67,20 +67,6 @@ import DurationComponent from '@shared/duration.ng';
           margin: 0;
           color: var(--text-color-soft);
         }
-        blockquote {
-          border-left: 0.3rem solid var(--primary-color);
-          padding: 0 var(--space-group);
-          margin: var(--space-item) 0;
-          font-family: var(--font-body);
-          line-height: var(--line-height-body);
-          font-weight: var(--font-weight-regular);
-          font-size: var(--font-size-body);
-          font-style: italic;
-        }
-      }
-      ng-icon {
-        min-width: 20px;
-        min-height: 20px;
       }
     `,
   ],
