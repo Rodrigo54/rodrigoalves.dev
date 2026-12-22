@@ -53,6 +53,12 @@ import { formatTagName } from '@utils/tag-name';
     .php {
       --tag-color: light-dark(#5a5d9c, #b0b3e6);
     }
+    .chat-gpt {
+      --tag-color: light-dark(#0a7558, #3ecfa5);
+    }
+    .claude-code {
+      --tag-color: light-dark(#a8482a, #f0956f);
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

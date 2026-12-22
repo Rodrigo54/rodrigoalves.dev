@@ -1,6 +1,8 @@
 /** Escrita oficial de cada tag. Nos posts e na URL ela fica em minúsculas, sem pontuação. */
 export const TAG_NAMES: Record<string, string> = {
   angular: 'Angular',
+  'chat-gpt': 'ChatGPT',
+  'claude-code': 'Claude Code',
   jekyll: 'Jekyll',
   nodejs: 'Node.js',
   php: 'PHP',
