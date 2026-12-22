@@ -19,6 +19,7 @@
     "check": "prettier --check . && bun run lint",
     "lighthouse": "bun scripts/lighthouse.ts",
     "screenshots": "bun scripts/screenshots.ts",
+    "music": "bun scripts/spotify-music.ts",
     "postinstall": "bun ./scripts/postinstall.ts",
     "prepare": "husky"
   },
