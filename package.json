@@ -18,6 +18,7 @@
     "lint": "eslint . && bun scripts/check-css-lines.ts",
     "check": "prettier --check . && bun run lint",
     "lighthouse": "bun scripts/lighthouse.ts",
+    "screenshots": "bun scripts/screenshots.ts",
     "postinstall": "bun ./scripts/postinstall.ts",
     "prepare": "husky"
   },
@@ -90,6 +91,7 @@
     "lighthouse": "^13.9.0",
     "lint-staged": "^17.7.0",
     "ngxtension-plugin": "^7.3.1",
+    "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
