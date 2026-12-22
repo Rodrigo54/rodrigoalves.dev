@@ -45,10 +45,12 @@ import Sidebar from '@shared/sidebar.ng';
           background: var(--backdrop);
         }
         /* Com mouse a barra de rolagem ocupa espaço, e atrás da barra da janela o navegador pinta só uma cor lisa.
-           Rolando aqui, o degradê do elemento segue por trás dela. */
+           Rolando aqui, o degradê do elemento segue por trás dela. O espaço dela fica sempre reservado, para a página
+           que não rola não ficar mais larga que as outras. */
         @media (hover: hover) and (pointer: fine) {
           block-size: 100dvh;
           overflow-y: auto;
+          scrollbar-gutter: stable;
           background: var(--backdrop);
         }
       }
