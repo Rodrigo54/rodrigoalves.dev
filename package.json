@@ -20,6 +20,7 @@
     "lighthouse": "bun scripts/lighthouse.ts",
     "screenshots": "bun scripts/screenshots.ts",
     "music": "bun scripts/spotify-music.ts",
+    "featured-image": "bun scripts/unsplash-featured-image.ts",
     "postinstall": "bun ./scripts/postinstall.ts",
     "prepare": "husky"
   },

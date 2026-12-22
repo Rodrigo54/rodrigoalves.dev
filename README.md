@@ -31,14 +31,16 @@ Run `bun run test` to run unit tests with [Vitest](https://vitest.dev).
 
 Run `bun run screenshots` after a build to regenerate the images in `src/assets/screenshot`, used by the web manifest and by this README. It requires Google Chrome to be installed.
 
-## Post music
+## Post music and featured image
 
-Run `bun run music <spotify-track-link> <post-slug>` to fetch the track name and artists and write the `music` block to the front matter of `src/content/<post-slug>.md`, replacing the existing one. Without the slug, it only prints the block:
+These commands fetch the data from a public link and write it to the front matter of `src/content/<post-slug>.md`, replacing the existing block. Without the slug, they only print the block:
 
 ```sh
-bun run music https://open.spotify.com/track/6OC87jHRiovNPEUrgaqFSu
-bun run music https://open.spotify.com/track/6OC87jHRiovNPEUrgaqFSu reescrevendo-meu-blog-em-angular
+bun run music <spotify-track-link> [post-slug]
+bun run featured-image <unsplash-photo-link> [post-slug]
 ```
+
+After changing a featured image, run `bun scripts/process-unsplash-imgs.ts` to download its optimized sizes.
 
 ## Community
 
