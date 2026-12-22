@@ -10,9 +10,9 @@ comments: true
 tags:
   - jekyll
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
-  url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
+  name: Laptop com tela de cristal na mesa
+  author: '@dell'
+  url: 'https://unsplash.com/pt-br/fotografias/macbook-pro-na-mesa-de-madeira-marrom-pduutGbL2-M'
   raw: 'https://images.unsplash.com/photo-1593642634402-b0eb5e2eebc9'
 music:
   title: Houdini - Foster The People

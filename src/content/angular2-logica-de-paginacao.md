@@ -11,12 +11,12 @@ tags:
   - angular
   - typescript
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
-  url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
+  name: Horizonte de Chicago acima do parque à beira-lago
+  author: '@gautamkrishnan'
+  url: 'https://unsplash.com/pt-br/fotografias/cidade-durante-o-dia-q5sOV8ZZs8E'
   raw: 'https://images.unsplash.com/photo-1548454934-8c01558aa290'
 music:
-  title: Strobe - deadmau5
+  title: Strobe - Radio Edit - deadmau5
   url: 'https://open.spotify.com/track/6c9EGVj5CaOeoKd9ecMW1U'
 timeToRead:
   minutes: 3

@@ -9,14 +9,13 @@ tags:
   - angular
   - react
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
-  url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
+  name: Via Láctea acima da floresta escura de pinheiros
+  author: '@ryan_hutton_'
+  url: 'https://unsplash.com/pt-br/fotografias/visao-ocular-de-verme-de-arvores-durante-a-noite-Jztmx9yqjBw'
   raw: 'https://images.unsplash.com/photo-1444080748397-f442aa95c3e5'
 music:
   title: Shadow Of A Man - Lady Gaga
-  url: >-
-    https://open.spotify.com/intl-pt/track/6OC87jHRiovNPEUrgaqFSu?si=b860002366a54484
+  url: 'https://open.spotify.com/track/6OC87jHRiovNPEUrgaqFSu'
 timeToRead:
   minutes: 2
   words: 397

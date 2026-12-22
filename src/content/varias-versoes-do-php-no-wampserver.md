@@ -8,7 +8,7 @@ comments: true
 tags:
   - php
 featuredImage:
-  name: Birds Eye View do Litoral
+  name: Ondas do oceano lavando areia dourada
   author: '@lance_asper'
   url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
   raw: 'https://images.unsplash.com/photo-1503197979108-c824168d51a8'
