@@ -51,16 +51,26 @@
    componente alcançar os elementos dos componentes filhos. */
 .section-title {
   font-family: var(--font-heading);
-  color: var(--text-color);
+  color: var(--primary-color);
   font-weight: var(--font-weight-regular);
   overflow-wrap: anywhere;
   font-size: var(--font-size-x-large);
-  margin: 2rem auto 1rem;
+  margin: var(--space-chapter) 0 var(--space-group);
 }
 .section-text {
   color: var(--text-color);
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-regular);
   overflow-wrap: anywhere;
-  margin: 0 auto 0.4rem;
+  margin: 0 0 var(--space-paragraph);
+}
+
+/* Link externo no meio do texto (posts e música): o tracejado o distingue do texto sem depender da cor. */
+:is(.analog-markdown, .post-music) a[target='_blank'] {
+  text-decoration: underline dashed var(--primary-color-soft) 1px;
+  text-underline-offset: 0.2rem;
+  &:hover {
+    text-decoration-color: var(--primary-color);
+    text-decoration-thickness: 2px;
+  }
 }

@@ -36,16 +36,12 @@ import { CopyCode } from '@utils/copy-code.directive';
           word-break: break-word;
         }
         p {
-          margin: 0 auto 0.4rem;
+          margin: 0 0 var(--space-paragraph);
         }
         ul,
         ol {
-          padding-left: 2.5rem;
-          margin: 0 auto 1.6rem;
-          table {
-            margin: 1.6rem 0;
-            width: calc(100% - 2.5rem);
-          }
+          padding-left: var(--space-block);
+          margin: 0 0 var(--space-paragraph);
         }
         ul {
           list-style: disc;
@@ -54,7 +50,7 @@ import { CopyCode } from '@utils/copy-code.directive';
           list-style: decimal;
         }
         li {
-          padding: 0.625rem 0;
+          padding: var(--space-tight) 0;
           & > ul {
             margin-bottom: 0;
           }
@@ -62,7 +58,9 @@ import { CopyCode } from '@utils/copy-code.directive';
         p,
         li {
           code {
-            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: var(--font-code);
+            font-size: var(--font-size-ui);
           }
         }
 
@@ -70,7 +68,7 @@ import { CopyCode } from '@utils/copy-code.directive';
           display: block;
           overflow-x: auto;
           max-inline-size: 100%;
-          margin: 1.6rem auto;
+          margin: var(--space-section) 0;
           container-type: inline-size;
 
           table {
@@ -80,13 +78,13 @@ import { CopyCode } from '@utils/copy-code.directive';
           }
           caption {
             caption-side: bottom;
-            padding-block-start: 0.5rem;
+            padding-block-start: var(--space-item);
             color: var(--text-color-soft);
             font-size: var(--font-size-small);
           }
           th,
           td {
-            padding: 0.625rem;
+            padding: var(--space-item);
             border: 1px solid var(--primary-line-color);
             text-align: left;
             overflow-wrap: break-word;
@@ -118,7 +116,7 @@ import { CopyCode } from '@utils/copy-code.directive';
               }
               tr {
                 border: 1px solid var(--primary-line-color);
-                margin-block-end: 1rem;
+                margin-block-end: var(--space-group);
               }
               td {
                 border: none;
@@ -138,19 +136,20 @@ import { CopyCode } from '@utils/copy-code.directive';
         blockquote {
           color: var(--text-color);
           border-left: 0.3rem solid var(--primary-color);
-          padding: 0 1.875rem;
-          margin: 3.125rem auto;
+          padding: 0 var(--space-section);
+          margin: var(--space-block) 0;
         }
         hr {
-          border: 1px solid var(--primary-color);
-          margin: 3rem auto;
+          border: 1px solid var(--primary-line-color);
+          margin: var(--space-chapter) 0;
         }
         h1,
         h2,
         h3,
         h4,
         h5 {
-          margin: 2rem auto 1rem;
+          margin: var(--space-block) 0 var(--space-stack);
+          color: var(--primary-color);
           font-family: var(--font-heading);
           font-weight: var(--font-weight-regular);
           line-height: var(--line-height-heading);
@@ -160,6 +159,7 @@ import { CopyCode } from '@utils/copy-code.directive';
         }
         h2 {
           font-size: var(--font-size-x-large);
+          margin: var(--space-chapter) 0 var(--space-group);
         }
         h3 {
           font-size: var(--font-size-large);
@@ -176,15 +176,20 @@ import { CopyCode } from '@utils/copy-code.directive';
         }
         a {
           color: var(--primary-color);
-          text-decoration: none;
-          &:hover {
-            text-decoration: underline dashed var(--primary-color);
-            text-decoration-thickness: 0.1rem;
-            text-underline-offset: 0.2rem;
+          /* Link interno: negrito como pista além da cor. O externo é tracejado (global.css). */
+          &:not([target]) {
+            font-weight: var(--font-weight-bold);
+            &:hover {
+              text-decoration: underline;
+              text-underline-offset: 0.2rem;
+            }
           }
         }
         :last-child {
           margin-bottom: 0;
+        }
+        & > :first-child {
+          margin-top: 0;
         }
       }
       /* O Shiki gera as cores como variáveis (defaultColor: false); light-dark() escolhe a do esquema ativo. */
@@ -203,12 +208,12 @@ import { CopyCode } from '@utils/copy-code.directive';
       }
       .shiki {
         background: var(--code-background-color);
-        margin: 1rem auto;
+        margin: var(--space-section) 0;
         border: 1px solid var(--paper-edge-color);
         border-radius: 6px;
         code {
           display: block;
-          padding: 1rem;
+          padding: var(--space-group);
           overflow-x: auto;
         }
         .code-header {
@@ -216,7 +221,7 @@ import { CopyCode } from '@utils/copy-code.directive';
           justify-content: space-between;
           align-items: center;
           border-bottom: 1px solid var(--paper-edge-color);
-          padding: 0.2rem 1rem;
+          padding: var(--space-tight) var(--space-group);
 
           & .lang {
             font-size: var(--font-size-small);
@@ -231,7 +236,7 @@ import { CopyCode } from '@utils/copy-code.directive';
             --size-button: 26px;
             height: var(--size-button);
             width: var(--size-button);
-            padding: 4px;
+            padding: var(--space-tight);
             border-radius: 6px;
             background-color: var(--paper-color);
             cursor: pointer;

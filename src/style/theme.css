@@ -72,3 +72,17 @@
   --space-page: 4rem; /* moldura do papel */
   --space-paragraph: 1em; /* entre parágrafos: acompanha o tamanho do texto */
 }
+
+/* O papel: a folha do post, do /about e do esqueleto de carregamento. A largura também alinha o que vem abaixo dela. */
+:root {
+  --paper-inline-size: min(56.25rem, 100% - 2 * var(--space-block));
+  --paper-padding: var(--space-page);
+  --paper-cover-block-size: 20rem;
+  --paper-shadow: 2px 3px 8px var(--paper-shadow-color);
+  @media (width <= 48em) {
+    /* 768px */
+    --paper-inline-size: 100%;
+    --paper-padding: var(--space-group);
+    --paper-cover-block-size: 12.5rem;
+  }
+}

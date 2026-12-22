@@ -14,9 +14,8 @@ const sizes = [
   [320, 250],
   [700, 320],
   [1920, 1080],
-  // Recorte vertical da capa para celular: a capa tem 600px de altura fixa e, numa tela estreita, a versão 16:9
-  // seria quase toda cortada nas laterais.
-  [720, 1050],
+  // Capa no celular: uma faixa de 200px de altura na largura da tela, com folga para telas de densidade 2 e 3.
+  [960, 512],
 ]; // tamanhos em pixels
 // AVIF é Baseline em todos os navegadores suportados (.browserslistrc): dispensa fallback em WebP.
 const IMAGE_FORMAT = 'avif';

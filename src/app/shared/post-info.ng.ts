@@ -53,15 +53,15 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
         display: flex;
         flex-direction: column;
         width: 100%;
-        gap: 9px;
+        gap: var(--space-item);
         --ng-icon__size: 1.1rem;
-        color: var(--text-color);
+        color: var(--text-color-soft);
         div {
           display: flex;
           flex-direction: row;
           align-items: center;
           justify-content: flex-start;
-          gap: 12px;
+          gap: var(--space-item);
           ng-icon {
             flex: 0 0 var(--ng-icon__size);
             vertical-align: text-top;
@@ -94,18 +94,12 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
         container-type: inline-size;
         a {
           color: var(--primary-color);
-          transition: color 0.5s;
           line-height: var(--line-height-body);
           display: -webkit-box;
           -webkit-line-clamp: 1;
           -webkit-box-orient: vertical;
           overflow: hidden;
           text-overflow: ellipsis;
-          &:hover {
-            text-decoration: underline dashed;
-            text-decoration-thickness: 0.1rem;
-            text-underline-offset: 0.2rem;
-          }
         }
         @container (width < 26.5625em) {
           /* 425px */
@@ -117,7 +111,7 @@ type Info = Pick<FrontMatter, 'createAt' | 'timeToRead' | 'music' | 'tags'>;
       .post-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: var(--space-item);
       }
     `,
   ],

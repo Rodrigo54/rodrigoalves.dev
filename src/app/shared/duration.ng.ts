@@ -40,19 +40,19 @@ import { formatElapsedTime, formatMonthYear } from '@utils/date-format';
     `
       :host {
         display: block;
-        color: var(--text-color);
+        color: var(--text-color-soft);
         font-family: var(--font-body);
-        margin: 0px;
+        margin: 0;
         container-type: inline-size;
         width: 100%;
         p {
           display: flex;
           flex-flow: row nowrap;
           align-items: center;
-          gap: 10px;
+          gap: var(--space-item);
           font-weight: var(--font-weight-regular);
           font-size: var(--font-size-ui);
-          margin: 0px;
+          margin: 0;
         }
 
         @container (width < 32.8125em) {

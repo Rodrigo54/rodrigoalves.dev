@@ -68,11 +68,11 @@ export const routeMeta = resolvePageMeta({
           word-break: break-word;
           ul {
             list-style: disc;
-            padding-left: 2.5rem;
-            margin: 0 auto 1.6rem;
+            padding-left: var(--space-block);
+            margin: 0 0 var(--space-paragraph);
           }
           li {
-            padding: 0.4rem 0;
+            padding: var(--space-tight) 0;
           }
         }
       }

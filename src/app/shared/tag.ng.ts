@@ -28,7 +28,7 @@ import { RouterLink } from '@angular/router';
         border-color: var(--tag-color);
         color: var(--tag-text-color);
         border-radius: 80px;
-        padding: 0.2rem 1rem;
+        padding: var(--space-tight) var(--space-group);
         background-color: var(--tag-background-color);
 
         &:hover,
