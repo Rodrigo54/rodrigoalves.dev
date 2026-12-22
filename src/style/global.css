@@ -1,6 +1,13 @@
 /* scrollbar-color é herdado; scrollbar-width não, por isso vai em todo elemento. */
 :root {
-  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+  /* Trilha transparente: o fundo segue por trás da barra. */
+  scrollbar-color: var(--scrollbar-thumb-color) transparent;
+  /* Aparece só quando a rolagem passa do fim da página. */
+  background-color: var(--backdrop-start-color);
+  @media (width <= 73.125em) {
+    /* 1170px: o que recebe foco ou âncora não para embaixo das faixas presas. */
+    scroll-padding-block: var(--top-bar-block-size) var(--bottom-bar-block-size);
+  }
 }
 * {
   scrollbar-width: thin;

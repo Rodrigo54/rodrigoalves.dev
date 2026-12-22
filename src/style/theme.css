@@ -24,13 +24,13 @@
   --backdrop-start-color: light-dark(#d6e6f9, #4a4a4a);
   --backdrop-end-color: light-dark(#9fbfe8, #1a1a1a);
   --code-background-color: light-dark(#f3f6fa, #1a1a1a);
-  --scrollbar-track-color: light-dark(#dce6f2, #2b2b2b);
   --scrollbar-thumb-color: light-dark(#5b7ba6, #8a8a8a);
 }
 
 /* Tokens derivados da paleta, válidos para qualquer paleta e esquema. O texto suave e o azul como cor de texto só
    têm contraste sobre o papel: direto no fundo (o degradê) o texto é --text-color ou --text-color-backdrop-soft. */
 :root {
+  --backdrop: linear-gradient(to bottom, var(--backdrop-start-color), var(--backdrop-end-color));
   --primary-color-contrast: contrast-color(var(--primary-color));
   --primary-color-soft: color-mix(in srgb, var(--primary-color) 75%, var(--paper-color) 25%);
   --text-color-soft: color-mix(in srgb, var(--text-color) 65%, var(--paper-color) 35%);
@@ -87,4 +87,10 @@
     --paper-padding: var(--space-group);
     --paper-cover-block-size: 12.5rem;
   }
+}
+
+/* Faixas presas no topo e no rodapé da tela estreita, usadas pelo layout e pelo scroll-padding. */
+:root {
+  --top-bar-block-size: 4.5rem;
+  --bottom-bar-block-size: 3.75rem;
 }

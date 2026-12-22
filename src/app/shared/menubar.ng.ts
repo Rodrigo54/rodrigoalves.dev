@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, DOCUMENT, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { boxHomeSolid } from '@ng-icons/boxicons/solid';
@@ -117,13 +118,14 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
 export default class Menubar {
   document = inject(DOCUMENT);
   gridType = injectLocalStorage<'cell' | 'row'>('grid', { defaultValue: 'row' });
+  viewportScroller = inject(ViewportScroller);
   colorScheme = inject(ColorScheme);
   gridIcon = computed(() => (this.gridType() === 'row' ? 'iconoirCell2x2' : 'iconoirTableRows'));
   gridLabel = computed(() => (this.gridType() === 'row' ? 'Mostrar artigos em grade' : 'Mostrar artigos em lista'));
 
   toTop() {
     const prefersReducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.document.getElementById('content')?.scroll({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
+    this.viewportScroller.scrollToPosition([0, 0], { behavior: prefersReducedMotion ? 'instant' : 'smooth' });
   }
 
   toggleGrid() {

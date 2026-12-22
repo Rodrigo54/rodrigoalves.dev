@@ -21,7 +21,6 @@ strong {
 html,
 body {
   display: block;
-  max-height: 100dvh;
   max-width: 100dvw;
   margin: 0;
   padding-top: env(safe-area-inset-top);
