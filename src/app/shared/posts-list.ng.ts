@@ -12,7 +12,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
     '[class]': 'gridType()',
   },
   template: `
-    <list-bar edge="bottom">
+    <list-bar>
       <h1>{{ heading() }}</h1>
     </list-bar>
     <div class="posts">
@@ -30,6 +30,11 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       width: 100%;
       min-height: 100%;
       container-type: inline-size;
+      --list-inset: var(--space-block);
+      @media (width <= 48em) {
+        /* 768px */
+        --list-inset: var(--space-group);
+      }
     }
     /* Uma linha só: a altura da faixa é fixa (list-bar). */
     h1 {
@@ -65,7 +70,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       grid-template-columns: 1fr;
       grid-auto-rows: minmax(15.625rem, auto);
       gap: 20px;
-      padding: 20px;
+      padding: 0 var(--list-inset);
       @container (width < 48rem) {
         grid-auto-rows: auto;
       }

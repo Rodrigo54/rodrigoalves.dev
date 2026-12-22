@@ -21,12 +21,12 @@ import SocialLinks from '@shared/social-links.ng';
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding: 2rem;
+        padding: var(--space-block);
         @media (width <= 73.125em) {
           /* 1170px */
           align-items: flex-start;
           justify-content: center;
-          padding: 1rem;
+          padding: var(--space-group);
           navigation,
           social-links {
             display: none;

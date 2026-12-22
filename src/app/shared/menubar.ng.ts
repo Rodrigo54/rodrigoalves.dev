@@ -38,21 +38,21 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
   styles: [
     `
       :host {
-        --ng-icon__size: 2rem;
+        --ng-icon__size: 1.875rem;
         color: var(--text-color);
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 2rem 1fr auto;
+        grid-template-rows: auto 1fr auto;
         grid-template-areas: 'top-icons' '.' 'bottom-icons';
         height: 100%;
-        padding: 2rem 0.8rem;
+        padding: var(--space-block) 0;
         @media (width <= 73.125em) {
           /* 1170px */
           --ng-icon__size: 1.6rem;
-          grid-template-columns: 2rem 1fr auto;
+          grid-template-columns: auto 1fr auto;
           grid-template-rows: 1fr;
           grid-template-areas: 'top-icons . bottom-icons';
-          padding: 0.8rem 1rem;
+          padding: 0 var(--space-group);
         }
         @media (width <= 48em) {
           /* 768px */
@@ -67,11 +67,10 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
         flex-flow: column nowrap;
         justify-content: center;
         align-items: center;
-        gap: 2rem;
+        gap: var(--space-section);
         @media (width <= 73.125em) {
           /* 1170px */
           flex-flow: row nowrap;
-          gap: 2rem;
         }
       }
       .top-icons {
@@ -82,14 +81,22 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       }
       .icon-button {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
         padding: 0;
         border: none;
+        border-radius: 50%;
         background: none;
         color: inherit;
         cursor: pointer;
-        transition: color 0.5s;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
         &:hover {
-          color: var(--primary-color);
+          background: var(--primary-color);
+          color: var(--primary-color-contrast);
         }
       }
     `,

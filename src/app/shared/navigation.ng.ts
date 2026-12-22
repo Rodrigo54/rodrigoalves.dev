@@ -32,7 +32,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     `
       :host {
         display: block;
-        padding: 1.3rem 0rem;
+        padding: var(--space-section) 0;
         width: 100%;
       }
       ul {
@@ -41,19 +41,26 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       }
       li {
         list-style: none;
-        padding: 0.5rem 0;
+        padding: var(--space-tight) 0;
         text-align: center;
       }
       a {
+        display: inline-block;
+        padding: var(--space-tight) var(--space-group);
+        border-radius: 6px;
         color: var(--text-color);
         font-family: var(--font-body);
         font-size: var(--font-size-body);
         text-decoration: none;
-        transition: color 0.3s;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
       }
+      /* Direto no degradê o azul não tem contraste como texto: aqui ele é o fundo. */
       a:hover,
       a.active {
-        color: var(--primary-color);
+        background: var(--primary-color);
+        color: var(--primary-color-contrast);
       }
       a.active {
         font-weight: var(--font-weight-bold);

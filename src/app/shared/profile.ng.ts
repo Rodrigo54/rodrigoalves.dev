@@ -27,12 +27,12 @@ import Avatar from '@shared/avatar.ng';
         grid-template-columns: 1fr;
         grid-template-rows: 1fr auto auto;
         grid-template-areas: 'avatar' 'user-info';
-        gap: 1rem;
+        gap: var(--space-group);
         color: var(--text-color);
         text-decoration: none;
-        transition: color 0.5s;
-        &:hover {
-          color: var(--primary-color);
+        &:hover .name {
+          text-decoration: underline;
+          text-underline-offset: 0.2rem;
         }
         avatar {
           grid-area: avatar;
@@ -43,7 +43,7 @@ import Avatar from '@shared/avatar.ng';
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 0.2rem;
+          gap: var(--space-tight);
           /* Mesma métrica do reset de títulos: nome e cargo eram h1/h2 e não são mais títulos da página. */
           .name,
           .position {
@@ -64,7 +64,7 @@ import Avatar from '@shared/avatar.ng';
       }
       p {
         color: var(--text-color);
-        margin: 1.6rem 0rem 2rem;
+        margin: var(--space-section) 0 var(--space-block);
         font-family: var(--font-body);
         font-size: var(--font-size-ui);
         text-wrap: balance;
@@ -76,12 +76,12 @@ import Avatar from '@shared/avatar.ng';
           grid-template-columns: auto 1fr;
           grid-template-rows: 1fr;
           grid-template-areas: 'avatar user-info';
-          gap: 0.6rem 1rem;
+          gap: var(--space-stack) var(--space-group);
           --avatar-size: 2.6rem;
           .user-info {
             justify-content: center;
             align-items: flex-start;
-            gap: 0.4rem;
+            gap: 0;
             .name {
               font-size: var(--font-size-ui);
               margin-top: 0;
@@ -105,12 +105,12 @@ import Avatar from '@shared/avatar.ng';
           grid-template-columns: auto 1fr;
           grid-template-rows: 1fr;
           grid-template-areas: 'avatar user-info';
-          gap: 0.6rem 1rem;
+          gap: var(--space-stack) var(--space-group);
           --avatar-size: 2.6rem;
           .user-info {
             justify-content: center;
             align-items: flex-start;
-            gap: 0.4rem;
+            gap: 0;
             .name {
               font-size: var(--font-size-ui);
               margin-top: 0;

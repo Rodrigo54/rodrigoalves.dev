@@ -14,7 +14,7 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
     }),
   ],
   template: `
-    <list-bar edge="top">
+    <list-bar>
       <div class="pagination-prev">
         @if (showPrev()) {
           <a [routerLink]="[]" [queryParams]="{ page: previousPage() }" aria-label="Página Anterior">
@@ -43,7 +43,7 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
         display: block;
         margin-top: auto;
         color: var(--text-color);
-        /* Altura, recuo e borda vêm do list-bar; aqui só a divisão em três colunas. */
+        /* Altura e recuo vêm do list-bar; aqui só a divisão em três colunas. */
         list-bar {
           display: grid;
           grid-template-columns: 1fr 1fr 1fr;
@@ -53,14 +53,17 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
           display: flex;
           flex-flow: row nowrap;
           align-items: center;
+          gap: var(--space-item);
+          padding: var(--space-tight) var(--space-item);
+          border-radius: 6px;
           color: var(--text-color);
           text-decoration: none;
-          transition: color 0.5s;
+          transition:
+            background-color 0.3s,
+            color 0.3s;
           &:hover {
-            color: var(--primary-color);
-          }
-          span {
-            margin: 0px 10px;
+            background: var(--primary-color);
+            color: var(--primary-color-contrast);
           }
         }
         .pagination-next {
@@ -76,7 +79,7 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
           justify-self: center;
           text-align: center;
           p {
-            margin: 0px;
+            margin: 0;
             font-size: var(--font-size-ui);
             @media (width <= 28.125em) {
               /* 450px */
