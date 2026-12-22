@@ -13,7 +13,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
         height: var(--avatar-size, 9rem);
         width: var(--avatar-size, 9rem);
         margin: auto;
-        border: 4px solid var(--paper-color);
+        border: 1px solid var(--paper-edge-color);
         border-radius: 50%;
         position: relative;
         overflow: hidden;
