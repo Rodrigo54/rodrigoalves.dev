@@ -1,6 +1,13 @@
 /* scrollbar-color é herdado; scrollbar-width não, por isso vai em todo elemento. */
 :root {
-  scrollbar-color: oklab(from var(--background-color-shade) 0.5 a b) var(--background-color-shade);
+  /* Trilha transparente: o fundo segue por trás da barra. */
+  scrollbar-color: var(--scrollbar-thumb-color) transparent;
+  /* Aparece só quando a rolagem passa do fim da página. */
+  background-color: var(--backdrop-start-color);
+  @media (width <= 73.125em) {
+    /* 1170px: o que recebe foco ou âncora não para embaixo das faixas presas. */
+    scroll-padding-block: var(--top-bar-block-size) var(--bottom-bar-block-size);
+  }
 }
 * {
   scrollbar-width: thin;
@@ -51,25 +58,26 @@
    componente alcançar os elementos dos componentes filhos. */
 .section-title {
   font-family: var(--font-heading);
-  color: var(--text-color);
+  color: var(--primary-color);
   font-weight: var(--font-weight-regular);
-  letter-spacing: 0.05rem;
-  line-height: 1.7;
   overflow-wrap: anywhere;
-  font-size: 1.7rem;
-  margin: 2rem auto 1rem;
-  @media (width <= 48em) {
-    /* 768px */
-    font-size: 1.4rem;
-    margin: 1.5rem auto 0.8rem;
-  }
+  font-size: var(--font-size-x-large);
+  margin: var(--space-chapter) 0 var(--space-group);
 }
 .section-text {
   color: var(--text-color);
-  font-size: 1.1rem;
-  font-weight: var(--font-weight-light);
-  line-height: 1.7;
-  letter-spacing: 0.05rem;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
   overflow-wrap: anywhere;
-  margin: 0 auto 0.4rem;
+  margin: 0 0 var(--space-paragraph);
+}
+
+/* Link externo no meio do texto (posts e música): o tracejado o distingue do texto sem depender da cor. */
+:is(.analog-markdown, .post-music) a[target='_blank'] {
+  text-decoration: underline dashed var(--primary-color-soft) 1px;
+  text-underline-offset: 0.2rem;
+  &:hover {
+    text-decoration-color: var(--primary-color);
+    text-decoration-thickness: 2px;
+  }
 }

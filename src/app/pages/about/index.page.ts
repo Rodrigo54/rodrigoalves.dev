@@ -62,18 +62,17 @@ export const routeMeta = resolvePageMeta({
       article {
         .abilities-wrapper {
           color: var(--text-color);
-          font-size: 1.1rem;
-          font-weight: var(--font-weight-light);
-          line-height: 1.7;
-          letter-spacing: 0.05rem;
+          font-size: var(--font-size-body);
+          font-weight: var(--font-weight-regular);
+          line-height: var(--line-height-body);
           word-break: break-word;
           ul {
             list-style: disc;
-            padding-left: 2.5rem;
-            margin: 0 auto 1.6rem;
+            padding-left: var(--space-block);
+            margin: 0 0 var(--space-paragraph);
           }
           li {
-            padding: 0.4rem 0;
+            padding: var(--space-tight) 0;
           }
         }
       }

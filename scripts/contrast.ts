@@ -140,30 +140,38 @@ export function getContrastPairs(): ContrastPair[] {
       },
     ];
   });
+  const onPaper = (name: string, foreground: string, minRatio = TEXT_RATIO): ContrastPair => ({
+    name: `${name} no papel`,
+    foreground,
+    background: 'var(--paper-color)',
+    minRatio,
+  });
+  // Fora do papel o fundo é um degradê: cada par vale nas duas pontas dele.
+  const onBackdrop = (name: string, foreground: string, minRatio = TEXT_RATIO): ContrastPair[] =>
+    ['start', 'end'].map(edge => ({
+      name: `${name} no fundo (${edge})`,
+      foreground,
+      background: `var(--backdrop-${edge}-color)`,
+      minRatio,
+    }));
   return [
-    { name: 'texto no papel', foreground: 'var(--text-color)', background: 'var(--paper-color)', minRatio: TEXT_RATIO },
+    onPaper('texto', 'var(--text-color)'),
+    onPaper('texto suave', 'var(--text-color-soft)'),
+    onPaper('título e link', 'var(--primary-color)'),
+    onPaper('sublinhado do link externo', 'var(--primary-color-soft)', NON_TEXT_RATIO),
+    ...onBackdrop('texto', 'var(--text-color)'),
+    ...onBackdrop('texto suave dos comentários', 'var(--text-color-backdrop-soft)'),
+    ...onBackdrop('anel de foco', 'var(--primary-color)', NON_TEXT_RATIO),
     {
-      name: 'texto secundário no papel',
-      foreground: 'var(--text-color-alt)',
-      background: 'var(--paper-color)',
+      name: 'texto sobre o azul (item ativo e hover)',
+      foreground: 'var(--primary-color-contrast)',
+      background: 'var(--primary-color)',
       minRatio: TEXT_RATIO,
-    },
-    {
-      name: 'link no papel',
-      foreground: 'var(--primary-color)',
-      background: 'var(--paper-color)',
-      minRatio: TEXT_RATIO,
-    },
-    {
-      name: 'anel de foco no fundo',
-      foreground: 'var(--primary-color)',
-      background: 'var(--background-color)',
-      minRatio: NON_TEXT_RATIO,
     },
     {
       name: 'linguagem do bloco de código',
-      foreground: 'var(--text-color-alt)',
-      background: 'var(--background-color)',
+      foreground: 'var(--text-color-soft)',
+      background: 'var(--code-background-color)',
       minRatio: TEXT_RATIO,
     },
     {
@@ -229,7 +237,7 @@ export async function getCodeContrastPairs(scheme: Scheme): Promise<ContrastPair
   return [...colors].map(color => ({
     name: `código ${theme} ${color}`,
     foreground: color,
-    background: 'var(--background-color)',
+    background: 'var(--code-background-color)',
     minRatio: TEXT_RATIO,
   }));
 }

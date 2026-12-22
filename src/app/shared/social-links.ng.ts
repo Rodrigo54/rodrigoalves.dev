@@ -62,10 +62,17 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
         color: var(--text-color);
         width: 100%;
         a {
+          display: flex;
+          padding: var(--space-tight);
+          border-radius: 6px;
           color: var(--text-color);
-          transition: color 0.5s;
+          transition:
+            background-color 0.3s,
+            color 0.3s;
+          /* Na barra lateral, direto no degradê, o azul não tem contraste como cor do ícone: vira o fundo. */
           &:hover {
-            color: var(--primary-color);
+            background: var(--primary-color);
+            color: var(--primary-color-contrast);
           }
         }
       }
@@ -79,16 +86,19 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
           ul {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            gap: 16px 14px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-group);
             li {
               display: contents;
               a {
-                display: flex;
+                padding: 0;
                 flex-flow: row nowrap;
                 align-items: center;
-                gap: 8px;
+                gap: var(--space-item);
+                &:hover {
+                  background: none;
+                  color: var(--primary-color);
+                }
                 ng-icon {
                   flex-shrink: 0;
                 }
@@ -96,33 +106,18 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
                   display: block;
                   overflow: hidden;
                   text-overflow: ellipsis;
-                  line-height: 1.2;
+                  line-height: var(--line-height-heading);
                   span {
-                    font-size: 0.9rem;
+                    font-size: var(--font-size-small);
                   }
                 }
               }
             }
           }
-          @container (width < 71.875em) {
-            /* 1150px */
-            ul {
-              grid-template-columns: repeat(3, 1fr);
-              grid-template-rows: repeat(4, 1fr);
-            }
-          }
-          @container (width < 51.875em) {
-            /* 830px */
-            ul {
-              grid-template-columns: repeat(2, 1fr);
-              grid-template-rows: repeat(auto-fill, 1fr);
-            }
-          }
           @container (width < 30em) {
             /* 480px */
             ul {
-              grid-template-columns: repeat(1, 1fr);
-              grid-template-rows: repeat(auto-fill, 1fr);
+              grid-template-columns: 1fr;
             }
           }
         }

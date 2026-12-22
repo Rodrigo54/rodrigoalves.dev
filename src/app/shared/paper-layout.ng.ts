@@ -5,10 +5,10 @@ import { FeaturedImage } from '@shared/featured-image.ng';
   selector: 'paper-layout',
   imports: [FeaturedImage],
   template: `
-    <div class="thumbnail">
-      <featured-image [image]="image()" [alt]="alt()" fullWidth />
-    </div>
-    <div class="paper-box">
+    <div class="paper">
+      <div class="cover">
+        <featured-image [image]="image()" [alt]="alt()" fullWidth />
+      </div>
       <header class="paper-header">
         <ng-content select="[slot=header]"></ng-content>
       </header>
@@ -27,65 +27,50 @@ import { FeaturedImage } from '@shared/featured-image.ng';
     `
       @scope (paper-layout) to (.paper-content > *) {
         :scope {
-          display: flex;
-          flex-flow: column nowrap;
-          position: relative;
-          align-items: center;
-        }
-        .thumbnail {
           display: block;
-          z-index: 1;
-          width: 100%;
-          height: 600px;
-          overflow: hidden;
-          position: relative;
+        }
+        .paper {
+          display: block;
+          inline-size: var(--paper-inline-size);
+          margin: var(--space-chapter) auto;
+          border: 1px solid var(--paper-edge-color);
+          box-shadow: var(--paper-shadow);
           background: var(--paper-color);
-          mask-image: linear-gradient(to bottom, var(--paper-color) 1% 30%, transparent);
-
-          /* Tamanho e recorte vêm do featured-image; aqui só o posicionamento da capa. */
-          img {
-            position: absolute;
-            inset: 0px;
+          @media (width <= 48em) {
+            /* 768px: a folha ocupa a tela toda, sem contorno nas laterais */
+            margin-block-start: 0;
+            border-inline: none;
           }
         }
-        .paper-box {
+        .cover {
           display: block;
-          z-index: 2;
-          margin: -350px auto 60px auto;
-          max-width: 75rem;
-          width: 90%;
-          box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
-          border-radius: 6px;
-          background: var(--paper-color);
+          block-size: var(--paper-cover-block-size);
+          overflow: hidden;
         }
         .paper-header {
           display: flex;
           flex-flow: column nowrap;
           align-items: flex-start;
-          justify-content: center;
-          gap: 1.4rem;
-          color: var(--text-color);
-          padding: 25px;
-          padding-bottom: 0px;
+          gap: var(--space-group);
+          padding: var(--space-block) var(--paper-padding) 0;
           h1 {
+            color: var(--primary-color);
             font-family: var(--font-heading);
             font-weight: var(--font-weight-bold);
-            letter-spacing: 0.1rem;
-            line-height: 1.4;
-            word-break: break-word;
-            font-size: 2.2rem;
+            overflow-wrap: anywhere;
+            font-size: var(--font-size-xx-large);
           }
           p {
+            color: var(--text-color-soft);
             font-family: var(--font-body);
-            line-height: 1.4;
-            font-size: 1.5rem;
-            font-weight: var(--font-weight-light);
+            line-height: var(--line-height-heading);
+            font-size: var(--font-size-large);
           }
         }
         .paper-content {
           display: block;
           color: var(--text-color);
-          padding: 25px;
+          padding: var(--space-block) var(--paper-padding) var(--paper-padding);
         }
       }
     `,

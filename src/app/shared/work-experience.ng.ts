@@ -34,65 +34,48 @@ import DurationComponent from '@shared/duration.ng';
       .work-item {
         display: flex;
         flex-flow: column nowrap;
-        margin-bottom: 15px;
+        margin-bottom: var(--space-block);
         &:last-child blockquote {
-          margin-bottom: 0px;
+          margin-bottom: 0;
         }
         .info-wrap {
           display: flex;
           flex-flow: column nowrap;
-          gap: 10px;
-          padding: 0px 0px 0px 20px;
-          @media (width <= 48em) {
-            /* 768px */
-            padding: 0px;
-          }
+          gap: var(--space-item);
         }
         h3 {
           display: flex;
           flex-flow: row nowrap;
           align-items: center;
-          gap: 10px;
+          gap: var(--space-item);
           font-family: var(--font-heading);
-          color: var(--text-color);
-          line-height: 1;
+          color: var(--primary-color);
           font-weight: var(--font-weight-regular);
           span {
-            font-size: 1.2rem;
+            font-size: var(--font-size-large);
             text-overflow: ellipsis;
             overflow: hidden;
-          }
-          @media (width <= 48em) {
-            /* 768px */
-            span {
-              font-size: 1rem;
-            }
           }
         }
         & p {
           display: flex;
           flex-flow: row nowrap;
           align-items: center;
-          gap: 10px;
-          line-height: 1.2;
-          font-weight: var(--font-weight-light);
-          font-size: 1rem;
-          margin: 0px;
+          gap: var(--space-item);
+          font-weight: var(--font-weight-regular);
+          font-size: var(--font-size-ui);
+          margin: 0;
+          color: var(--text-color-soft);
         }
         blockquote {
           border-left: 0.3rem solid var(--primary-color);
-          padding: 0px 15px;
-          margin: 30px 27px;
+          padding: 0 var(--space-group);
+          margin: var(--space-item) 0;
           font-family: var(--font-body);
-          line-height: 1.5;
-          font-weight: var(--font-weight-light);
-          font-size: 1rem;
+          line-height: var(--line-height-body);
+          font-weight: var(--font-weight-regular);
+          font-size: var(--font-size-body);
           font-style: italic;
-          letter-spacing: 1px;
-          @media (width <= 48em) {
-            /* 768px */
-            margin: 15px 7px;
-          }
         }
       }
       ng-icon {

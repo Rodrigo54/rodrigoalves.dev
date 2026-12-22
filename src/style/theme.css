@@ -11,44 +11,86 @@
   }
 }
 
-/* Paleta "default": só as cores-base, cada uma no formato light-dark(claro, escuro).
-   Uma paleta nova redefine apenas estas três variáveis. */
+/* Paleta padrão, "word-2007": a mesma do resume.rodrigoalves.dev, inspirada no Word 2007: o claro lembra o esquema azul da
+   janela e o escuro, o preto. Cada cor tem uma só definição: light-dark(claro, escuro).
+   Uma paleta nova redefine apenas estas variáveis. */
 :root {
-  --primary-color: light-dark(oklch(0.51 0.16 255.96), oklch(70.7% 0.165 254.624));
-  --background-color: light-dark(oklch(92.3% 0.003 48.717), oklch(14.7% 0.004 49.25));
-  --paper-color: light-dark(oklch(98.5% 0 0), oklch(20.5% 0 0));
+  --primary-color: light-dark(#365f91, #95b3d7);
+  --primary-line-color: light-dark(#95b3d7, #4f6f94);
+  --text-color: light-dark(#0a0a0a, #e6e6e6);
+  --paper-color: light-dark(#fff, #262626);
+  --paper-edge-color: light-dark(#8ea9cc, #4f4f4f);
+  --paper-shadow-color: light-dark(rgb(31 73 125 / 0.45), rgb(0 0 0 / 0.6));
+  --backdrop-start-color: light-dark(#d6e6f9, #4a4a4a);
+  --backdrop-end-color: light-dark(#9fbfe8, #1a1a1a);
+  --code-background-color: light-dark(#f3f6fa, #1a1a1a);
+  --scrollbar-thumb-color: light-dark(#5b7ba6, #8a8a8a);
 }
 
-/* Tokens derivados da paleta, válidos para qualquer paleta e esquema. */
+/* Tokens derivados da paleta, válidos para qualquer paleta e esquema. O texto suave e o azul como cor de texto só
+   têm contraste sobre o papel: direto no fundo (o degradê) o texto é --text-color ou --text-color-backdrop-soft. */
 :root {
+  --backdrop: linear-gradient(to bottom, var(--backdrop-start-color), var(--backdrop-end-color));
   --primary-color-contrast: contrast-color(var(--primary-color));
-  --background-color-contrast: contrast-color(var(--background-color));
-  --paper-color-contrast: contrast-color(var(--paper-color));
-  --text-color: var(--paper-color-contrast);
-  --text-color-contrast: var(--paper-color);
-  --text-color-tint: color-mix(in srgb, var(--text-color-contrast) 60%, var(--text-color) 40%);
-  --text-color-shade: color-mix(in srgb, var(--text-color-contrast) 10%, var(--text-color) 90%);
-  --text-color-alt: color-mix(in srgb, var(--text-color-contrast) 25%, var(--text-color) 75%);
-  --primary-color-tint: color-mix(in srgb, var(--primary-color-contrast) 60%, var(--primary-color) 40%);
-  --primary-color-shade: color-mix(in srgb, var(--primary-color-contrast) 10%, var(--primary-color) 90%);
-  --primary-color-alt: color-mix(in srgb, var(--primary-color-contrast) 25%, var(--primary-color) 75%);
-  --background-color-tint: color-mix(in srgb, var(--background-color-contrast) 60%, var(--background-color) 40%);
-  --background-color-shade: color-mix(in srgb, var(--background-color-contrast) 10%, var(--background-color) 90%);
-  --background-color-alt: color-mix(in srgb, var(--background-color-contrast) 25%, var(--background-color) 75%);
-  --paper-color-tint: color-mix(in srgb, var(--paper-color-contrast) 60%, var(--paper-color) 40%);
-  --paper-color-shade: color-mix(in srgb, var(--paper-color-contrast) 10%, var(--paper-color) 90%);
-  --paper-color-alt: color-mix(in srgb, var(--paper-color-contrast) 25%, var(--paper-color) 75%);
-  --border-color: var(--background-color-alt);
+  --primary-color-soft: color-mix(in srgb, var(--primary-color) 75%, var(--paper-color) 25%);
+  --text-color-soft: color-mix(in srgb, var(--text-color) 65%, var(--paper-color) 35%);
+  --text-color-backdrop-soft: color-mix(in srgb, var(--text-color) 90%, var(--paper-color) 10%);
 }
 
-/* Tipografia: o site só usa estes papéis e três pesos. Um tema com outras fontes troca só
-   estas variáveis (e as faces em fonts.css), e cada fonte precisa ter os três pesos em normal e
+/* Tipografia: o site só usa estes papéis e dois pesos; quem cria hierarquia no texto é a cor. Um tema com outras
+   fontes troca só estas variáveis (e as faces em fonts.css), e cada fonte precisa ter os dois pesos em normal e
    itálico (font-synthesis está desligado, o navegador não inventa negrito nem itálico). */
 :root {
   --font-heading: 'Merriweather', 'Merriweather Fallback', serif;
   --font-body: 'Open Sans', 'Open Sans Fallback', sans-serif;
   --font-code: 'Fira Code', 'Fira Code Fallback', monospace;
-  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-bold: 700;
+
+  /* Tamanhos: a interface é fixa e a leitura é fluida, de 375px a 1170px de tela. Do corpo (18px a 20px) para cima,
+     cada degrau multiplica o anterior por 1.2 no celular e por 1.25 no desktop. */
+  --font-size-small: 0.875rem;
+  --font-size-ui: 1rem;
+  --font-size-body: clamp(1.125rem, 1.066rem + 0.252vw, 1.25rem);
+  --font-size-large: clamp(1.35rem, 1.25rem + 0.428vw, 1.563rem);
+  --font-size-x-large: clamp(1.62rem, 1.463rem + 0.67vw, 1.953rem);
+  --font-size-xx-large: clamp(1.944rem, 1.709rem + 1.001vw, 2.441rem);
+
+  --line-height-body: 1.6;
+  --line-height-heading: 1.3;
+}
+
+/* Espaços: grade de 4px em rem, nomeada pelo parentesco entre os elementos (proximidade, Gestalt): quanto mais
+   próximos, menor o token. Os componentes só usam estes valores (conferido por scripts/spacing-scale.spec.ts). */
+:root {
+  --space-tight: 0.25rem; /* partes de uma mesma unidade */
+  --space-item: 0.5rem; /* rótulo e seu conteúdo: ícone e texto */
+  --space-stack: 0.75rem; /* itens de uma lista curta */
+  --space-group: 1rem; /* título e o texto que ele apresenta */
+  --space-section: 1.5rem; /* recuo interno de um card */
+  --space-block: 2rem; /* blocos entre si: os cards da lista */
+  --space-chapter: 3rem; /* acima de um título de seção */
+  --space-page: 4rem; /* moldura do papel */
+  --space-paragraph: 1em; /* entre parágrafos: acompanha o tamanho do texto */
+}
+
+/* O papel: a folha do post, do /about e do esqueleto de carregamento. A largura também alinha o que vem abaixo dela. */
+:root {
+  --paper-inline-size: min(56.25rem, 100% - 2 * var(--space-block));
+  --paper-padding: var(--space-page);
+  --paper-cover-block-size: 20rem;
+  --paper-shadow: 2px 3px 8px var(--paper-shadow-color);
+  --paper-shadow-small: 1px 2px 4px var(--paper-shadow-color);
+  @media (width <= 48em) {
+    /* 768px */
+    --paper-inline-size: 100%;
+    --paper-padding: var(--space-group);
+    --paper-cover-block-size: 12.5rem;
+  }
+}
+
+/* Faixas presas no topo e no rodapé da tela estreita, usadas pelo layout e pelo scroll-padding. */
+:root {
+  --top-bar-block-size: 4.5rem;
+  --bottom-bar-block-size: 3.75rem;
 }

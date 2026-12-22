@@ -23,7 +23,7 @@ function imageLoader(config: ImageLoaderConfig): string {
       useValue: imageLoader,
     },
   ],
-  // A capa do post é o LCP e tem duas versões (recorte vertical no celular), por isso é um <picture> comum: o
+  // A capa do post é o LCP e tem duas versões (uma menor no celular), por isso é um <picture> comum: o
   // preload do priority do NgOptimizedImage não tem media e faria o celular baixar também a versão larga. Ela
   // está no HTML prerenderizado, então o navegador a encontra cedo mesmo sem preload.
   // Nas miniaturas, priority (fetchpriority alto + preload) só no primeiro card da lista, que é o LCP dela. As
@@ -32,7 +32,7 @@ function imageLoader(config: ImageLoaderConfig): string {
     @switch (this.imageType()) {
       @case ('full') {
         <picture>
-          <source media="(width <= 30em)" [srcset]="this.imageFullNarrow()" width="720" height="1050" />
+          <source media="(width <= 30em)" [srcset]="this.imageFullNarrow()" width="960" height="512" />
           <img
             [src]="this.imageFull()"
             width="1920"
@@ -117,7 +117,7 @@ export class FeaturedImage {
 
   imageFullNarrow = computed((): string => {
     const image = this.image();
-    return this.featuredImagesMap.get(image)?.sizes['720x1050'] || image;
+    return this.featuredImagesMap.get(image)?.sizes['960x512'] || image;
   });
 
   imageCell = computed((): string => {
