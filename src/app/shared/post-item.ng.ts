@@ -68,9 +68,8 @@ type Info = Pick<
       h2 {
         color: var(--text-color);
         font-family: var(--font-heading);
-        font-size: 1.4rem;
+        font-size: var(--font-size-large);
         font-weight: var(--font-weight-regular);
-        line-height: 1.2;
         margin: 0px;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -80,8 +79,8 @@ type Info = Pick<
       }
       p {
         color: var(--text-color-soft);
-        font-size: 1.2rem;
-        line-height: 1.3;
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-heading);
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -90,7 +89,6 @@ type Info = Pick<
       }
       post-info {
         grid-area: info;
-        --post-info__font-size: 1rem;
       }
       :host:has(a:hover) {
         /* O featured-image só aplica o zoom para quem não pediu movimento reduzido. */

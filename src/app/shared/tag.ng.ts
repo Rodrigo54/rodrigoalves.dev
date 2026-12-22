@@ -22,7 +22,7 @@ import { RouterLink } from '@angular/router';
         font-family: var(--font-heading);
         text-transform: capitalize;
         font-weight: var(--font-weight-bold);
-        font-size: calc(var(--post-info__font-size, 1rem) - 0.1rem);
+        font-size: var(--font-size-small);
         border-width: 1px;
         border-style: solid;
         border-color: var(--tag-color);

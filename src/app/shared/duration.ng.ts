@@ -50,10 +50,8 @@ import { formatElapsedTime, formatMonthYear } from '@utils/date-format';
           flex-flow: row nowrap;
           align-items: center;
           gap: 10px;
-
-          line-height: 1;
-          font-weight: var(--font-weight-light);
-          font-size: 1.1rem;
+          font-weight: var(--font-weight-regular);
+          font-size: var(--font-size-ui);
           margin: 0px;
         }
 

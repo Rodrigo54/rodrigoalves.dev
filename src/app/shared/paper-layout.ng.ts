@@ -70,16 +70,14 @@ import { FeaturedImage } from '@shared/featured-image.ng';
           h1 {
             font-family: var(--font-heading);
             font-weight: var(--font-weight-bold);
-            letter-spacing: 0.1rem;
-            line-height: 1.4;
             word-break: break-word;
-            font-size: 2.2rem;
+            font-size: var(--font-size-xx-large);
           }
           p {
             font-family: var(--font-body);
-            line-height: 1.4;
-            font-size: 1.5rem;
-            font-weight: var(--font-weight-light);
+            line-height: var(--line-height-heading);
+            font-size: var(--font-size-large);
+            font-weight: var(--font-weight-regular);
           }
         }
         .paper-content {

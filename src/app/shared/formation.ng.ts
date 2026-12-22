@@ -86,19 +86,11 @@ import DurationComponent from '@shared/duration.ng';
           gap: 10px;
           font-family: var(--font-heading);
           color: currentColor;
-          line-height: 1.2;
           font-weight: var(--font-weight-regular);
-          font-size: 1.2rem;
+          font-size: var(--font-size-large);
           span {
             text-overflow: ellipsis;
             overflow: hidden;
-          }
-          @media (width <= 48em) {
-            /* 768px */
-            font-size: 1rem;
-            span {
-              font-size: 1rem;
-            }
           }
         }
         & p {
@@ -108,9 +100,8 @@ import DurationComponent from '@shared/duration.ng';
           gap: 10px;
           color: currentColor;
 
-          line-height: 1.2;
-          font-weight: var(--font-weight-light);
-          font-size: 1rem;
+          font-weight: var(--font-weight-regular);
+          font-size: var(--font-size-ui);
           margin: 0px;
         }
         blockquote {
@@ -119,11 +110,10 @@ import DurationComponent from '@shared/duration.ng';
           margin: 15px 27px 15px 7px;
 
           font-family: var(--font-body);
-          line-height: 1.5;
-          font-weight: var(--font-weight-light);
-          font-size: 1rem;
+          line-height: var(--line-height-body);
+          font-weight: var(--font-weight-regular);
+          font-size: var(--font-size-body);
           font-style: italic;
-          letter-spacing: 1px;
           @media (width <= 48em) {
             /* 768px */
             margin: 15px 7px;

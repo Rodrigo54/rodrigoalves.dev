@@ -37,7 +37,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       }
       ul {
         width: 100%;
-        font-weight: var(--font-weight-light);
+        font-weight: var(--font-weight-regular);
       }
       li {
         list-style: none;
@@ -47,7 +47,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       a {
         color: var(--text-color);
         font-family: var(--font-body);
-        font-size: 1.2rem;
+        font-size: var(--font-size-body);
         text-decoration: none;
         transition: color 0.3s;
       }

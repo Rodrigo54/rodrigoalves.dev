@@ -77,7 +77,7 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
           text-align: center;
           p {
             margin: 0px;
-            font-size: 1rem;
+            font-size: var(--font-size-ui);
             @media (width <= 28.125em) {
               /* 450px */
               span {
@@ -88,7 +88,7 @@ import { matArrowBackIosOutline, matArrowForwardIosOutline } from '@ng-icons/mat
         }
         @media (width <= 73.125em) {
           /* 1170px */
-          font-size: 0.8rem;
+          font-size: var(--font-size-small);
           a {
             span {
               display: none;

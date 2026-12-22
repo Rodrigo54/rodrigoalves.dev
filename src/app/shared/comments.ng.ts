@@ -26,12 +26,10 @@ const GISCUS_THEMES: Record<Scheme, string> = {
     }
     h2 {
       margin: 2rem auto 1rem;
-      font-size: 1.7rem;
+      font-size: var(--font-size-x-large);
       font-family: var(--font-heading);
       color: var(--text-color);
       font-weight: var(--font-weight-regular);
-      letter-spacing: 0.05rem;
-      line-height: 1.4;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

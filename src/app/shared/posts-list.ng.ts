@@ -39,7 +39,7 @@ import { injectLocalStorage } from 'ngxtension/inject-local-storage';
       text-overflow: ellipsis;
       color: var(--text-color);
       font-family: var(--font-heading);
-      font-size: 1.6rem;
+      font-size: var(--font-size-large);
       font-weight: var(--font-weight-regular);
     }
     /* Na grade o número de colunas segue a largura da lista; cada card se ajusta à própria coluna. */

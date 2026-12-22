@@ -96,9 +96,9 @@ import { faSolidChessBoard } from '@ng-icons/font-awesome/solid';
                   display: block;
                   overflow: hidden;
                   text-overflow: ellipsis;
-                  line-height: 1.2;
+                  line-height: var(--line-height-heading);
                   span {
-                    font-size: 0.9rem;
+                    font-size: var(--font-size-small);
                   }
                 }
               }

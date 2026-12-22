@@ -29,8 +29,7 @@ body {
   padding-right: env(safe-area-inset-right);
   padding-bottom: env(safe-area-inset-bottom);
 
-  line-height: 1;
-  letter-spacing: 0.04rem;
+  line-height: var(--line-height-body);
   font-family: var(--font-body);
 }
 
@@ -51,12 +50,11 @@ h4,
 h5,
 h6 {
   text-wrap: balance;
-  line-height: 1.4;
+  line-height: var(--line-height-heading);
 }
 
 p {
   text-wrap: pretty;
-  line-height: 1.2;
 }
 
 img {

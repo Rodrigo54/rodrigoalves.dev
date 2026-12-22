@@ -48,16 +48,16 @@ import Avatar from '@shared/avatar.ng';
           .name,
           .position {
             text-wrap: balance;
-            line-height: 1.4;
+            line-height: var(--line-height-heading);
           }
           .name {
             font-family: var(--font-heading);
-            font-size: 1.6rem;
+            font-size: var(--font-size-large);
             font-weight: var(--font-weight-regular);
           }
           .position {
             font-family: var(--font-body);
-            font-size: 1rem;
+            font-size: var(--font-size-ui);
             font-weight: var(--font-weight-regular);
           }
         }
@@ -66,10 +66,9 @@ import Avatar from '@shared/avatar.ng';
         color: var(--text-color);
         margin: 1.6rem 0rem 2rem;
         font-family: var(--font-body);
-        font-size: 1rem;
+        font-size: var(--font-size-ui);
         text-wrap: balance;
-        font-weight: var(--font-weight-light);
-        line-height: 1.4;
+        font-weight: var(--font-weight-regular);
       }
       @media (width <= 73.125em) {
         /* 1170px */
@@ -84,14 +83,12 @@ import Avatar from '@shared/avatar.ng';
             align-items: flex-start;
             gap: 0.4rem;
             .name {
-              font-size: 1rem;
+              font-size: var(--font-size-ui);
               margin-top: 0;
               text-align: left;
-              height: 1rem;
             }
             .position {
-              font-size: 0.8rem;
-              height: 0.8rem;
+              font-size: var(--font-size-small);
               margin-top: 0;
               text-align: left;
             }
@@ -115,14 +112,12 @@ import Avatar from '@shared/avatar.ng';
             align-items: flex-start;
             gap: 0.4rem;
             .name {
-              font-size: 1rem;
+              font-size: var(--font-size-ui);
               margin-top: 0;
               text-align: left;
-              height: 1rem;
             }
             .position {
-              font-size: 0.8rem;
-              height: 0.8rem;
+              font-size: var(--font-size-small);
               margin-top: 0;
               text-align: left;
             }

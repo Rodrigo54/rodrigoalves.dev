@@ -55,12 +55,10 @@ import { FrontMatter } from '@utils/frontmatter.signal';
     }
     h2 {
       margin: 0px auto 1rem auto;
-      font-size: 1.7rem;
+      font-size: var(--font-size-x-large);
       font-family: var(--font-heading);
       color: var(--text-color);
       font-weight: var(--font-weight-regular);
-      letter-spacing: 0.05rem;
-      line-height: 1.4;
     }
 
     /* O ícone fica fora da coluna, na sobra lateral; o título e a descrição alinham com ela. */
@@ -129,11 +127,11 @@ import { FrontMatter } from '@utils/frontmatter.signal';
         h3 {
           margin: 0.6rem 0;
           font-weight: var(--font-weight-regular);
-          font-size: 1.2rem;
+          font-size: var(--font-size-large);
         }
         p {
           margin: 0;
-          font-size: 0.9rem;
+          font-size: var(--font-size-ui);
           color: var(--text-color);
         }
         &:hover {
