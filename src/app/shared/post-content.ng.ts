@@ -30,23 +30,18 @@ import { CopyCode } from '@utils/copy-code.directive';
         ul,
         ol {
           color: var(--text-color);
-          font-size: 1rem;
-          font-weight: var(--font-weight-light);
-          line-height: 1.7;
-          letter-spacing: 0.05rem;
+          font-size: var(--font-size-body);
+          font-weight: var(--font-weight-regular);
+          line-height: var(--line-height-body);
           word-break: break-word;
         }
         p {
-          margin: 0 auto 0.4rem;
+          margin: 0 0 var(--space-paragraph);
         }
         ul,
         ol {
-          padding-left: 2.5rem;
-          margin: 0 auto 1.6rem;
-          table {
-            margin: 1.6rem 0;
-            width: calc(100% - 2.5rem);
-          }
+          padding-left: var(--space-block);
+          margin: 0 0 var(--space-paragraph);
         }
         ul {
           list-style: disc;
@@ -55,7 +50,7 @@ import { CopyCode } from '@utils/copy-code.directive';
           list-style: decimal;
         }
         li {
-          padding: 0.625rem 0;
+          padding: var(--space-tight) 0;
           & > ul {
             margin-bottom: 0;
           }
@@ -63,7 +58,9 @@ import { CopyCode } from '@utils/copy-code.directive';
         p,
         li {
           code {
-            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: var(--font-code);
+            font-size: var(--font-size-ui);
           }
         }
 
@@ -71,7 +68,7 @@ import { CopyCode } from '@utils/copy-code.directive';
           display: block;
           overflow-x: auto;
           max-inline-size: 100%;
-          margin: 1.6rem auto;
+          margin: var(--space-section) 0;
           container-type: inline-size;
 
           table {
@@ -81,15 +78,14 @@ import { CopyCode } from '@utils/copy-code.directive';
           }
           caption {
             caption-side: bottom;
-            padding-block-start: 0.5rem;
-            color: var(--text-color-alt);
-            font-size: 0.9rem;
-            line-height: 1.4;
+            padding-block-start: var(--space-item);
+            color: var(--text-color-soft);
+            font-size: var(--font-size-small);
           }
           th,
           td {
-            padding: 0.625rem;
-            border: 1px solid var(--primary-color-alt);
+            padding: var(--space-item);
+            border: 1px solid var(--primary-line-color);
             text-align: left;
             overflow-wrap: break-word;
           }
@@ -119,8 +115,8 @@ import { CopyCode } from '@utils/copy-code.directive';
                 order: 1;
               }
               tr {
-                border: 1px solid var(--primary-color-alt);
-                margin-block-end: 1rem;
+                border: 1px solid var(--primary-line-color);
+                margin-block-end: var(--space-group);
               }
               td {
                 border: none;
@@ -140,54 +136,60 @@ import { CopyCode } from '@utils/copy-code.directive';
         blockquote {
           color: var(--text-color);
           border-left: 0.3rem solid var(--primary-color);
-          padding: 0 1.875rem;
-          margin: 3.125rem auto;
+          padding: 0 var(--space-section);
+          margin: var(--space-block) 0;
         }
         hr {
-          border: 1px solid var(--primary-color);
-          margin: 3rem auto;
+          border: 1px solid var(--primary-line-color);
+          margin: var(--space-chapter) 0;
         }
         h1,
         h2,
         h3,
         h4,
         h5 {
-          margin: 2rem auto 1rem;
+          margin: var(--space-block) 0 var(--space-stack);
+          color: var(--primary-color);
           font-family: var(--font-heading);
           font-weight: var(--font-weight-regular);
-          letter-spacing: 0.05rem;
-          line-height: 1.4;
+          line-height: var(--line-height-heading);
         }
         h1 {
-          font-size: 2rem;
+          font-size: var(--font-size-xx-large);
         }
         h2 {
-          font-size: 1.7rem;
+          font-size: var(--font-size-x-large);
+          margin: var(--space-chapter) 0 var(--space-group);
         }
         h3 {
-          font-size: 1.3rem;
+          font-size: var(--font-size-large);
         }
-        h4 {
-          font-size: 1rem;
+        h4,
+        h5 {
+          font-weight: var(--font-weight-bold);
         }
         h5 {
-          font-size: 0.8rem;
+          font-size: var(--font-size-ui);
         }
         strong {
           font-weight: var(--font-weight-bold);
         }
         a {
           color: var(--primary-color);
-          text-decoration: none;
-          line-height: 1.4;
-          &:hover {
-            text-decoration: underline dashed var(--primary-color);
-            text-decoration-thickness: 0.1rem;
-            text-underline-offset: 0.2rem;
+          /* Link interno: negrito como pista além da cor. O externo é tracejado (global.css). */
+          &:not([target]) {
+            font-weight: var(--font-weight-bold);
+            &:hover {
+              text-decoration: underline;
+              text-underline-offset: 0.2rem;
+            }
           }
         }
         :last-child {
           margin-bottom: 0;
+        }
+        & > :first-child {
+          margin-top: 0;
         }
       }
       /* O Shiki gera as cores como variáveis (defaultColor: false); light-dark() escolhe a do esquema ativo. */
@@ -196,36 +198,37 @@ import { CopyCode } from '@utils/copy-code.directive';
         color: light-dark(var(--shiki-light), var(--shiki-dark));
       }
       .shiki,
+      .shiki > code,
       .shiki > code span {
         font-family: var(--font-code) !important;
         font-weight: var(--font-weight-regular) !important;
-        line-height: 1.4 !important;
+        font-size: var(--font-size-ui);
+        line-height: var(--line-height-body) !important;
         text-decoration: none !important;
       }
       .shiki {
-        background: var(--background-color);
-        margin: 1rem auto;
-        border: 1px solid var(--border-color);
+        background: var(--code-background-color);
+        margin: var(--space-section) 0;
+        border: 1px solid var(--paper-edge-color);
         border-radius: 6px;
         code {
           display: block;
-          padding: 1rem;
+          padding: var(--space-group);
           overflow-x: auto;
         }
         .code-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          border-bottom: 1px solid var(--border-color);
-          padding: 0.2rem 1rem;
+          border-bottom: 1px solid var(--paper-edge-color);
+          padding: var(--space-tight) var(--space-group);
 
           & .lang {
-            font-size: 0.75rem;
+            font-size: var(--font-size-small);
             font-weight: var(--font-weight-regular);
             text-transform: lowercase;
             font-family: var(--font-body);
-            letter-spacing: 0.05em;
-            color: var(--text-color-alt) !important;
+            color: var(--text-color-soft) !important;
             user-select: none;
           }
 
@@ -233,7 +236,7 @@ import { CopyCode } from '@utils/copy-code.directive';
             --size-button: 26px;
             height: var(--size-button);
             width: var(--size-button);
-            padding: 4px;
+            padding: var(--space-tight);
             border-radius: 6px;
             background-color: var(--paper-color);
             cursor: pointer;

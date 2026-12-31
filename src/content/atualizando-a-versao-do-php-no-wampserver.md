@@ -8,9 +8,9 @@ comments: true
 tags:
   - php
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
-  url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
+  name: Galáxia Andrômeda no espaço profundo
+  author: '@gatigato'
+  url: 'https://unsplash.com/pt-br/fotografias/ilustracao-da-galaxia-branca-e-azul-mGfUWmCftzg'
   raw: 'https://images.unsplash.com/photo-1605704366546-e3632af0c5c6'
 music:
   title: There Might Be Coffee - deadmau5

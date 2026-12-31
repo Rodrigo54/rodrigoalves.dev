@@ -12,13 +12,13 @@ tags:
   - nodejs
   - typescript
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
-  url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
+  name: Uma cordilheira coberta de neve com montanhas ao fundo
+  author: '@oskark'
+  url: 'https://unsplash.com/pt-br/fotografias/uma-cordilheira-coberta-de-neve-com-montanhas-ao-fundo-LavQxjkLIq0'
   raw: 'https://images.unsplash.com/photo-1682533945500-9e7012432f75'
 music:
   title: Are You Bored Yet? (feat. Clairo) - Wallows
-  url: 'https://open.spotify.com/track/57RA3JGafJm5zRtKJiKPIm?si=26f8d6a59e5349bc'
+  url: 'https://open.spotify.com/track/57RA3JGafJm5zRtKJiKPIm'
 timeToRead:
   minutes: 3
   words: 572

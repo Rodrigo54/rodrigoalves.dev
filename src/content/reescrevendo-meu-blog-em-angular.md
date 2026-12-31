@@ -9,14 +9,13 @@ tags:
   - angular
   - react
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
-  url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
+  name: Via Láctea acima da floresta escura de pinheiros
+  author: '@ryan_hutton_'
+  url: 'https://unsplash.com/pt-br/fotografias/visao-ocular-de-verme-de-arvores-durante-a-noite-Jztmx9yqjBw'
   raw: 'https://images.unsplash.com/photo-1444080748397-f442aa95c3e5'
 music:
   title: Shadow Of A Man - Lady Gaga
-  url: >-
-    https://open.spotify.com/intl-pt/track/6OC87jHRiovNPEUrgaqFSu?si=b860002366a54484
+  url: 'https://open.spotify.com/track/6OC87jHRiovNPEUrgaqFSu'
 timeToRead:
   minutes: 2
   words: 397
@@ -46,7 +45,7 @@ A stack começou a ficar pesada para meu caso.
 
 ### A primeira versão e a segunda tinham esse design
 
-![Imgur](https://i.imgur.com/YelUeVn.png)
+![Design do blog nas versões em Hugo e em Gatsby](/img/blog-hugo-gatsby.webp)
 
 ## 🌟 Terceira versão: Next.js
 
@@ -66,7 +65,7 @@ A experiência de desenvolvimento ficou muito fluida.
 
 ### A versão em Next.js e a versão em Angular têm esse design
 
-![Imgur](/screenshot/wide.webp)
+![Página inicial do blog em junho de 2025, na versão em Angular](/img/blog-angular-2025-06.webp)
 
 No repositório do projeto você encontra as diferentes versões do blog:
 

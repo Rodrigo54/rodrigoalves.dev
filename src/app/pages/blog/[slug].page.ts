@@ -23,7 +23,9 @@ export const routeMeta = resolvePageMeta();
         <post-content [content]="postItem.body" />
       </paper-layout>
       <recommended-posts [nextPost]="postItem.nextPost" [prevPost]="postItem.prevPost" />
-      <comments />
+      @if (postItem.comments) {
+        <comments />
+      }
     } @else {
       <paper-layout-loading />
     }

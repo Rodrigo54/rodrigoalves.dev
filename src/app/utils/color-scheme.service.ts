@@ -7,7 +7,7 @@ export type Scheme = 'light' | 'dark';
 const STORAGE_KEY = 'theme';
 const FOLLOW_SYSTEM = 'light dark';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
-const THEME_COLORS: Record<Scheme, string> = { light: '#F7F5EB', dark: '#1e1e1e' };
+const THEME_COLORS: Record<Scheme, string> = { light: '#d6e6f9', dark: '#4a4a4a' };
 
 /** Valor ausente, inválido ou corrompido significa "seguir o sistema". */
 function parseStoredScheme(value: string | null): Scheme | undefined {

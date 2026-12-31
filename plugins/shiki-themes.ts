@@ -9,7 +9,7 @@ export const CODE_THEMES: Record<Scheme, string> = {
   dark: 'github-dark-default',
 };
 
-/** Cores dos temas trocadas para atingir 4.5:1 sobre --background-color (o cinza dos comentários dava 4.01). */
+/** Cores dos temas trocadas para atingir 4.5:1 sobre --code-background-color (o cinza dos comentários dava 4.01). */
 export const CODE_COLOR_REPLACEMENTS: Record<string, Record<string, string>> = {
   [CODE_THEMES.light]: { '#66707b': '#58626c' },
 };

@@ -9,13 +9,13 @@ comments: true
 tags:
   - angular
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
+  name: Cordilheira irregular iluminada pela luz solar da hora dourada
+  author: '@marekpiwnicki'
   url: 'https://unsplash.com/pt-br/fotografias/cordilheira-irregular-iluminada-pela-luz-solar-da-hora-dourada-AvFJkZrsnkY'
   raw: 'https://images.unsplash.com/photo-1762886457614-98d4dc98f6ef'
 music:
   title: Fly Out West - Yot Club
-  url: 'https://open.spotify.com/intl-pt/track/1GPmqcYcbgQeOiu7P3S6Xo?si=d98e7ea4dede4039'
+  url: 'https://open.spotify.com/track/1GPmqcYcbgQeOiu7P3S6Xo'
 timeToRead:
   minutes: 5
   words: 976

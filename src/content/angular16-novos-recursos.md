@@ -11,13 +11,13 @@ comments: true
 tags:
   - angular
 featuredImage:
-  name: Birds Eye View do Litoral
-  author: '@lance_asper'
-  url: 'https://unsplash.com/pt-br/fotografias/birds-eyeview-do-litoral-3P3NHLZGCp8'
+  name: Uma vista aérea de uma praia de areia com água azul
+  author: '@thilak_cm212'
+  url: 'https://unsplash.com/pt-br/fotografias/uma-vista-aerea-de-uma-praia-de-areia-com-agua-azul-Uwlm9RMs7NM'
   raw: 'https://images.unsplash.com/photo-1672243776246-dce4535b1628'
 music:
-  title: Bon Appétit - Katy Perry ft Migos
-  url: 'https://open.spotify.com/track/4rHmKlFRiFzabiVO6e9w2e?si=1489aeb041fc42a9'
+  title: 'Bon Appétit - Katy Perry, Migos'
+  url: 'https://open.spotify.com/track/4rHmKlFRiFzabiVO6e9w2e'
 timeToRead:
   minutes: 7
   words: 1476

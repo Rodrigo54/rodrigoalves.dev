@@ -10,7 +10,6 @@
  * menor nota mobile entre as páginas: o deploy publica e os badges do README leem do site.
  * Rodar depois do build: `bun scripts/lighthouse.ts`; `--update-baseline` grava as notas atuais.
  */
-import { gzipSync } from 'bun';
 import * as chromeLauncher from 'chrome-launcher';
 import matter from 'gray-matter';
 import lighthouse, { type Flags } from 'lighthouse';
@@ -19,6 +18,7 @@ import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLIC_DIR } from '../plugins/analog-sw.ts';
+import { serveBuild } from './serve-build.ts';
 
 const BASELINE_FILE = 'lighthouse-baseline.json';
 const CONTENT_DIR = 'src/content';
@@ -49,8 +49,6 @@ const METRICS = {
   CLS: 'cumulative-layout-shift',
   SI: 'speed-index',
 } as const;
-/** Tipos de texto que o Netlify entrega comprimidos; sem isso a simulação de rede pesaria bytes a mais. */
-const COMPRESSIBLE = /^(text\/|application\/(javascript|json|manifest\+json)|image\/svg)/;
 
 type Category = (typeof CATEGORIES)[number];
 type Profile = keyof typeof PROFILES;
@@ -84,35 +82,6 @@ const getLatestPostSlug = (): string => {
     .toSorted((a, b) => new Date(b['createAt']).getTime() - new Date(a['createAt']).getTime());
   return posts[0]['slug'];
 };
-
-/** Mesmo mapeamento do Netlify para o build com autoSubfolderIndex: false (/blog → blog.html). */
-const resolveFile = async (pathname: string) => {
-  const candidates = pathname === '/' ? ['index.html'] : [pathname, `${pathname}.html`];
-  for (const candidate of candidates) {
-    const file = Bun.file(join(PUBLIC_DIR, decodeURIComponent(candidate)));
-    if (await file.exists()) {
-      return file;
-    }
-  }
-  return undefined;
-};
-
-const serveBuild = () =>
-  Bun.serve({
-    port: 0,
-    async fetch(request) {
-      const file = await resolveFile(new URL(request.url).pathname);
-      if (!file) {
-        return new Response('Not found', { status: 404 });
-      }
-      const acceptsGzip = request.headers.get('accept-encoding')?.includes('gzip');
-      if (!acceptsGzip || !COMPRESSIBLE.test(file.type)) {
-        return new Response(file);
-      }
-      const body = gzipSync(new Uint8Array(await file.arrayBuffer()));
-      return new Response(body, { headers: { 'content-type': file.type, 'content-encoding': 'gzip' } });
-    },
-  });
 
 const getCpuSlowdown = (benchmarkIndex: number) =>
   Math.max(1, Math.round((benchmarkIndex / TARGET_BENCHMARK_INDEX) * 10) / 10);

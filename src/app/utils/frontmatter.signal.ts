@@ -4,6 +4,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { environment } from '@env/env';
 
+export const AUTHOR_NAME = 'Rodrigo Alves';
+export const SITE_TITLE = `Blog | ${AUTHOR_NAME}`;
+
 type AdjacentPosts = { nextPost?: FrontMatter; prevPost?: FrontMatter };
 
 export interface FrontMatter {
@@ -66,11 +69,11 @@ export function frontMatterSignal<T extends 'all' | 'slug'>(type = 'all' as T, i
 export function makeFrontMatter(data?: Partial<FrontMatter>, adjacentPosts?: AdjacentPosts): FrontMatter {
   // Valores padrão
   const defaults: FrontMatter = {
-    title: 'Blog | Rodrigo Alves',
+    title: SITE_TITLE,
     description:
       'Sou um Full Stack Web Developer que gosta de aprender novas formas de programar. Tento me esforçar para ser um bom artista na web.',
     slug: '',
-    author: 'Rodrigo Alves',
+    author: AUTHOR_NAME,
     createAt: new Date().toISOString(),
     music: {
       title: '',
@@ -83,7 +86,7 @@ export function makeFrontMatter(data?: Partial<FrontMatter>, adjacentPosts?: Adj
     },
     featuredImage: {
       name: 'snapshot.jpg',
-      author: 'Rodrigo Alves',
+      author: AUTHOR_NAME,
       url: '/img/snapshot.jpg',
       raw: '/img/snapshot.jpg',
     },

@@ -30,8 +30,8 @@ describe('ColorScheme', () => {
     localStorage.clear();
     document.head.innerHTML = `
       <meta name="color-scheme" content="light dark">
-      <meta name="theme-color" content="#F7F5EB" media="(prefers-color-scheme: light)">
-      <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
+      <meta name="theme-color" content="#d6e6f9" media="(prefers-color-scheme: light)">
+      <meta name="theme-color" content="#4a4a4a" media="(prefers-color-scheme: dark)">
     `;
   });
 
@@ -118,7 +118,7 @@ describe('ColorScheme', () => {
     const colors = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map(
       meta => meta.content,
     );
-    expect(colors).toEqual(['#1e1e1e', '#1e1e1e']);
+    expect(colors).toEqual(['#4a4a4a', '#4a4a4a']);
   });
 
   it('sincroniza a escolha feita em outra aba', () => {
