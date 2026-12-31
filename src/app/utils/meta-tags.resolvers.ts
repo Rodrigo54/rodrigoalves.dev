@@ -1,6 +1,7 @@
 import { MetaTag, RouteMeta } from '@analogjs/router';
 import { ResolveFn } from '@angular/router';
 import { FeaturedImagesMap } from '@app/data/featured-images';
+import { AUTHOR_NAME, SITE_TITLE } from '@utils/frontmatter.signal';
 import { injectActivePostAttributes } from '@utils/post-active';
 import { environment } from '@env/env';
 
@@ -20,16 +21,15 @@ export function resolvePageMeta(params?: PageMetaParams): RouteMeta {
 function postTitleResolver(params?: PageMetaParams): ResolveFn<string> {
   return route => {
     const postAttributes = injectActivePostAttributes(route);
-    const titleFromParam = params?.title ?? postAttributes.title;
-    const suffixText = 'Rodrigo Alves';
-    return `${titleFromParam} | ${suffixText}`;
+    const title = params?.title ?? postAttributes.title;
+    // O título padrão do site já termina com o nome do autor.
+    return title === SITE_TITLE ? title : `${title} | ${AUTHOR_NAME}`;
   };
 }
 
 function postMetaResolver(params?: PageMetaParams): ResolveFn<MetaTag[]> {
   return route => {
     const postAttributes = injectActivePostAttributes(route);
-    const siteTitle = 'Blog | Rodrigo Alves';
     const title = params?.title ?? postAttributes.title;
     const description = params?.description ?? postAttributes.description;
     const base = environment.siteUrl;
@@ -88,7 +88,7 @@ function postMetaResolver(params?: PageMetaParams): ResolveFn<MetaTag[]> {
       },
       {
         property: 'og:site_name',
-        content: siteTitle,
+        content: SITE_TITLE,
       },
       {
         property: 'og:logo',
